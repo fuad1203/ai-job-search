@@ -8,3 +8,4 @@ out/
 node_modules/
 public/vet/voice_take1_orig.wav
 public/vet/voice_1x.wav
+deliver/

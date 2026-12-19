@@ -176,3 +176,59 @@ The pace is now inside their range. The shorter film pushed cuts per minute just
 - **Fix** (`film.ts`): the TREAT camera pans along the word in one smooth move as the letters land, then pulls back.
   Expected about 62 a minute.
 - **Checked**: `out/vet/r10_pan.jpg` (every letter still in frame as it lands).
+
+## v5 measured (rounds 1 to 10; v4 was stopped part-way and folded into v5)
+
+| Measure | Theirs (4 reels) | v1 | v5 |
+|---|---|---|---|
+| Duration (s) | 21 to 50 | 34.1 | 31.1 |
+| Cuts / min | 30.5 to 65.5 | 51 | 65.7 |
+| Mean shot (s) | 0.9 to 1.87 | 1.14 | 0.89 |
+| First cut (s) | 0.3 to 2.2 | 0.77 | 0.70 |
+| Brightness | median 0.531 | 0.517 | 0.532 |
+| Saturation | median 0.340 | 0.338 | 0.339 |
+| Warmth | median 0.075 | -0.005 | 0.076 |
+| Caption y (%) | 66.6 to 72 | 70.3 | 70.3 |
+| Caption height (%) | 4.6 to 5.2 | 5.16 | 5.23 |
+| Caption vs voice (s) | about 0 | -0.10 | -0.07 |
+| Caption words | mode 3 | 2 | 2 |
+| WPM while talking | 131 to 217 (pigeon 205 to 217) | 176 | 189 |
+| Talking (%) | 61 to 99.5 | 88.8 | 90.1 |
+| Loudness (LUFS) | -14.1 to -14.5 | -14.3 | -14.2 |
+| Effect candidates / min | 24 to 62 | 59.8 | 56 |
+| Music heard (%) | 0 to 92 | 0 | 0 |
+
+Every measure is inside their range or on their median. Cuts per minute sit level with their fastest reel (the
+pigeon reels, 58.8 and 65.5). Caption groups still measure 2 words, because the script's short sentences ("Mi
+gone.", "Under di bed.") break groups early. That's the script's rhythm, so it stays.
+
+## Scores now (v5, Claude scored it)
+
+| | v1 | v5 | What holds it back |
+|---|---|---|---|
+| Look | 6 | 7 | Flat low-poly against their soft, rounded 3D characters (the concept you chose); no ink or texture |
+| Motion | 6 | 7 | The cat's run pose is a stretched blob; Mommy's arms are stiff boxes |
+| Edit pace | 8 | 8.5 | On their pace; the TREAT pan and magnet pops act as punch cuts |
+| Captions | 8 | 8.5 | Their size, place and timing; letters build up as they're spelled |
+| Sound | 6 | 6.5 | Synthesised effects are plain; no music bed (two of their four have one) |
+| Story | 6 | 7.5 | Every beat now reads; the twist (TREAT) lands in frame |
+
+## Open gaps, and why the loop stopped here
+
+1. **Look**: their characters are soft, rounded, detailed 3D. Ours are faceted low-poly by design (the concept you
+   picked). Closing that means a new cast (sculpted models in Blender, or a GPU render path), not a code tweak.
+2. **Music**: your call (the yours pile). Options: none (now); a low reggae/one-drop riddim I can synthesise for free
+   (will sound basic); or ElevenLabs music, about 1,000 credits a minute (about 520 for this film).
+3. **Render speed**: about 25 minutes a render on this CPU-only container (no GPU; WebGL runs on SwiftShader).
+   Each full measured round costs about 40 minutes, so the loop is slow. A GPU machine would cut that to minutes.
+
+## For you to judge
+
+- **The voice at 1.1x** (round 6): Claude measured it but didn't hear it. Listen to v5 against take 1. If it sounds
+  rushed or thin, copy `public/vet/voice_1x.wav` back over `voice.wav` and `src/films/vet/words_1x.json` over
+  `words.json`, then re-render (the film is built from the words, so it follows).
+- **The Patois**: written by Claude, not checked by a native speaker. Worth a read by someone who speaks it before
+  posting.
+- **The synthesised effects** (round 9): replace any that sound thin with ElevenLabs effects (about 15 to 20
+  credits each), only if you say so.
+- **Music**: see open gap 2.
