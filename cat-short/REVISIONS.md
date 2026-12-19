@@ -150,3 +150,29 @@ inside their range, so they stay.
   the carrier on "out". Whooshes thinned from 14 to 10 to keep the effect count inside their range.
 - **For you to judge**: synthesised effects are clean but plain beside library recordings. ElevenLabs sound
   effects (about 15 to 20 credits each) could replace the four gags if they sound thin to you.
+
+## v3 measured (rounds 6 and 9: voice 1.1x, gag effects; picture as v2)
+
+| Measure | Theirs | v2 | v3 |
+|---|---|---|---|
+| Duration (s) | 21 to 50 | 34.1 | 31.1 |
+| Cuts / min | 30.5 to 65.5 | 63.3 | 67.6 |
+| Mean shot (s) | 0.9 to 1.87 | 0.92 | 0.86 |
+| WPM while talking | 131 to 217 (pigeon 205 to 217) | 176 | 189 |
+| Talking (%) | 61 to 99.5 | 88.8 | 90.1 |
+| Words in first 3 s | 7 to 10 | 11 | 11 |
+| Brightness | median 0.531 | 0.533 | 0.536 |
+| Warmth | median 0.075 | 0.070 | 0.073 |
+| Loudness | -14.1 to -14.5 | -14.3 | -14.2 |
+| Effect candidates / min | 24 to 62 | 59.8 | 56 |
+
+The pace is now inside their range. The shorter film pushed cuts per minute just past their fastest reel.
+
+## Round 10: three of our "cuts" are camera whips (measured)
+
+- **Gap**: 67.6 cuts a minute against at most 65.5. Matching the detector's cuts to our shot starts: of 35, the
+  three quick eased hops along TREAT (on R, A and the last T) counted as cuts, as did the O magnet popping on and a
+  doubled detection on the Monday dissolve.
+- **Fix** (`film.ts`): the TREAT camera pans along the word in one smooth move as the letters land, then pulls back.
+  Expected about 62 a minute.
+- **Checked**: `out/vet/r10_pan.jpg` (every letter still in frame as it lands).

@@ -353,12 +353,12 @@ function shots(): Shot[] {
     {
       id: 'T. R. E. A. T.',
       a: W.T2, b: W.run, look: KITCHEN_DAY, hand: 0.4,
-      // the camera rides along the word: on each letter as it lands, then back to show TREAT whole on the last T
+      // the camera pans along the word as the letters land, then pulls back to show TREAT whole on the last T
       cam: (t) => {
         const T = [W.T2, W.R, W.E2, W.A2, W.T3];
         const xs = T.map((_, i) => MSG_X + (i - 2) * 0.15 * 0.55 * 1.6);
-        let x = xs[0];
-        for (let i = 1; i < T.length; i++) x = lerp(x, xs[i], easeOutCubic(remap(t, T[i] - 0.06, T[i] + 0.14)));
+        // one smooth pan along the word (quick eased hops between letters measured as three extra cuts in v3)
+        let x = lerp(xs[0], xs[4], smoothstep(T[0] + 0.1, T[4] + 0.05, t));
         const back = easeOutCubic(remap(t, W.T3 + 0.05, W.T3 + 0.4));
         x = lerp(x, MSG_X, back);
         const z = lerp(0.62, 1.95, back);
