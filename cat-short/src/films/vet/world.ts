@@ -21,7 +21,7 @@ export const BED = V(7.4, 0, -0.9);
 export const CUSHION = V(5.6, 0, 0.5);
 export const CARRIER = V(1.3, 0, 0.6);
 
-const LETTER_COLS = ['#ff6f61', '#7fd8be', '#f4c430', '#8ab6ff', '#c79bff'];
+const LETTER_COLS = ['#ff6f61', '#2f3e6b', '#f4c430', '#8ab6ff', '#c79bff'];
 const PAGES = ['A', 'B', 'C', 'Z'] as const;
 export type Page = (typeof PAGES)[number];
 

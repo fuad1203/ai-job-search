@@ -178,6 +178,7 @@ const CAT_HEAD = (p: THREE.Vector3) => p.clone().add(V(0, 0.66, 0.05)); // his e
 const MOM_K = V(-0.45, 0, 0.55); // Mommy in the kitchen
 const MOM_HEAD = (p: THREE.Vector3) => p.clone().add(V(0, 1.72, 0));
 const CAT_L = V(-6.75, 0, 0.15); // the cat reading, behind the book
+const MSG_X = -0.06; // the message sits a little left of the fridge door's centre, clear of the handle
 const LETTERS: [string, number][] = [['T1', 0], ['R', 1], ['E', 2], ['A', 3], ['T2', 4]];
 
 /** The shot list. Every a and b, and every action time, comes from W. */
@@ -266,7 +267,7 @@ function shots(): Shot[] {
       act: (t, f) => {
         f.mom(MOM_K, 0.25, { behind: 1, smile: 1, look: [0.6, -0.5] });
         f.cat(CAT_K, -0.2, { lids: 0.4, look: [-0.5, 0.3] });
-        f.carrierAt(MOM_K.clone().add(V(0.1, 0.25, -0.55)), 0);
+        f.carrierAt(MOM_K.clone().add(V(0.0, 0.32, -0.2)), 0);
       },
     },
     {
@@ -275,16 +276,16 @@ function shots(): Shot[] {
       cam: (t) => ({ pos: move(t, W.seh, W.V1, MOM_HEAD(MOM_K).add(V(0.5, -0.3, 2.2)), MOM_HEAD(MOM_K).add(V(0.4, -0.25, 1.8))), tgt: MOM_HEAD(MOM_K).add(V(0, -0.1, 0)), fov: 38 }),
       act: (t, f) => {
         f.mom(MOM_K, 0.2, { behind: 1, smile: 0.8, mouth: mouth(t), look: [0.4, -0.7], head: [0.12, 0.1, 0] });
-        f.carrierAt(MOM_K.clone().add(V(0.1, 0.25, -0.55)), 0);
+        f.carrierAt(MOM_K.clone().add(V(0.0, 0.32, -0.2)), 0);
       },
     },
     {
       id: 'low: the carrier behind her back',
       a: W.V1, b: W.gone, look: KITCHEN_DAY, aperture: 2.5,
-      cam: (t) => ({ pos: move(t, W.V1, W.gone, MOM_K.clone().add(V(-0.9, 0.35, -1.6)), MOM_K.clone().add(V(-0.7, 0.4, -1.3))), tgt: MOM_K.clone().add(V(0.05, 0.55, -0.4)), fov: 44 }),
+      cam: (t) => ({ pos: move(t, W.V1, W.gone, MOM_K.clone().add(V(1.9, 1.15, -1.7)), MOM_K.clone().add(V(1.65, 1.1, -1.5))), tgt: MOM_K.clone().add(V(0, 1.0, -0.3)), fov: 54 }),
       act: (t, f) => {
         f.mom(MOM_K, 0.2, { behind: 1, smile: 0.8 });
-        f.carrierAt(MOM_K.clone().add(V(0.1, 0.25, -0.55)), 0);
+        f.carrierAt(MOM_K.clone().add(V(0.4, 0.32, -0.38)), 0, Math.PI / 2); // bars to the lens: this is a pet carrier
       },
     },
     {
@@ -304,20 +305,20 @@ function shots(): Shot[] {
       cam: (t) => ({ pos: move(t, W.leave, W.pon, FRIDGE.clone().add(V(1.3, 1.1, 2.6)), FRIDGE.clone().add(V(1.0, 1.05, 2.1))), tgt: FRIDGE.clone().add(V(0, 0.95, 0.3)), fov: 46 }),
       act: (t, f) => {
         f.cat(FRIDGE.clone().add(V(0.05, 0, 0.75)), Math.PI, { pawR: 1, pawL: 0.7, lean: -0.25, squash: 1.15 });
-        f.message(['N', 'O'], 1);
+        f.message(['N', 'O'], 0.7);
       },
     },
     {
       id: 'push in to the door',
       a: W.pon, b: W.N, look: KITCHEN_DAY, aperture: 2,
       cam: (t) => ({ pos: move(t, W.pon, W.N, MAGNETS.clone().add(V(0.35, 0.05, 1.2)), MAGNETS.clone().add(V(0.25, 0.03, 0.85))), tgt: MAGNETS.clone(), fov: 42 }),
-      act: (t, f) => f.message(['N', 'O'], 1),
+      act: (t, f) => f.message(['N', 'O'], 0.7),
     },
     {
       id: 'N. O.',
       a: W.N, b: W.look, look: KITCHEN_DAY, hand: 0.4,
-      cam: (t) => ({ pos: move(t, W.N, W.look, MAGNETS.clone().add(V(0.0, 0.02, 1.05)), MAGNETS.clone().add(V(0.0, 0.02, 0.9))), tgt: MAGNETS.clone(), fov: 36 }),
-      act: (t, f) => f.message(['N', 'O'], 1, [W.N, W.O], t),
+      cam: (t) => ({ pos: move(t, W.N, W.look, MAGNETS.clone().add(V(MSG_X, 0.02, 1.05)), MAGNETS.clone().add(V(MSG_X, 0.02, 0.9))), tgt: MAGNETS.clone().add(V(MSG_X, 0, 0)), fov: 36 }),
+      act: (t, f) => f.message(['N', 'O'], 0.7, [W.N, W.O], t),
     },
     {
       id: 'Mommy looks at it a long time',
@@ -337,14 +338,24 @@ function shots(): Shot[] {
       cam: (t) => ({ pos: move(t, W.den, W.T2, FRIDGE.clone().add(V(0.9, 1.75, 2.6)), FRIDGE.clone().add(V(0.7, 1.65, 2.2))), tgt: MAGNETS.clone(), fov: 40 }),
       act: (t, f) => {
         f.mom(FRIDGE.clone().add(V(0.15, 0, 0.85)), Math.PI, { reach: smoothstep(W.den, W.den + 0.4, t) * 0.9, smile: 0.6 });
-        f.message(['N', 'O'], 1);
+        f.message(['N', 'O'], 0.7);
       },
     },
     {
       id: 'T. R. E. A. T.',
       a: W.T2, b: W.run, look: KITCHEN_DAY, hand: 0.4,
-      cam: (t) => ({ pos: move(t, W.T2, W.run, MAGNETS.clone().add(V(0.0, 0.02, 1.35)), MAGNETS.clone().add(V(0.0, 0.02, 1.15))), tgt: MAGNETS.clone(), fov: 38 }),
-      act: (t, f) => f.message(LETTERS.map((x) => x[0]), 0.62, [W.T2, W.R, W.E2, W.A2, W.T3], t),
+      // the camera rides along the word: on each letter as it lands, then back to show TREAT whole on the last T
+      cam: (t) => {
+        const T = [W.T2, W.R, W.E2, W.A2, W.T3];
+        const xs = T.map((_, i) => MSG_X + (i - 2) * 0.15 * 0.55 * 1.6);
+        let x = xs[0];
+        for (let i = 1; i < T.length; i++) x = lerp(x, xs[i], easeOutCubic(remap(t, T[i] - 0.06, T[i] + 0.14)));
+        const back = easeOutCubic(remap(t, W.T3 + 0.05, W.T3 + 0.4));
+        x = lerp(x, MSG_X, back);
+        const z = lerp(0.62, 1.95, back);
+        return { pos: MAGNETS.clone().add(V(x, 0.02, z)), tgt: MAGNETS.clone().add(V(x, 0, 0)), fov: 38 };
+      },
+      act: (t, f) => f.message(LETTERS.map((x) => x[0]), 0.55, [W.T2, W.R, W.E2, W.A2, W.T3], t),
     },
     {
       id: 'mi run come: out from under the bed',
@@ -492,8 +503,9 @@ export class Film {
   page(p: Page) {
     this.world.page(p);
   }
-  carrierAt(p: THREE.Vector3, door: number) {
+  carrierAt(p: THREE.Vector3, door: number, ry = 0) {
     this.world.carrier.position.copy(p);
+    this.world.carrier.rotation.y = ry;
     this.world.carrierDoor.rotation.y = door;
   }
   /** Show these magnets on the fridge, in a row centred on MAGNETS; each pops on at its time (if given). */
@@ -506,7 +518,7 @@ export class Film {
       if (times && t < t0) return;
       const pop = times ? easeOutCubic(remap(t, t0, t0 + 0.12)) : 1;
       m.visible = true;
-      m.position.copy(MAGNETS).add(V((i - (n - 1) / 2) * 0.15 * spacing * 1.6, 0, 0));
+      m.position.copy(MAGNETS).add(V(MSG_X + (i - (n - 1) / 2) * 0.15 * spacing * 1.6, 0, 0)); // clear of the handle
       m.scale.setScalar(0.6 + 0.4 * pop + 0.12 * Math.sin(Math.PI * pop));
       m.rotation.z = 0.08 * Math.sin(i * 2.3);
     });
