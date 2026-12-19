@@ -87,3 +87,48 @@ held down by the twist (TREAT), which didn't read.
   0.6x from B).
 - **Checked** on 8 stills against the same v1 frames: warmth rose about +0.075 a frame, brightness about +0.013
   (0.517 toward their 0.531). Full measure on the next render.
+
+## Round 5: "Mi run come": the cat ran into the lens
+
+- **Gap**: he ran straight at the camera, so the second half of the shot was a black frame. A first fix (a diagonal
+  past the lens) left the frame empty instead.
+- **Fix** (`film.ts`): he runs out on a diagonal across the floor (`RUN_FROM` to `RUN_TO`), and the camera, further
+  back, pans with him, leading toward his face.
+- **Checked**: `out/vet/r5_run.jpg`.
+
+## v2 measured (rounds 1 to 5)
+
+| Measure | Theirs | v1 | v2 |
+|---|---|---|---|
+| Cuts / min | 30.5 to 65.5 | 51 | 63.3 |
+| Mean shot (s) | 0.9 to 1.87 | 1.14 | 0.92 |
+| Brightness | 0.44 to 0.63 (median 0.531) | 0.517 | 0.533 |
+| Saturation | 0.31 to 0.44 | 0.338 | 0.342 |
+| Warmth | 0.00 to 0.20 (median 0.075) | -0.005 | 0.070 |
+| Caption words | mode 3 | 2 | 2 |
+| WPM while talking | 131 to 217 (pigeon 205 to 217) | 176 | 176 |
+| Talking (%) | 61 to 99.5 | 88.8 | 88.8 |
+| Loudness | -14.1 to -14.5 | -14.3 | -14.3 |
+
+Brightness and warmth land on their medians. The detector found 8 more "cuts". These are the N and O magnets
+popping on, and the camera riding along TREAT, which reads like the quick punch cuts in the pigeon reels. Still
+inside their range, so they stay.
+
+**Scores (v2, Claude scored it)**: look 6.5, motion 6.5, edit pace 8, captions 8, sound 6, story 7.
+
+## Round 6: the narrator is slower than the pigeon reels (measured)
+
+- **Gap**: 176 wpm while talking against 205 to 217 in the two Patois reels. Talking time already matches (88.8%),
+  so closing pauses (`tighten.py`) would slow the speech, not speed it.
+- **Fix**: the whole take sped up 1.1x with ffmpeg `atempo` (time-domain, pitch kept), and `words.json` scaled to
+  match. Every cut, caption and effect reads its time from the words, so the film tightens with it: 34.1 s to about
+  31.1 s. Expected about 194 wpm. The originals are kept as `voice_1x.wav` and `words_1x.json`. No credits spent.
+- **For you to judge**: listen to the 1.1x take against `voice_1x.wav` (or the sent take 1). If it sounds rushed or
+  thin, undo by copying the two `_1x` files back.
+
+## Round 7: spelled letters flash one at a time (captions measure 2 words against their 3)
+
+- **Gap**: every spelled letter ends a sentence ("V."), so each became its own one-letter caption.
+- **Fix** (`src/Captions.tsx`): a run of spelled letters builds up in one caption as each letter is said:
+  "V." then "V. E." then "V. E. T."; at the end of TREAT it reads "T. R. E. A. T.".
+- **Checked**: `out/vet/r7_caps.jpg`.

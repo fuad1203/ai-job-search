@@ -37,7 +37,17 @@ function groups(words: Word[], per: number, minHold: number): Group[] {
     out.push({ s: cur[0].s, e: cur[cur.length - 1].e, text: cur.map((w) => w.w + w.p).join(' ').replace(/["“”]/g, '') });
     cur = [];
   };
+  // a spelled-out word ("V. E. T.") builds up in one caption, a letter at a time as each is said
+  const spelled = (w?: Word) => !!w && /^[A-Z]$/.test(w.w) && w.p === '.';
   for (let i = 0; i < words.length; i++) {
+    if (per > 1 && spelled(words[i]) && spelled(words[i + 1])) {
+      flush();
+      let j = i;
+      while (spelled(words[j + 1])) j++;
+      for (let k = i; k <= j; k++) out.push({ s: words[k].s, e: words[k].e, text: words.slice(i, k + 1).map((w) => w.w + w.p).join(' ') });
+      i = j;
+      continue;
+    }
     cur.push(words[i]);
     if (per > 1 && /[.,!?;:]/.test(words[i].p)) {
       flush();

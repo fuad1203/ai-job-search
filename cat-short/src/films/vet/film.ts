@@ -180,6 +180,8 @@ const MOM_HEAD = (p: THREE.Vector3) => p.clone().add(V(0, 1.72, 0));
 const CAT_L = V(-6.75, 0, 0.15); // the cat reading, behind the book
 // v1 measured warmth -0.005 against their median 0.075 (R-B rises about 1.6x warm): a global warm offset
 const WARM_ADD = 0.05;
+const RUN_FROM = BED.clone().add(V(-0.1, 0, 0.45)); // under the bed
+const RUN_TO = BED.clone().add(V(0.8, 0, 1.7)); // across the floor, still in frame
 const MSG_X = -0.06; // the message sits a little left of the fridge door's centre, clear of the handle
 const LETTERS: [string, number][] = [['T1', 0], ['R', 1], ['E', 2], ['A', 3], ['T2', 4]];
 
@@ -366,10 +368,14 @@ function shots(): Shot[] {
     {
       id: 'mi run come: out from under the bed',
       a: W.run, b: W.straight, look: BED_DAY, hand: 1.5,
-      cam: (t) => shake({ pos: BED.clone().add(V(-0.4, 0.3, 2.9)), tgt: BED.clone().add(V(-0.2, 0.3, 1.0)), fov: 44 }, t, W.run + 0.1, 0.02, 5),
+      // he bursts out from under the bed and across the floor on a diagonal; the camera pans with him
+      cam: (t) => {
+        const c = RUN_FROM.clone().lerp(RUN_TO, easeInOutSine(remap(t, W.run, W.straight)));
+        return shake({ pos: BED.clone().add(V(-0.9, 0.45, 3.8)), tgt: c.add(V(0.35, 0.2, 0.25)), fov: 46 }, t, W.run + 0.1, 0.02, 5);
+      },
       act: (t, f) => {
         const k = easeInOutSine(remap(t, W.run, W.straight));
-        f.cat(BED.clone().add(V(-0.1, 0, 0.45)).lerp(BED.clone().add(V(-0.5, 0, 2.6)), k), 0, { run: 1, ears: 0.6, pupil: 2.5, lids: 0, tail: t * 9 });
+        f.cat(RUN_FROM.clone().lerp(RUN_TO, k), 0.75, { run: 1, ears: 0.6, pupil: 2.5, lids: 0, tail: t * 9 });
       },
     },
     {
