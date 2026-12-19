@@ -1,5 +1,5 @@
 {
- "_about": "The mix for scripts/mix.py. Effects are synthesised by scripts/sfx_synth.py (ours, free). No music in v1.",
+ "_about": "The mix for scripts/mix.py. Effects are synthesised by scripts/sfx_synth.py (ours, free): whooshes on about a third of the cuts, pops on the magnet letters, and cartoon gags on story beats (scratch, coin, slide whistle, boing, thud, clack, low hit). No music yet.",
  "end": "last+0.45",
  "bed_under": 20,
  "voice_eq": "bass=g=1.5:f=150:w=0.7,highshelf=g=1.5:f=6000:w=0.7",
@@ -53,14 +53,6 @@
    0.1
   ],
   [
-   "whoosh_a.wav",
-   "Monday",
-   0.22,
-   -17,
-   null,
-   0.1
-  ],
-  [
    "whoosh_b.wav",
    "V#1",
    0.193,
@@ -88,30 +80,6 @@
    "whoosh_a.wav",
    "Mommy#3",
    0.22,
-   -17,
-   null,
-   0.1
-  ],
-  [
-   "whoosh_b.wav",
-   "Den",
-   0.193,
-   -17,
-   null,
-   0.1
-  ],
-  [
-   "whoosh_a.wav",
-   "Mi#3",
-   0.22,
-   -17,
-   null,
-   0.1
-  ],
-  [
-   "whoosh_b.wav",
-   "Mommy#4",
-   0.193,
    -17,
    null,
    0.1
@@ -203,6 +171,38 @@
    -6,
    null,
    0.5
+  ],
+  [
+   "scratch.wav",
+   "Monday-0.08",
+   0.05,
+   -9,
+   null,
+   0.1
+  ],
+  [
+   "coin.wav",
+   "already",
+   0.07,
+   -13,
+   null,
+   0.15
+  ],
+  [
+   "slide_up.wav",
+   "gone",
+   0.139,
+   -12,
+   null,
+   0.1
+  ],
+  [
+   "boing.wav",
+   "out",
+   0.009,
+   -12,
+   null,
+   0.2
   ]
  ]
 }

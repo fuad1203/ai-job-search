@@ -132,3 +132,21 @@ inside their range, so they stay.
 - **Fix** (`src/Captions.tsx`): a run of spelled letters builds up in one caption as each letter is said:
   "V." then "V. E." then "V. E. T."; at the end of TREAT it reads "T. R. E. A. T.".
 - **Checked**: `out/vet/r7_caps.jpg`.
+
+## Round 8: "Under di bed." hid his eyes, and his tam vanished in tight spaces
+
+- **Gap**: under the bed, the rail cut across his eyes. Under the bed and in the carrier (where he's drawn smaller),
+  his tam sat inside the rail or the carrier roof, so our signature prop disappeared in the last four shots.
+- **Fix** (`film.ts`): the camera is at floor level, under the rail. He's drawn at 0.42 scale under the bed and 0.5
+  in the carrier, so he fits with the tam on, and the cameras moved in to keep his face the same size.
+- **Checked**: `out/vet/r8_tam.jpg`.
+
+## Round 9: our effects were generic; theirs are cartoon gags (heard)
+
+- **Gap**: their effects are named gags on story beats (boing, record scratch, coin, slide whistle, bass boom;
+  `STYLE.md`). Ours were mostly whooshes and pops, with whooshes on half the cuts.
+- **Fix** (`scripts/sfx_synth.py`, `sound.json`): four more of our own synthesised gags: a record scratch as Monday
+  turns the story, a coin chime on his smug "already", a slide whistle up on "Mi gone", and a boing as he lands in
+  the carrier on "out". Whooshes thinned from 14 to 10 to keep the effect count inside their range.
+- **For you to judge**: synthesised effects are clean but plain beside library recordings. ElevenLabs sound
+  effects (about 15 to 20 credits each) could replace the four gags if they sound thin to you.

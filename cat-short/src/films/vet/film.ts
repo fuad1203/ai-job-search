@@ -304,8 +304,9 @@ function shots(): Shot[] {
     {
       id: 'under di bed: two eyes in the dark',
       a: W.under, b: W.leave, look: { ...BED_DAY, key: 0.9, hemi: 0.5, grade: { ...BED_DAY.grade, exposure: 0.85 } }, hand: 0.5,
-      cam: (t) => ({ pos: move(t, W.under, W.leave, BED.clone().add(V(-0.2, 0.18, 2.6)), BED.clone().add(V(-0.15, 0.18, 2.2))), tgt: BED.clone().add(V(-0.1, 0.17, 0.7)), fov: 40 }),
-      act: (t, f) => f.cat(BED.clone().add(V(-0.1, 0, 0.7)), 0, { squash: 0.42, lids: 0.35, pupil: 2.2, look: [0, 0] }),
+      // floor level, under the rail: the whole of his face in the dark gap
+      cam: (t) => ({ pos: move(t, W.under, W.leave, BED.clone().add(V(-0.15, 0.15, 2.1)), BED.clone().add(V(-0.12, 0.15, 1.75))), tgt: BED.clone().add(V(-0.1, 0.18, 0.6)), fov: 36 }),
+      act: (t, f) => f.cat(BED.clone().add(V(-0.1, 0, 0.6)), 0, { squash: 0.85, lids: 0.35, pupil: 2.2, look: [0, 0], ears: 0.7 }, 0.42),
     },
     {
       id: 'the message on the fridge',
@@ -394,26 +395,26 @@ function shots(): Shot[] {
       cam: (t) => shake({ pos: CARRIER.clone().add(V(0.5, 0.8, 2.9)), tgt: CARRIER.clone().add(V(-0.2, 0.75, -0.3)), fov: 46 }, t, W.carrierEnd - 0.1, 0.03, 6),
       act: (t, f) => {
         f.carrierAt(CARRIER, -1.6 * (1 - smoothstep(W.carrier, W.carrierEnd - 0.1, t)));
-        f.cat(CARRIER.clone().add(V(0, 0.02, -0.4)), 0, { squash: 0.9, pupil: 2.2, lids: 0, ears: 0.4 }, 0.6);
+        f.cat(CARRIER.clone().add(V(0, 0.02, -0.4)), 0, { squash: 0.9, pupil: 2.2, lids: 0, ears: 0.4 }, 0.5);
         f.mom(CARRIER.clone().add(V(-0.5, 0, -0.5)), 0.3, { smile: 1, reach: 0.4, look: [0.2, -1] });
       },
     },
     {
       id: 'mi read too good: behind the bars',
       a: W.read, b: W.lawd, look: KITCHEN_DAY, aperture: 4, shutterMax: 0.25,
-      cam: (t) => ({ pos: move(t, W.read, W.lawd, CARRIER.clone().add(V(0.05, 0.34, 1.5)), CARRIER.clone().add(V(0.03, 0.33, 1.25))), tgt: CARRIER.clone().add(V(0, 0.3, -0.4)), fov: 34 }),
+      cam: (t) => ({ pos: move(t, W.read, W.lawd, CARRIER.clone().add(V(0.05, 0.3, 1.3)), CARRIER.clone().add(V(0.03, 0.29, 1.08))), tgt: CARRIER.clone().add(V(0, 0.27, -0.4)), fov: 34 }),
       act: (t, f) => {
         f.carrierAt(CARRIER, 0);
-        f.cat(CARRIER.clone().add(V(0, 0.02, -0.4)), 0, { squash: 0.9, lids: 0.6, look: [0, 0], mouth: 0.4 * mouth(t) }, 0.6);
+        f.cat(CARRIER.clone().add(V(0, 0.02, -0.4)), 0, { squash: 0.9, lids: 0.6, look: [0, 0], mouth: 0.4 * mouth(t) }, 0.5);
       },
     },
     {
       id: 'LAAAWD!',
       a: W.lawd, b: W.end, look: KITCHEN_DAY, aperture: 6, shutterMax: 0.4,
-      cam: (t) => shake({ pos: CARRIER.clone().add(V(0, 0.33, lerp(1.3, 1.0, easeOutCubic(remap(t, W.lawd, W.lawd + 0.25))))), tgt: CARRIER.clone().add(V(0, 0.3, -0.4)), fov: lerp(34, 26, easeOutCubic(remap(t, W.lawd, W.lawd + 0.2))) }, t, W.lawd, 0.035, 4),
+      cam: (t) => shake({ pos: CARRIER.clone().add(V(0, 0.29, lerp(1.1, 0.85, easeOutCubic(remap(t, W.lawd, W.lawd + 0.25))))), tgt: CARRIER.clone().add(V(0, 0.27, -0.4)), fov: lerp(34, 26, easeOutCubic(remap(t, W.lawd, W.lawd + 0.2))) }, t, W.lawd, 0.035, 4),
       act: (t, f) => {
         f.carrierAt(CARRIER, 0);
-        f.cat(CARRIER.clone().add(V(0, 0.02, -0.4)), 0, { squash: 0.9, lids: 0, pupil: 2.5, ears: 1, mouth: t < W.end - 0.35 ? 1 : 0.5, head: [-0.2, 0, 0] }, 0.6);
+        f.cat(CARRIER.clone().add(V(0, 0.02, -0.4)), 0, { squash: 0.9, lids: 0, pupil: 2.5, ears: 1, mouth: t < W.end - 0.35 ? 1 : 0.5, head: [-0.2, 0, 0] }, 0.5);
       },
     },
   ];
