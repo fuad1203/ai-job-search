@@ -6,9 +6,8 @@ import * as THREE from 'three';
 import { Grade } from '../../engine/core';
 import { MOON_DIR, SUN_DIR } from './world';
 
-export type Mode = 'day' | 'night';
 /** The image-based light: one per kind of light (skyLight below). 'warm' is for lamp-lit rooms. */
-export type EnvKind = Mode | 'warm';
+export type EnvKind = 'day' | 'night' | 'warm';
 
 /** The sky dome (engine/sky.ts's uniforms). By day: a blue gradient and white clouds, stars, moon and bands at 0. At night:
  *  royal blue, stars, the moon's disc (placed by uMoonDir, set once in the constructor), thin pale bands near it.
@@ -27,57 +26,37 @@ export interface Look {
   sky: SkyLook;
   lamp: number; // the set's practical lights (the lamp post, the window): 0 off, 1 on
 }
-/** Daylight (as solved by a daylight test film built on this kit): a high warm sun, a pale blue fill and haze. The
- *  set's ink is lighter than at night (daylight reads as soft 3D); the cast keep their own outlines. */
-export const DAY: Look = {
-  hemiSky: '#cfe8f4', hemiGround: '#7a6a52', hemi: 1.1, envKind: 'day', env: 0.9,
-  key: 2.6, keyColor: '#fff1dc', keyDir: SUN_DIR,
-  fog: '#b4d8ea', fogDensity: 0.006, clear: '#9fcde6', tint: [1, 1, 1],
-  ink: 0.5, bloom: 0.15, bloomThreshold: 1.2,
-  grade: { exposure: 1.0, lift: 0.07, gain: 1.0, sat: 1.0, contrast: 1.0 },
-  shadow: [0, 2, 12],
-  sky: { top: '#2f86d0', horizon: '#9ccfe6', bottom: '#b4d8ea', clouds: 0.45, cloudCol: '#ffffff', stars: 0, moon: 0, bands: 0 },
+/** The kitchen by day: soft sun through the window, a pale fill, no ink (the genre's low-poly look has no outlines).
+ *  Target (STYLE.md): brightness ~0.53, saturation ~0.36 across the four reels. */
+export const KITCHEN_DAY: Look = {
+  hemiSky: '#e6f2ff', hemiGround: '#8a6a52', hemi: 1.25, envKind: 'day', env: 0.7,
+  key: 2.4, keyColor: '#fff1dc', keyDir: SUN_DIR,
+  fog: '#2c3e63', fogDensity: 0.0, clear: '#2c3e63', tint: [1, 1, 1],
+  ink: 0, bloom: 0.12, bloomThreshold: 1.2,
+  grade: { exposure: 1.0, lift: 0.05, gain: 1.0, sat: 0.95, contrast: 1.0 },
+  shadow: [0, -0.5, 4.5],
+  sky: { top: '#2f86d0', horizon: '#9ccfe6', bottom: '#b4d8ea', clouds: 0, cloudCol: '#ffffff', stars: 0, moon: 0, bands: 0 },
   lamp: 0,
 };
-/** Moonlit night (the worked example's EXT): royal blue, a cool moon behind, warm practicals, blacks lifted to lavender. */
-export const NIGHT: Look = {
-  hemiSky: '#5a6cd0', hemiGround: '#3a3050', hemi: 0.8, envKind: 'night', env: 0.9,
-  key: 1.6, keyColor: '#a9b8ff', keyDir: MOON_DIR,
-  fog: '#3a4a9e', fogDensity: 0.012, clear: '#3a4a9e', tint: [0.8, 0.84, 1.04],
-  ink: 0.9, bloom: 0.4, bloomThreshold: 0.95,
-  // mill's EXT has exposure 1.15, set for its dark stone and snow: this pale plaster front read as a dull afternoon at
-  // that. 0.8 here (x1.52 in TRIM). A light-coloured set wants less exposure at night, a dark one more
-  grade: { exposure: 0.8, lift: 0.1, gain: 0.9, sat: 1.3, contrast: 1.0, liftTint: [0.85, 0.85, 1.15] },
-  shadow: [0, 2, 12],
-  sky: { top: '#16297e', horizon: '#4f63c4', bottom: '#3a4a9e', clouds: 0.3, cloudCol: '#3a4aa0', stars: 1, moon: 1, bands: 0.45 },
+/** The living room at night: the floor lamp does the work, cool moon fill from the front, warm pools. */
+export const LIVING_NIGHT: Look = {
+  hemiSky: '#5a6cb0', hemiGround: '#2a2238', hemi: 0.55, envKind: 'warm', env: 0.4,
+  key: 0.7, keyColor: '#a9b8ff', keyDir: MOON_DIR,
+  fog: '#1c2340', fogDensity: 0.0, clear: '#1c2340', tint: [1, 1, 1],
+  ink: 0, bloom: 0.3, bloomThreshold: 1.0,
+  grade: { exposure: 1.15, lift: 0.07, gain: 1.0, sat: 1.0, contrast: 1.0, liftTint: [0.9, 0.9, 1.12] },
+  shadow: [-7, 0, 4.5],
+  sky: { top: '#16297e', horizon: '#4f63c4', bottom: '#3a4a9e', clouds: 0, cloudCol: '#3a4aa0', stars: 0, moon: 0, bands: 0 },
   lamp: 1,
 };
-/** A lamp-lit room at night (the worked example's INT_LIT): warm lamps, little fill, plum shadows (the reference's darks
- *  are plum, #3F323E, not brown), the cast warmed. Every film in this genre has a room like this. The starter has no
- *  room, so none of its shots use it: build the room in world.ts (point lights for the lamps, decay 2, so they pool)
- *  and give its shots ROOM in a night film, so the night TRIM, measured on mill's renders with rooms like this, applies.
- *  A lamp-lit room by day starts from it too ({ ...ROOM, hemiSky: '#ffe0bc', hemi: 1.0, env: 0.55 }, the
- *  candle-auction test film's sale room). The moon is the key, through the windows; the lamps do the work. */
-export const ROOM: Look = {
-  hemiSky: '#6a4a3a', hemiGround: '#1e1418', hemi: 0.3, envKind: 'warm', env: 0.35,
-  key: 1.0, keyColor: '#a9b8ff', keyDir: MOON_DIR,
-  fog: '#3a2228', fogDensity: 0.015, clear: '#3a2228', tint: [1.04, 0.95, 0.86],
-  ink: 0.9, bloom: 0.35, bloomThreshold: 1.1,
-  grade: { exposure: 0.95, lift: 0.115, gain: 0.9, sat: 1.06, contrast: 0.97, warm: -0.015, liftTint: [1.02, 0.84, 1.04] },
-  shadow: [0, 0, 8],
-  sky: NIGHT.sky,
-  lamp: 1,
-};
-export const LOOKS: Record<Mode, Look> = { day: DAY, night: NIGHT };
+/** The bedroom: night is a dim blue from the night light; by day (the chase) it's the kitchen's daylight. */
+export const BED_NIGHT: Look = { ...LIVING_NIGHT, hemi: 0.6, key: 0.9, shadow: [7, 0, 4.5], lamp: 0, envKind: 'night', grade: { ...LIVING_NIGHT.grade, exposure: 1.1, warm: -0.02 } };
+export const BED_DAY: Look = { ...KITCHEN_DAY, shadow: [7, -0.5, 4.5] };
+export type Mode = 'day' | 'night';
+export const LOOKS: Record<Mode, Look> = { day: KITCHEN_DAY, night: LIVING_NIGHT };
 
-/** The film-wide trim, multiplied onto every shot's grade in frame(): where your measured brightness and blacks get
- *  matched to the reference, on full-size renders only. gamma (after the tone curve) is the brightness lever: under 1
- *  lifts the mids, black and white stay. exposure sits before the ACES curve and barely moves the brights (in the
- *  daylight test, x0.92 took brightness only 0.608 to 0.593). lift is the black floor. */
-export const TRIM: Record<Mode, Partial<Grade>> = {
-  day: { exposure: 1, gamma: 1, lift: 1, contrast: 1, sat: 1 },
-  night: { exposure: 1.52, gamma: 0.86, lift: 0.9, contrast: 1.03, sat: 1 }, // the worked example's, measured on its renders
-};
+/** The film-wide trim on every shot's grade (frame()): where the measured brightness gets matched to the genre. */
+export const TRIM: Partial<Grade> = { exposure: 1, gamma: 1, lift: 1, contrast: 1, sat: 1 };
 
 /** The image-based light (soft fill and gloss on every surface): a gradient sky with a glow where the sun or the moon
  *  is, blurred into an environment map, one per kind of light. Look.envKind picks one, Look.env sets its strength.

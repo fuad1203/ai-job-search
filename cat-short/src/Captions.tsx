@@ -66,6 +66,7 @@ export const Captions: React.FC<{ words: Word[]; style?: Partial<CaptionStyle> }
     if (t >= on && t < off) shown = gs[i].text;
   }
   if (!shown) return null;
+  const punch = !!c.punchColor && /[A-Z]{3,}/.test(shown) && shown === shown.toUpperCase();
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
       <div
@@ -78,9 +79,9 @@ export const Captions: React.FC<{ words: Word[]; style?: Partial<CaptionStyle> }
           textAlign: 'center',
           fontFamily: c.font,
           fontWeight: c.weight,
-          fontSize: c.size,
+          fontSize: punch ? c.size * (c.punchScale ?? 1.5) : c.size,
           letterSpacing: c.font === 'CapSans' ? '-0.015em' : '0.005em',
-          color: c.color,
+          color: punch ? c.punchColor : c.color,
           WebkitTextStroke: c.stroke ? `${c.stroke}px ${c.strokeColor}` : undefined,
           paintOrder: 'stroke fill',
           textShadow: c.shadow,

@@ -1,169 +1,215 @@
-// The starter's set: one small cottage on a cobbled yard, a lamp post, three crates, grass to the hills.
-// A TEMPLATE: replace this with your sets. Keep the pattern: build everything once in buildWorld(), return the
-// handles the film changes per shot (lights, glass), and export the spots the shots aim at (MARK, LAMP).
-// Units are metres, y is up, the cottage's front wall faces +z (the camera mostly looks towards -z).
+// The apartment, low-poly and flat-shaded: three zones along x, all against one back wall (z = -2.5), so every
+// camera looks roughly towards -z. Kitchen at x = 0 (fridge, counter, window, the carrier), the living room at x = -7
+// (rug, floor lamp, the alphabet book), the bedroom at x = +7 (the bed with a dark gap under it, the cat's cushion).
+// Palette (PILES.md, concept 1): night navy walls, mint and coral accents, cream counters.
 import * as THREE from 'three';
-import { boxUVs, canvasTexture, paint, planeUVs } from '../../engine/paint';
-import { rng } from '../../engine/util';
+import { flat, part, textTexture } from '../../engine/lowpoly';
 
-const R = rng(41); // every random choice comes from a seed: each Remotion worker builds the same set
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+export const SUN_DIR = V(0.35, 0.7, 0.62).normalize(); // through the kitchen window, from front-right
+export const MOON_DIR = V(-0.3, 0.6, 0.74).normalize();
+export const MOON_SKY = V(-0.3, 0.3, -0.9).normalize();
 
-// ---------------------------------------------------------------- the spots the shots use (change with your set)
-/** Where the actor stands: on the cobbles, between the door and the window. */
-export const MARK = V(0.2, 0, 1.45);
-/** The lamp post's foot (the night's warm light hangs from it). */
-export const LAMP = V(3.3, 0, 2.6);
-export const HOUSE = { w: 8, d: 5, h: 3.2, rise: 1.8 };
-/** Towards the sun (the day's key light): high, front right, so the front wall is lit and shadows fall back left. */
-export const SUN_DIR = V(0.5, 0.78, 0.42).normalize();
-/** Towards the moon (the night's key light): behind the house and to the right, so the front wall sits in blue shade
- *  and the lamp post and the window light it warm (a moon in front lit the pale plaster like a dull afternoon). */
-export const MOON_DIR = V(0.35, 0.55, -0.76).normalize();
-/** Where the moon's disc hangs in the sky: low over the roof, on the bearing the closing wide looks along, so the
- *  pull-back ends on it. It can differ from MOON_DIR: the disc goes where the frame wants it (mill does the same). */
-export const MOON_SKY = V(-0.285, 0.31, -0.905).normalize();
+export const KITCHEN = V(0, 0, 0);
+export const LIVING = V(-7, 0, 0);
+export const BEDROOM = V(7, 0, 0);
+export const FRIDGE = V(-1.15, 0, -1.75); // the fridge's front, at the floor
+export const MAGNETS = V(-1.15, 1.05, -1.38); // where the message goes on the fridge door
+export const BOOK = V(-7.2, 0.03, 0.6);
+export const LAMP_AT = V(-8.3, 0, -0.4);
+export const BED = V(7.4, 0, -0.9);
+export const CUSHION = V(5.6, 0, 0.5);
+export const CARRIER = V(1.3, 0, 0.6);
 
-/** A mesh that casts and takes shadows, added to a parent at (x, y, z). */
-function mesh(g: THREE.BufferGeometry, m: THREE.Material | THREE.Material[], parent: THREE.Object3D, x = 0, y = 0, z = 0, shadow = true) {
-  const o = new THREE.Mesh(g, m);
-  o.position.set(x, y, z);
-  o.castShadow = shadow;
-  o.receiveShadow = true;
-  parent.add(o);
-  return o;
+const LETTER_COLS = ['#ff6f61', '#7fd8be', '#f4c430', '#8ab6ff', '#c79bff'];
+const PAGES = ['A', 'B', 'C', 'Z'] as const;
+export type Page = (typeof PAGES)[number];
+
+export interface World {
+  sunWindow: THREE.MeshStandardMaterial; // the kitchen window's glass: bright by day, navy at night
+  lampLight: THREE.PointLight;
+  lampShade: THREE.MeshStandardMaterial;
+  nightLight: THREE.PointLight; // a dim blue in the bedroom
+  /** the fridge's letters, each a magnet you can place and show */
+  magnets: Record<string, THREE.Mesh>;
+  page: (p: Page) => void; // which spread the alphabet book is open at
+  carrierDoor: THREE.Group; // swings shut (rotation.y)
+  carrier: THREE.Group;
+  calendar: (n: number) => void; // the page torn off: 0..7
 }
-/** A box with UVs in metres, so a painted surface keeps its real size on any box (paint.ts's boxUVs). */
-function box(w: number, h: number, d: number, m: THREE.Material | THREE.Material[], parent: THREE.Object3D, x: number, y: number, z: number) {
-  const g = new THREE.BoxGeometry(w, h, d);
-  boxUVs(g, w, h, d, R);
-  return mesh(g, m, parent, x, y, z);
-}
 
-/** What the window shows: a warm room (a lamp's glow, a shelf, a curtain). Used as the glass's colour by day and as
- *  its emissive map by night, so the same room is dim in the day and glowing after dark. */
-function roomTex() {
-  return canvasTexture(256, 256, (c) => {
-    const g = c.createRadialGradient(90, 80, 8, 110, 120, 220);
-    g.addColorStop(0, '#fff1d0');
-    g.addColorStop(0.35, '#e8b878');
-    g.addColorStop(1, '#5a3a2a');
-    c.fillStyle = g;
+function magnetTex(ch: string, col: string) {
+  return textTexture(256, 256, (c) => {
+    c.fillStyle = col;
     c.fillRect(0, 0, 256, 256);
-    c.fillStyle = '#4a3226';
-    c.fillRect(0, 150, 256, 10); // a shelf
-    for (let i = 0; i < 5; i++) c.fillRect(30 + i * 42, 118 + (i % 2) * 8, 18, 32 - (i % 2) * 8); // jars on it
-    c.fillStyle = '#9a3a32';
-    c.fillRect(196, 0, 60, 256); // a red curtain at the right
-    c.fillStyle = 'rgba(0,0,0,0.25)';
-    for (let x = 204; x < 256; x += 14) c.fillRect(x, 0, 4, 256);
+    c.fillStyle = '#ffffff';
+    c.font = '700 210px Fredoka, Inter, sans-serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(ch, 128, 140);
   });
 }
 
-export interface World {
-  /** the lamp post's warm light (on at night, off by day: Look.lamp) */
-  lampLight: THREE.PointLight;
-  /** the lamp's glass and the window's: their glow follows Look.lamp */
-  lampGlass: THREE.MeshStandardMaterial;
-  windowGlass: THREE.MeshStandardMaterial;
+function pageTex(p: Page) {
+  return textTexture(1024, 512, (c) => {
+    c.fillStyle = '#fff8ea';
+    c.fillRect(0, 0, 1024, 512);
+    c.fillStyle = '#e9dcc0';
+    c.fillRect(508, 0, 8, 512);
+    c.fillStyle = '#1f2a44';
+    c.font = '700 330px Fredoka, Inter, sans-serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(p, 256, 270);
+    // the picture, in flat shapes
+    const cx = 768, cy = 260;
+    if (p === 'A') {
+      c.fillStyle = '#e8453c'; c.beginPath(); c.arc(cx, cy + 20, 130, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#6b3e1f'; c.fillRect(cx - 8, cy - 150, 16, 60);
+      c.fillStyle = '#3fae5a'; c.beginPath(); c.ellipse(cx + 50, cy - 115, 55, 25, -0.4, 0, Math.PI * 2); c.fill();
+    } else if (p === 'B') {
+      c.fillStyle = '#5aa0e6'; c.beginPath(); c.ellipse(cx, cy + 20, 140, 100, 0, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.arc(cx + 110, cy - 70, 70, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#f4c430'; c.beginPath(); c.moveTo(cx + 170, cy - 80); c.lineTo(cx + 240, cy - 60); c.lineTo(cx + 170, cy - 45); c.fill();
+      c.fillStyle = '#1f2a44'; c.beginPath(); c.arc(cx + 130, cy - 85, 12, 0, Math.PI * 2); c.fill();
+    } else if (p === 'C') {
+      // a cat... in a tam
+      c.fillStyle = '#24242e'; c.beginPath(); c.arc(cx, cy + 40, 120, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.moveTo(cx - 110, cy - 20); c.lineTo(cx - 80, cy - 150); c.lineTo(cx - 20, cy - 60); c.fill();
+      c.beginPath(); c.moveTo(cx + 110, cy - 20); c.lineTo(cx + 80, cy - 150); c.lineTo(cx + 20, cy - 60); c.fill();
+      c.fillStyle = '#8be0a4'; c.fillRect(cx - 60, cy + 10, 34, 40); c.fillRect(cx + 26, cy + 10, 34, 40);
+      for (const [i, col] of ['#d93a3a', '#f4c430', '#2e9e5b'].entries()) { c.fillStyle = col; c.fillRect(cx - 100, cy - 120 + i * 24, 200, 24); }
+    } else {
+      c.fillStyle = '#ffffff'; c.beginPath(); c.ellipse(cx, cy + 20, 170, 110, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#1f2a44';
+      for (let i = 0; i < 7; i++) c.fillRect(cx - 150 + i * 46, cy - 80, 22, 200);
+    }
+  });
 }
 
 export function buildWorld(scene: THREE.Scene): World {
-  const root = new THREE.Group();
-  scene.add(root);
+  const W = new THREE.Group();
+  scene.add(W);
+  const navy = flat('#2c3e63'), cream = flat('#e9e3d6'), mint = flat('#7fc8b4'), coral = flat('#ff6f61');
+  const wood = flat('#b07a4f'), woodDark = flat('#7a4f33'), white = flat('#f4f1ea');
+  // the floor, in planks of two tones, and the back wall
+  for (let i = 0; i < 26; i++) part(W, new THREE.BoxGeometry(0.9, 0.06, 7), i % 2 ? wood : flat('#a26f47'), V(-11.25 + i * 0.9, -0.03, 0.9));
+  part(W, new THREE.BoxGeometry(24, 4.2, 0.3), navy, V(0, 2.1, -2.65));
+  part(W, new THREE.BoxGeometry(24, 0.14, 0.08), cream, V(0, 0.07, -2.48)); // skirting
+  // side walls between the zones (cameras never look through them)
+  for (const x of [-3.6, 3.6]) part(W, new THREE.BoxGeometry(0.25, 4.2, 2.4), navy, V(x, 2.1, -1.4));
 
-  // ---------------- the ground: grass to the horizon, a cobbled yard and a lane. Two painted surfaces (paint.ts:
-  // brick, plaster, cobbles, tiles, wood, stone, burlap, grass, slabs). Note: grass and cobbles ignore `base`
-  // (their colours are painted in); change them with `tint`, which can only darken.
-  const grassG = new THREE.PlaneGeometry(300, 300);
-  planeUVs(grassG, 300, 300); // UVs in metres: the pattern keeps its size
-  grassG.rotateX(-Math.PI / 2);
-  mesh(grassG, paint('grass', { seed: 3, grime: 0 }), root, 0, 0, 0, false);
-  // the yard: one flat shape (a front apron and a lane running out towards the camera), so no two planes overlap
-  // and flicker. A ShapeGeometry's UVs are its own coordinates, already in metres
-  const yard = new THREE.Shape();
-  yard.moveTo(-5.2, 0.1);
-  for (const [x, z] of [[5.2, 0.1], [5.2, -2.6], [-0.6, -2.6], [-0.9, -16], [-3.1, -16], [-2.9, -2.6], [-5.2, -2.6]] as [number, number][]) yard.lineTo(x, z);
-  const yardG = new THREE.ShapeGeometry(yard);
-  yardG.rotateX(-Math.PI / 2); // lie it flat, face up: shape y -> world -z (the shape's -16 is 16 m out in front)
-  mesh(yardG, paint('cobbles', { seed: 5, grime: 0, bump: 1.2 }), root, 0, 0.012, 0, false); // 12 mm up: no flicker
+  // ---------------- the kitchen
+  // the fridge: mint, two doors, handles
+  part(W, new THREE.BoxGeometry(0.85, 1.85, 0.7), mint, V(FRIDGE.x, 0.925, FRIDGE.z - 0.35 + 0.35));
+  part(W, new THREE.BoxGeometry(0.86, 0.02, 0.72), flat('#5aa58f'), V(FRIDGE.x, 1.36, FRIDGE.z + 0.01));
+  part(W, new THREE.BoxGeometry(0.04, 0.3, 0.05), white, V(FRIDGE.x + 0.34, 1.6, FRIDGE.z + 0.37));
+  part(W, new THREE.BoxGeometry(0.04, 0.45, 0.05), white, V(FRIDGE.x + 0.34, 0.95, FRIDGE.z + 0.37));
+  // the counter and cabinets, a tap and a fruit bowl
+  part(W, new THREE.BoxGeometry(2.6, 0.86, 0.65), mint, V(0.9, 0.43, -2.15));
+  part(W, new THREE.BoxGeometry(2.7, 0.06, 0.72), cream, V(0.9, 0.89, -2.12));
+  for (const x of [0.25, 0.9, 1.55]) part(W, new THREE.BoxGeometry(0.08, 0.04, 0.03), white, V(x, 0.72, -1.81));
+  part(W, new THREE.CylinderGeometry(0.03, 0.03, 0.3, 6), white, V(1.2, 1.06, -2.3));
+  part(W, new THREE.CylinderGeometry(0.22, 0.12, 0.12, 7), coral, V(0.4, 0.98, -2.1));
+  for (const [x, c] of [[0.33, '#f4c430'], [0.47, '#e8453c'], [0.4, '#3fae5a']] as [number, string][]) part(W, new THREE.IcosahedronGeometry(0.08, 0), flat(c), V(x, 1.07, -2.1));
+  // the window over the counter
+  const sunWindow = flat('#bfe6ff', { emissive: '#bfe6ff', emissiveIntensity: 0.9 });
+  part(W, new THREE.BoxGeometry(1.5, 1.1, 0.06), sunWindow, V(0.9, 1.95, -2.48));
+  part(W, new THREE.BoxGeometry(1.62, 0.08, 0.12), cream, V(0.9, 1.4, -2.44));
+  part(W, new THREE.BoxGeometry(0.05, 1.1, 0.08), cream, V(0.9, 1.95, -2.44));
+  // the calendar beside the fridge: big day number, pages tear off
+  const calTex: THREE.CanvasTexture[] = [];
+  for (let n = 0; n <= 7; n++)
+    calTex.push(textTexture(256, 320, (c) => {
+      c.fillStyle = '#ffffff'; c.fillRect(0, 0, 256, 320);
+      c.fillStyle = '#ff6f61'; c.fillRect(0, 0, 256, 80);
+      c.fillStyle = '#ffffff'; c.font = '700 54px Fredoka, Inter'; c.textAlign = 'center'; c.fillText(n === 7 ? 'MON' : ['TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN', 'MON'][n % 7], 128, 60);
+      c.fillStyle = '#1f2a44'; c.font = '700 170px Fredoka, Inter'; c.fillText(String(n + 2), 128, 250);
+    }));
+  const calMat = new THREE.MeshStandardMaterial({ map: calTex[0], roughness: 0.9 });
+  part(W, new THREE.BoxGeometry(0.42, 0.52, 0.02), calMat, V(-2.2, 1.75, -2.48));
+  // the magnets: the message letters, and a few decorative ones; shots place and show the letters
+  const magnets: Record<string, THREE.Mesh> = {};
+  const letters = ['N', 'O', 'T1', 'R', 'E', 'A', 'T2', 'V', 'E2', 'T3'];
+  letters.forEach((k, i) => {
+    const ch = k[0];
+    const m = new THREE.MeshStandardMaterial({ map: magnetTex(ch, LETTER_COLS[i % LETTER_COLS.length]), roughness: 0.5 });
+    const mesh = part(W, new THREE.BoxGeometry(0.13, 0.13, 0.03), m, MAGNETS.clone());
+    mesh.visible = false;
+    magnets[k] = mesh;
+  });
+  for (let i = 0; i < 6; i++) part(W, new THREE.BoxGeometry(0.08, 0.08, 0.025), flat(LETTER_COLS[(i + 2) % 5]), V(FRIDGE.x - 0.3 + (i % 3) * 0.12, 1.6 + Math.floor(i / 3) * 0.12, FRIDGE.z + 0.36), V(1, 1, 1), V(0, 0, 0.2 * (i - 3)));
+  // the cat carrier, coral, with a barred door that swings shut
+  const carrier = new THREE.Group();
+  carrier.position.copy(CARRIER);
+  W.add(carrier);
+  // five panels, open at the front behind the bars, so the cat inside shows
+  part(carrier, new THREE.BoxGeometry(0.6, 0.04, 0.8), coral, V(0, 0.02, -0.4));
+  part(carrier, new THREE.BoxGeometry(0.6, 0.45, 0.04), coral, V(0, 0.25, -0.79));
+  for (const x of [-0.29, 0.29]) part(carrier, new THREE.BoxGeometry(0.04, 0.45, 0.8), coral, V(x, 0.25, -0.4));
+  part(carrier, new THREE.BoxGeometry(0.6, 0.04, 0.8), coral, V(0, 0.47, -0.4));
+  part(carrier, new THREE.BoxGeometry(0.62, 0.06, 0.82), flat('#e0564a'), V(0, 0.5, -0.4));
+  part(carrier, new THREE.BoxGeometry(0.3, 0.05, 0.08), flat('#e0564a'), V(0, 0.58, -0.4));
+  const carrierDoor = new THREE.Group();
+  carrierDoor.position.set(-0.27, 0.05, 0.01);
+  carrier.add(carrierDoor);
+  const bar = flat('#d8dde6', { metalness: 0.5, roughness: 0.4 });
+  for (let i = 0; i < 6; i++) part(carrierDoor, new THREE.BoxGeometry(0.025, 0.4, 0.025), bar, V(0.04 + i * 0.095, 0.2, 0));
+  for (const y of [0.01, 0.39]) part(carrierDoor, new THREE.BoxGeometry(0.54, 0.03, 0.03), bar, V(0.27, y, 0));
 
-  // ---------------- the cottage: plaster walls on a brick plinth, two gables, a tiled roof, a chimney
-  const house = new THREE.Group();
-  root.add(house);
-  const { w, d, h, rise } = HOUSE;
-  const plaster = paint('plaster', { base: '#ead8b6', seed: 7, grime: 0.35 });
-  const brick = paint('brick', { base: '#9a5040', seed: 8, grime: 0.2 });
-  const tiles = paint('tiles', { base: '#8a4a3a', seed: 9, grime: 0, rotate: true });
-  const wood = paint('wood', { base: '#5a3a26', seed: 10, grime: 0 });
-  const trim = new THREE.MeshStandardMaterial({ color: '#2f4f62', roughness: 0.6 }); // painted window frames
-  box(w, h, d, plaster, house, 0, h / 2, -d / 2);
-  box(w + 0.12, 0.55, d + 0.12, brick, house, 0, 0.275, -d / 2); // the plinth, a hand's width proud of the walls
-  // the gables: a triangle extruded through the wall's thickness, at each end (its caps take UVs in metres)
-  const tri = new THREE.Shape();
-  tri.moveTo(0, h);
-  tri.lineTo(d, h);
-  tri.lineTo(d / 2, h + rise);
-  tri.closePath();
-  for (const sx of [-1, 1]) {
-    const g = new THREE.ExtrudeGeometry(tri, { depth: 0.3, bevelEnabled: false });
-    g.rotateY(Math.PI / 2); // shape x (depth) -> world -z, the extrusion -> world x
-    mesh(g, plaster, house, sx > 0 ? w / 2 - 0.3 : -w / 2, 0, 0);
-  }
-  // the roof: two tiled slabs meeting at the ridge, overhanging the walls
-  const over = 0.4;
-  const slope = Math.atan2(rise, d / 2);
-  const run = (d / 2 + over) / Math.cos(slope);
-  for (const s of [1, -1]) {
-    const slab = box(w + 0.8, 0.16, run, tiles, house, 0, h + rise / 2 - (over * Math.tan(slope)) / 2 + 0.1, -d / 2 + (s * (d / 2 + over)) / 2);
-    slab.rotation.x = s * slope;
-  }
-  box(w + 0.85, 0.2, 0.26, new THREE.MeshStandardMaterial({ color: '#4a2e26', roughness: 0.8 }), house, 0, h + rise + 0.1, -d / 2); // the ridge cap
-  box(0.7, 1.6, 0.7, brick, house, -2.4, h + rise - 0.2, -d / 2 - 1.0); // the chimney
-  // the door: planks in a stone frame, a step
-  const stone = paint('stone', { base: '#b9b2a6', seed: 11, grime: 0.3 });
-  box(1.4, 2.45, 0.14, stone, house, -1.7, 1.225, 0.05);
-  box(1.06, 2.15, 0.12, wood, house, -1.7, 1.075, 0.1);
-  box(1.6, 0.16, 0.6, stone, house, -1.7, 0.08, 0.32);
-  mesh(new THREE.SphereGeometry(0.05, 12, 8), new THREE.MeshStandardMaterial({ color: '#c8a050', metalness: 0.6, roughness: 0.35 }), house, -1.32, 1.05, 0.18);
-  // the window: a painted frame, a cross bar, glass showing the room, a sill
-  const room = roomTex();
-  const windowGlass = new THREE.MeshStandardMaterial({ map: room, emissiveMap: room, emissive: '#ffffff', emissiveIntensity: 0, roughness: 0.18, color: '#6a7480' });
-  mesh(new THREE.PlaneGeometry(1.2, 1.15), windowGlass, house, 1.6, 1.75, 0.02, false);
-  for (const [bw, bh, x, y] of [[1.42, 0.11, 1.6, 2.38], [1.42, 0.11, 1.6, 1.12], [0.11, 1.37, 0.94, 1.75], [0.11, 1.37, 2.26, 1.75], [0.06, 1.15, 1.6, 1.75], [1.2, 0.06, 1.6, 1.75]] as [number, number, number, number][])
-    box(bw, bh, 0.1, trim, house, x, y, 0.05);
-  box(1.6, 0.08, 0.26, stone, house, 1.6, 1.04, 0.12);
+  // ---------------- the living room
+  part(W, new THREE.CylinderGeometry(1.6, 1.6, 0.02, 10), coral, V(LIVING.x, 0.01, 0.4));
+  part(W, new THREE.CylinderGeometry(1.25, 1.25, 0.025, 10), flat('#f4c4a0'), V(LIVING.x, 0.015, 0.4));
+  // a sofa against the wall
+  part(W, new THREE.BoxGeometry(2.4, 0.45, 0.9), mint, V(LIVING.x + 0.2, 0.32, -1.95));
+  part(W, new THREE.BoxGeometry(2.4, 0.7, 0.25), mint, V(LIVING.x + 0.2, 0.75, -2.35));
+  for (const x of [-0.9, 1.3]) part(W, new THREE.BoxGeometry(0.25, 0.6, 0.9), flat('#6ab8a3'), V(LIVING.x + x, 0.4, -1.95));
+  // the floor lamp
+  part(W, new THREE.CylinderGeometry(0.2, 0.22, 0.05, 8), woodDark, V(LAMP_AT.x, 0.025, LAMP_AT.z));
+  part(W, new THREE.CylinderGeometry(0.025, 0.025, 1.45, 6), woodDark, V(LAMP_AT.x, 0.75, LAMP_AT.z));
+  const lampShade = flat('#ffe3a8', { emissive: '#ffcf7a', emissiveIntensity: 1.2, side: THREE.DoubleSide });
+  part(W, new THREE.CylinderGeometry(0.2, 0.34, 0.36, 8, 1, true), lampShade, V(LAMP_AT.x, 1.55, LAMP_AT.z));
+  const lampLight = new THREE.PointLight('#ffc27a', 6, 9, 2);
+  lampLight.position.set(LAMP_AT.x, 1.45, LAMP_AT.z);
+  lampLight.castShadow = true;
+  lampLight.shadow.mapSize.set(1024, 1024);
+  W.add(lampLight);
+  // a picture frame and a plant
+  part(W, new THREE.BoxGeometry(0.9, 0.65, 0.04), cream, V(LIVING.x + 0.2, 2.1, -2.48));
+  part(W, new THREE.BoxGeometry(0.78, 0.53, 0.05), flat('#f4c430'), V(LIVING.x + 0.2, 2.1, -2.47));
+  part(W, new THREE.CylinderGeometry(0.18, 0.14, 0.3, 7), coral, V(LIVING.x + 2.6, 0.15, -1.9));
+  part(W, new THREE.IcosahedronGeometry(0.35, 0), flat('#3fae5a'), V(LIVING.x + 2.6, 0.55, -1.9));
+  // the alphabet book, open: two pages (a canvas spread) on a cover
+  part(W, new THREE.BoxGeometry(0.86, 0.03, 0.46), flat('#f4c430'), V(BOOK.x, BOOK.y, BOOK.z));
+  const pageTexs = Object.fromEntries(PAGES.map((p) => [p, pageTex(p)])) as Record<Page, THREE.CanvasTexture>;
+  const pageMat = new THREE.MeshStandardMaterial({ map: pageTexs.A, roughness: 0.95 });
+  const spread = part(W, new THREE.PlaneGeometry(0.82, 0.41), pageMat, V(BOOK.x, BOOK.y + 0.02, BOOK.z), V(1, 1, 1), V(-Math.PI / 2, 0, 0));
+  spread.castShadow = false;
 
-  // ---------------- the prop the camera moves past: an iron lamp post with a lantern on an arm
-  const iron = new THREE.MeshStandardMaterial({ color: '#23222a', roughness: 0.45, metalness: 0.5 });
-  const post = new THREE.Group();
-  post.position.copy(LAMP);
-  root.add(post);
-  mesh(new THREE.CylinderGeometry(0.18, 0.24, 0.35, 16), iron, post, 0, 0.17, 0);
-  mesh(new THREE.CylinderGeometry(0.055, 0.075, 3.4, 12), iron, post, 0, 1.85, 0);
-  mesh(new THREE.BoxGeometry(0.05, 0.05, 0.62), iron, post, 0, 3.35, -0.28); // the arm, reaching towards the house
-  const lampGlass = new THREE.MeshStandardMaterial({ color: '#f2e6cc', emissive: '#ffb860', emissiveIntensity: 0, roughness: 0.25 });
-  mesh(new THREE.CylinderGeometry(0.15, 0.11, 0.34, 6), lampGlass, post, 0, 3.05, -0.55, false);
-  mesh(new THREE.ConeGeometry(0.21, 0.18, 6), iron, post, 0, 3.31, -0.55);
-  mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.04, 6), iron, post, 0, 2.86, -0.55);
-  const lampLight = new THREE.PointLight('#ffb366', 0, 0, 2); // decay 2: a real fall-off, so it pools on the wall
-  lampLight.position.copy(LAMP).add(V(0, 2.95, -0.55));
-  scene.add(lampLight);
+  // ---------------- the bedroom
+  const bedG = new THREE.Group();
+  bedG.position.copy(BED);
+  W.add(bedG);
+  for (const [x, z] of [[-0.85, -0.95], [0.85, -0.95], [-0.85, 0.95], [0.85, 0.95]]) part(bedG, new THREE.BoxGeometry(0.1, 0.38, 0.1), woodDark, V(x, 0.19, z));
+  part(bedG, new THREE.BoxGeometry(1.9, 0.12, 2.1), wood, V(0, 0.42, 0));
+  part(bedG, new THREE.BoxGeometry(1.8, 0.22, 2.0), white, V(0, 0.59, 0));
+  part(bedG, new THREE.BoxGeometry(1.86, 0.12, 1.4), flat('#8ab6ff'), V(0, 0.74, 0.3));
+  part(bedG, new THREE.BoxGeometry(0.75, 0.16, 0.4), white, V(0, 0.78, -0.7));
+  part(bedG, new THREE.BoxGeometry(1.9, 1.1, 0.1), woodDark, V(0, 0.75, -1.05));
+  part(bedG, new THREE.BoxGeometry(1.86, 0.2, 0.04), flat('#7fa6ea'), V(0, 0.48, 1.04)); // the blanket's overhang: the gap shows below it
+  part(W, new THREE.BoxGeometry(1.95, 0.02, 2.15), flat('#1a1622'), V(BED.x, 0.005, BED.z)); // dark under the bed
+  // the bedside table and a little lamp (the night light), the cat's cushion
+  part(W, new THREE.BoxGeometry(0.5, 0.55, 0.45), wood, V(BED.x - 1.35, 0.275, -1.7));
+  const nightLight = new THREE.PointLight('#9fb4ff', 1.2, 5, 2);
+  nightLight.position.set(BED.x - 1.35, 0.9, -1.6);
+  W.add(nightLight);
+  part(W, new THREE.IcosahedronGeometry(0.12, 0), flat('#dfe6ff', { emissive: '#9fb4ff', emissiveIntensity: 1.0 }), V(BED.x - 1.35, 0.68, -1.7));
+  part(W, new THREE.CylinderGeometry(0.5, 0.55, 0.14, 9), flat('#c79bff'), V(CUSHION.x, 0.07, CUSHION.z));
+  part(W, new THREE.TorusGeometry(0.46, 0.1, 4, 9), flat('#a87ee8'), V(CUSHION.x, 0.15, CUSHION.z), V(1, 1, 1), V(Math.PI / 2, 0, 0));
 
-  // ---------------- three crates by the door (two stacked), something for a low angle to look across
-  const crateWood = paint('wood', { base: '#8a6040', seed: 12, grime: 0 });
-  const dark = new THREE.MeshStandardMaterial({ color: '#3e2a1e', roughness: 0.8 });
-  for (const [s, x, y, z, ry] of [[0.7, -3.35, 0.35, 0.6, 0.12], [0.55, -3.3, 0.975, 0.62, -0.25], [0.6, -2.55, 0.3, 0.85, 0.4]] as number[][]) {
-    const c = box(s, s, s, crateWood, root, x, y, z);
-    c.rotation.y = ry;
-    for (const sy of [-1, 1]) c.add(new THREE.Mesh(new THREE.BoxGeometry(s + 0.02, 0.06, s + 0.02), dark).translateY((sy * (s - 0.06)) / 2)); // its frame
-  }
-
-  // ---------------- far hills, low and soft, so the horizon isn't a bare line (the fog does the rest)
-  const hillM = paint('grass', { seed: 21, grime: 0, tint: '#b8c8a8' });
-  for (const [x, z, sx, sy] of [[-60, -110, 70, 14], [30, -130, 90, 20], [110, -80, 60, 12], [-130, -40, 60, 10]]) {
-    const hill = mesh(new THREE.SphereGeometry(1, 32, 12, 0, Math.PI * 2, 0, Math.PI / 2), hillM, root, x, -0.5, z, false);
-    hill.scale.set(sx, sy, sx * 0.6);
-  }
-  return { lampLight, lampGlass, windowGlass };
+  return {
+    sunWindow, lampLight, lampShade, nightLight, magnets, carrierDoor, carrier,
+    page: (p) => { pageMat.map = pageTexs[p]; },
+    calendar: (n) => { calMat.map = calTex[Math.max(0, Math.min(7, Math.round(n)))]; },
+  };
 }

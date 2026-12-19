@@ -27,6 +27,8 @@ export interface CaptionStyle {
   stroke: number; // outline width, px (0: none)
   strokeColor: string;
   shadow: string; // CSS text-shadow
+  punchColor?: string; // a caption that is all capitals (a shouted word) in this colour...
+  punchScale?: number; // ...and this much bigger (the genre's shouted last word)
 }
 
 export interface FilmEngine {

@@ -1,21 +1,21 @@
-// The starter film: one place, one actor, four shots (the first two joined into one camera move), 8.5 s, in a day
-// look and a night look (StarterDay and StarterNight run this same file). A TEMPLATE to start a new film from: the machinery is the worked example's
-// (films/mill/film.ts) cut to the minimum; the place, the actor and the shots are placeholders.
-// Change for your story (marked YOURS): W (your words), the cast in the constructor, the shot list, and the light
-// in looks.ts and the sets in world.ts.
-// Keep: the Shot fields, the camera helpers, join(), frame()'s motion blur and dissolves, the ink pass and the grade.
+// "Mi learn fi spell": Sir Biscuit, a low-poly tuxedo cat in a tam, learns to read so Mommy can't spell V-E-T past him;
+// reading is what catches him. Story C (STORY_C_SCRIPT.md), 34 s, the take in words.json (Denzel, take 1).
+// The machinery (Shot, join, the camera helpers, frame()'s motion blur and dissolves, the grade) is the kit's; the cast
+// (engine/lowpoly.ts), the sets (world.ts), the looks and the shots are this film's.
+// Targets (STYLE.md, the genre median of 4 reels): ~48 cuts a minute (a shot every ~1.25 s), first cut by ~1.5 s,
+// push-ins and handheld most of the time, depth of field on close-ups, no ink lines.
 import * as THREE from 'three';
 import { Core, DEFAULT_GRADE, Grade } from '../../engine/core';
-import { Actor, Pose } from '../../engine/cast';
+import { Cat, CatPose, Person, PersonPose } from '../../engine/lowpoly';
 import { Sky } from '../../engine/sky';
 import { easeInOutCubic, easeInOutSine, easeOutCubic, lerp, noise1, remap, smoothstep } from '../../engine/util';
 import { Word } from '../../types';
-import { buildWorld, LAMP, MARK, MOON_SKY, World } from './world';
-import { EnvKind, Look, LOOKS, Mode, skyLight, TRIM } from './looks';
+import { BED, BOOK, buildWorld, CARRIER, CUSHION, FRIDGE, LIVING, MAGNETS, MOON_SKY, Page, World } from './world';
+import { BED_DAY, BED_NIGHT, EnvKind, KITCHEN_DAY, LIVING_NIGHT, Look, skyLight, TRIM } from './looks';
 import words from './words.json';
 
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
-const D = 9 / 30; // a dissolve's length: 9 frames (mill round 94: the reference's are 5 to 9)
+const D = 9 / 30; // a dissolve's length: 9 frames
 /** fov is vertical, in degrees. A 9x16 frame is 0.56 as wide as it is tall: line things up in depth, not side by side. */
 export interface Cam { pos: THREE.Vector3; tgt: THREE.Vector3; fov?: number; roll?: number }
 
@@ -96,7 +96,7 @@ function join(A: Shot, B: Shot, at: number, blend = 0.9, lift = 0, turn = false)
 /** Join the shot whose id starts with `id` to the one after it, in place. */
 function joinAt(L: Shot[], id: string, at: number, blend = 0.9, lift = 0, turn = false) {
   const i = L.findIndex((x) => x.id.startsWith(id));
-  if (i < 0 || i + 1 >= L.length) throw new Error(`starter: no shot "${id}" with a shot after it to join`);
+  if (i < 0 || i + 1 >= L.length) throw new Error(`vet: no shot "${id}" with a shot after it to join`);
   L.splice(i, 2, join(L[i], L[i + 1], at, blend, lift, turn));
 }
 
@@ -125,89 +125,289 @@ function handheld(c: Cam, t: number, k = 1) {
   return c;
 }
 
-// ---------------------------------------------------------------- the word times we cut on (YOURS: your words)
+/** An impact shake that dies away (mill's): amp in radians of aim, decay per second. */
+function shake(c: Cam, t: number, t0: number, amp = 0.03, decay = 6) {
+  if (t < t0) return c;
+  const k = amp * Math.exp(-(t - t0) * decay);
+  const d = c.pos.distanceTo(c.tgt);
+  c.tgt = c.tgt.clone().add(V(noise1(t * 30, 31) * k * d, noise1(t * 28, 32) * k * d, 0));
+  c.roll = (c.roll ?? 0) + noise1(t * 25, 33) * k;
+  return c;
+}
+
+// ---------------------------------------------------------------- the word times we cut on
 const WORDS = words as Word[];
-/** When the nth saying of a word starts, in words.json. It throws if the word isn't there: after a new script or take,
- *  fix W and every shot follows (each shot's a, b and action times come from W, never from raw seconds). */
+/** When the nth saying of a word starts. Throws if it isn't there: after a new take, every time below follows. */
 function at(w: string, n = 0) {
   const hit = WORDS.filter((x) => x.w === w)[n];
-  if (!hit) throw new Error(`starter: "${w}" (#${n}) is not in words.json: update W in film.ts`);
+  if (!hit) throw new Error(`vet: "${w}" (#${n}) is not in words.json`);
   return hit.s;
+}
+function endOf(w: string, n = 0) {
+  const hit = WORDS.filter((x) => x.w === w)[n];
+  if (!hit) throw new Error(`vet: "${w}" (#${n}) is not in words.json`);
+  return hit.e;
 }
 const W = {
   open: 0,
-  replace: at('Replace'),
-  then: at('Then'),
-  cast: at('cast'),
-  and: at('and'),
-  end: WORDS[WORDS.length - 1].e + 0.45, // the worked example ends 0.45 s after the last word, no hold
+  V0: at('V'), T0: at('T'), she: at('She'), every: at('Every'), when: at('when'), study: at('mi', 1),
+  A: at('A'), B: at('B'), C: at('C'), know: at('Mi'), one: at('one'), week: at('One'), whole: at('Whole'),
+  monday: at('Monday'), seh: at('Mommy', 2), time: at('Time'), V1: at('V', 1), gone: at('Mi', 1), under: at('Under'),
+  leave: at('Mi', 2), pon: at('pon'), N: at('N'), O: at('O'), look: at('Mommy', 3), long: at('long'), den: at('Den'),
+  T2: at('T', 2), R: at('R'), E2: at('E', 2), A2: at('A', 1), T3: at('T', 3), run: at('Mi', 3), straight: at('straight'),
+  have: at('Mommy', 4), carrier: at('carrier'), carrierEnd: endOf('carrier'), read: at('Mi', 4), lawd: at('LAAAWD'),
+  end: WORDS[WORDS.length - 1].e + 0.45,
 };
 export const DURATION = W.end;
 
-/** Lip sync on the words (mill's viseme): a new mouth shape every 2 frames inside a word (1 closed smile, 2 small open,
- *  3 teeth, 4 "O"), a closed smile between. Only for a character saying the words; a narrator off screen needs none. */
-function mouth(t: number) {
+/** Lip sync on the words: a mouth shape 0..1 that changes every 2 frames inside a word, shut between words. */
+function mouth(t: number, a = 0, b = 1e9) {
+  if (t < a || t > b) return 0;
   for (const x of WORDS) {
     if (t < x.s - 0.03 || t >= x.e) continue;
     const k = Math.floor((t - x.s + 0.03) * 15);
     const h = Math.abs(Math.sin(k * 12.9898 + x.s * 78.233) * 43758.5453) % 1;
-    return k === 0 ? 2 : h < 0.4 ? 3 : h < 0.65 ? 2 : h < 0.85 ? 4 : 1;
+    return k === 0 ? 0.35 : h < 0.4 ? 0.7 : h < 0.65 ? 0.35 : h < 0.85 ? 1 : 0.1;
   }
-  return 1;
+  return 0;
 }
 
-const HEAD = MARK.clone().add(V(0, 1.24, 0)); // the host's face: a 1.5 m actor's head centre is at 0.82 of his height
-const WALK_TO = V(1.75, 0, 2.05); // where he walks to in shot 3, towards the lamp post
+// ---------------------------------------------------------------- the marks
+const CAT_K = V(0.35, 0, 0.15); // Sir Biscuit's spot in the kitchen
+const CAT_HEAD = (p: THREE.Vector3) => p.clone().add(V(0, 0.66, 0.05)); // his eyes, from where his feet are
+const MOM_K = V(-0.45, 0, 0.55); // Mommy in the kitchen
+const MOM_HEAD = (p: THREE.Vector3) => p.clone().add(V(0, 1.72, 0));
+const CAT_L = V(-6.75, 0, 0.15); // the cat reading, behind the book
+const LETTERS: [string, number][] = [['T1', 0], ['R', 1], ['E', 2], ['A', 3], ['T2', 4]];
 
-/** The shot list (YOURS), written once for both looks. A film with one look drops L and names its looks directly. */
-function shots(L: Look): Shot[] {
+/** The shot list. Every a and b, and every action time, comes from W. */
+function shots(): Shot[] {
   const S: Shot[] = [
     {
-      // a camera move: a steady crane down past the lamp post onto the place, the host small at his mark
-      id: 'wide: the place, past the lamp post',
-      a: W.open, b: W.replace, look: L,
-      hand: 0.4, // a steady move (mill round 77: 10 to 16% of the reference's camera is a steady push or pull)
-      cam: (t) => {
-        const k = easeInOutSine(remap(t, W.open, W.replace + 0.3));
-        return { pos: drift(V(5.6, 3.1, 8.6).lerp(V(2.6, 1.55, 6.3), k), t), tgt: V(1.0, 2.6, 0).lerp(V(0.3, 1.25, 1.3), k), fov: lerp(54, 44, k) };
-      },
-      act: (t, f) => f.put('host', MARK, { face: 'neutral', arms: 'hips', armsFrom: 'down', armsK: smoothstep(1.0, 1.4, t), turn: 0.3, look: 0.4 }),
-    },
-    {
-      // a close-up with depth of field, handheld at the default: a three-quarter angle puts the dark door behind him
-      id: 'close-up: the host says the line',
-      a: W.replace, b: W.then, look: L,
-      aperture: 4, // the door 2 m behind him blurs about 8 px, his face stays sharp; ink lines fade where it's soft
-      shutterMax: 0.25, // a face never smears past readable
-      cam: (t) => ({ pos: move(t, W.replace, W.then, HEAD.clone().add(V(1.55, 0.05, 1.55)), HEAD.clone().add(V(1.32, 0.02, 1.32)), easeInOutSine), tgt: HEAD.clone().add(V(0, -0.14, 0)), fov: 40 }),
-      act: (t, f) =>
-        f.put('host', MARK, { face: t < at('your', 1) ? 'smug' : 'determined', arms: 'shrug', armsFrom: 'hips', armsK: smoothstep(W.replace, W.replace + 0.4, t), turn: -0.2, talk: mouth(t) }),
-    },
-    {
-      // a dissolve to a new angle, low and handheld: he walks over to the lamp post and points at it
-      id: 'low angle: he walks to the lamp post (on a dissolve)',
-      a: W.then, b: W.and, look: L, dissolve: true,
-      hand: 1.4, // a livelier handheld
-      cam: (t) => ({ pos: move(t, W.then, W.and, V(-1.9, 0.45, 5.0), V(-1.4, 0.5, 4.7)), tgt: move(t, W.then, W.and, MARK.clone().lerp(LAMP, 0.4).setY(1.7), LAMP.clone().lerp(WALK_TO, 0.35).setY(2.2)), fov: 54 }),
+      id: 'hook: Mommy on the phone, side-eye',
+      a: W.open, b: W.V0, look: KITCHEN_DAY, aperture: 3,
+      cam: (t) => ({ pos: move(t, W.open, W.V0, MOM_HEAD(MOM_K).add(V(0.8, -0.2, 2.2)), MOM_HEAD(MOM_K).add(V(0.65, -0.18, 1.8)), easeOutCubic), tgt: MOM_HEAD(MOM_K).add(V(0, -0.08, 0)), fov: 38 }),
       act: (t, f) => {
-        const k = easeInOutSine(remap(t, W.then + 0.2, W.cast + 0.3));
-        const walking = k > 0 && k < 1;
-        // walk: the cycle's phase while he moves (undefined = standing); arms ease from one gesture to the next
-        f.put('host', MARK.clone().lerp(WALK_TO, k), { face: walking ? 'determined' : 'smirk', arms: 'point', armsFrom: 'down', armsK: smoothstep(W.cast + 0.3, W.cast + 0.7, t), walk: walking ? t * 1.7 : undefined, turn: 0.5 });
+        f.mom(MOM_K, 0.35, { phone: true, armR: 1, look: [0.9, -0.6], mouth: mouth(t), squint: 0.3 });
+        f.cat(CAT_K, -0.4, { lids: 0.3 });
       },
     },
     {
-      // a cut to the closing wide: the camera pulls back and rises, ending on the moon's bearing (world.ts MOON_SKY)
-      id: 'end: pull back and rise',
-      a: W.and, b: W.end, look: L,
-      hand: 0.5,
-      cam: (t) => ({ pos: move(t, W.and, W.end + 0.4, V(4.2, 1.6, 7.0), V(5.2, 3.4, 12.0), easeOutCubic), tgt: move(t, W.and, W.end + 0.4, V(2.1, 1.7, 1.8), V(1.2, 2.9, -1.0), easeOutCubic), fov: 50 }),
-      act: (t, f) => f.put('host', WALK_TO, { face: 'laugh', arms: 'up', armsFrom: 'point', armsK: smoothstep(W.and, W.and + 0.35, t), turn: 0.2 }),
+      id: 'his ears go up at the letters',
+      a: W.V0, b: W.she, look: KITCHEN_DAY, aperture: 4, shutterMax: 0.25,
+      cam: (t) => ({ pos: move(t, W.V0, W.she, CAT_HEAD(CAT_K).add(V(0.25, 0.05, 2.0)), CAT_HEAD(CAT_K).add(V(0.2, 0.03, 1.6))), tgt: CAT_HEAD(CAT_K).add(V(0, -0.02, 0)), fov: 36 }),
+      act: (t, f) => {
+        const perk = smoothstep(W.T0, W.T0 + 0.15, t);
+        f.cat(CAT_K, 0.05, { lids: lerp(0.4, 0.1, perk), pupil: lerp(1, 1.8, perk), look: [-0.6, 0.2], head: [0, -0.15 * perk, 0.08] });
+        f.mom(MOM_K, 0.35, { phone: true, armR: 1 });
+      },
+    },
+    {
+      id: 'deadpan close-up: she tink mi cyaan spell',
+      a: W.she, b: W.every, look: KITCHEN_DAY, aperture: 5, shutterMax: 0.25,
+      cam: (t) => ({ pos: move(t, W.she, W.every, CAT_HEAD(CAT_K).add(V(-0.08, 0.0, 1.3)), CAT_HEAD(CAT_K).add(V(-0.06, 0.0, 1.05))), tgt: CAT_HEAD(CAT_K), fov: 34 }),
+      act: (t, f) => f.cat(CAT_K, 0.05, { lids: 0.55, look: [0.2, 0], head: [0, 0, -0.1], mouth: 0.4 * mouth(t) }),
+    },
+    {
+      id: 'night: the living room, the lamp (on a dissolve)',
+      a: W.every, b: W.when, look: LIVING_NIGHT, dissolve: true, hand: 0.5,
+      cam: (t) => ({ pos: move(t, W.every, W.when + 0.3, LIVING.clone().add(V(2.6, 1.6, 4.4)), LIVING.clone().add(V(1.6, 1.2, 3.6)), easeInOutSine), tgt: LIVING.clone().add(V(-0.6, 0.6, -0.4)), fov: 50 }),
+      act: (t, f) => f.cat(CAT_L, 0.2, { lids: 0.2, glasses: false }),
+    },
+    {
+      id: 'Mommy asleep',
+      a: W.when, b: W.study, look: BED_NIGHT, aperture: 2,
+      cam: (t) => ({ pos: move(t, W.when, W.study, BED.clone().add(V(1.6, 1.5, 1.6)), BED.clone().add(V(1.2, 1.3, 1.1))), tgt: BED.clone().add(V(0, 0.75, -0.6)), fov: 40 }),
+      act: (t, f) => f.mom(BED.clone().add(V(0, 0.62, 0.95)), 0, { lie: true, lids: 1, mouth: 0.15 + 0.1 * Math.sin(t * 2.2) }),
+    },
+    {
+      id: 'mi study: glasses on, under the lamp',
+      a: W.study, b: W.A, look: LIVING_NIGHT, aperture: 3,
+      cam: (t) => ({ pos: move(t, W.study, W.A, CAT_HEAD(CAT_L).add(V(0.7, 0.15, 2.4)), CAT_HEAD(CAT_L).add(V(0.55, 0.1, 2.0))), tgt: CAT_HEAD(CAT_L).add(V(0, -0.15, 0.2)), fov: 42 }),
+      act: (t, f) => {
+        f.page('A');
+        f.cat(CAT_L, 0, { glasses: t > W.study + 0.25, lids: 0.25, look: [0, -0.8], head: [0.3, 0, 0], pawR: t < W.study + 0.35 ? smoothstep(W.study, W.study + 0.2, t) : 0 });
+      },
+    },
+    page('A fi apple', 'A', W.A, W.B, 0),
+    page('B fi bird', 'B', W.B, W.C, 1),
+    page('C fi cat', 'C', W.C, W.know, 2),
+    {
+      id: 'mi know dat one already',
+      a: W.know, b: W.one, look: LIVING_NIGHT, aperture: 5, shutterMax: 0.25,
+      cam: (t) => ({ pos: move(t, W.know, W.one, CAT_HEAD(CAT_L).add(V(0.3, 0.05, 1.6)), CAT_HEAD(CAT_L).add(V(0.25, 0.04, 1.35))), tgt: CAT_HEAD(CAT_L), fov: 36 }),
+      act: (t, f) => f.cat(CAT_L, 0.1, { glasses: true, lids: 0.6, look: [0.4, 0.1], head: [0, 0.1, 0.12], mouth: 0.4 * mouth(t) }),
+    },
+    {
+      id: 'punch in: already',
+      a: W.one, b: W.week, look: LIVING_NIGHT, aperture: 6, shutterMax: 0.25,
+      cam: (t) => ({ pos: move(t, W.one, W.week, CAT_HEAD(CAT_L).add(V(0.15, 0.03, 1.05)), CAT_HEAD(CAT_L).add(V(0.12, 0.03, 0.95))), tgt: CAT_HEAD(CAT_L), fov: 34 }),
+      act: (t, f) => f.cat(CAT_L, 0.1, { glasses: true, lids: 0.68, look: [0.8, 0.1], head: [0, 0.18, 0.15], mouth: 0.4 * mouth(t) }),
+    },
+    {
+      id: 'one week: the calendar flips',
+      a: W.week, b: W.whole, look: KITCHEN_DAY, hand: 0.6,
+      cam: (t) => ({ pos: move(t, W.week, W.whole, V(-2.2, 1.75, -1.45), V(-2.2, 1.75, -1.6)), tgt: V(-2.2, 1.75, -2.5), fov: 40 }),
+      act: (t, f) => f.world.calendar(remap(t, W.week, W.whole - 0.1) * 6),
+    },
+    {
+      id: 'whole alphabet: Z, chest out',
+      a: W.whole, b: W.monday, look: LIVING_NIGHT, aperture: 2.5,
+      cam: (t) => ({ pos: move(t, W.whole, W.monday, CAT_HEAD(CAT_L).add(V(-0.3, -0.3, 1.7)), CAT_HEAD(CAT_L).add(V(-0.45, -0.2, 2.3)), easeOutCubic), tgt: CAT_HEAD(CAT_L).add(V(0, -0.05, 0)), fov: 42 }),
+      act: (t, f) => {
+        f.page('Z');
+        f.cat(CAT_L, -0.1, { glasses: true, lids: 0.35, head: [-0.25, 0, 0], squash: 1.06, look: [0, 0.5] });
+      },
+    },
+    {
+      id: 'Monday: the kitchen by day, Mommy smiling',
+      a: W.monday, b: W.seh, look: KITCHEN_DAY, dissolve: true, hand: 0.6,
+      cam: (t) => ({ pos: move(t, W.monday, W.seh, V(1.8, 1.5, 3.6), V(1.3, 1.4, 3.0)), tgt: V(-0.3, 0.9, 0), fov: 48 }),
+      act: (t, f) => {
+        f.mom(MOM_K, 0.25, { behind: 1, smile: 1, look: [0.6, -0.5] });
+        f.cat(CAT_K, -0.2, { lids: 0.4, look: [-0.5, 0.3] });
+        f.carrierAt(MOM_K.clone().add(V(0.1, 0.25, -0.55)), 0);
+      },
+    },
+    {
+      id: 'Mommy: time fi di V-E-T',
+      a: W.seh, b: W.V1, look: KITCHEN_DAY, aperture: 3,
+      cam: (t) => ({ pos: move(t, W.seh, W.V1, MOM_HEAD(MOM_K).add(V(0.5, -0.3, 2.2)), MOM_HEAD(MOM_K).add(V(0.4, -0.25, 1.8))), tgt: MOM_HEAD(MOM_K).add(V(0, -0.1, 0)), fov: 38 }),
+      act: (t, f) => {
+        f.mom(MOM_K, 0.2, { behind: 1, smile: 0.8, mouth: mouth(t), look: [0.4, -0.7], head: [0.12, 0.1, 0] });
+        f.carrierAt(MOM_K.clone().add(V(0.1, 0.25, -0.55)), 0);
+      },
+    },
+    {
+      id: 'low: the carrier behind her back',
+      a: W.V1, b: W.gone, look: KITCHEN_DAY, aperture: 2.5,
+      cam: (t) => ({ pos: move(t, W.V1, W.gone, MOM_K.clone().add(V(-0.9, 0.35, -1.6)), MOM_K.clone().add(V(-0.7, 0.4, -1.3))), tgt: MOM_K.clone().add(V(0.05, 0.55, -0.4)), fov: 44 }),
+      act: (t, f) => {
+        f.mom(MOM_K, 0.2, { behind: 1, smile: 0.8 });
+        f.carrierAt(MOM_K.clone().add(V(0.1, 0.25, -0.55)), 0);
+      },
+    },
+    {
+      id: 'mi gone: the empty cushion',
+      a: W.gone, b: W.under, look: BED_DAY, hand: 1.3,
+      cam: (t) => ({ pos: move(t, W.gone, W.under, CUSHION.clone().add(V(0.9, 1.5, 2.6)), CUSHION.clone().add(V(0.6, 1.2, 2.0)), easeOutCubic), tgt: CUSHION.clone().add(V(0, 0.1, 0)), fov: 42 }),
+    },
+    {
+      id: 'under di bed: two eyes in the dark',
+      a: W.under, b: W.leave, look: { ...BED_DAY, key: 0.9, hemi: 0.5, grade: { ...BED_DAY.grade, exposure: 0.85 } }, hand: 0.5,
+      cam: (t) => ({ pos: move(t, W.under, W.leave, BED.clone().add(V(-0.2, 0.18, 2.6)), BED.clone().add(V(-0.15, 0.18, 2.2))), tgt: BED.clone().add(V(-0.1, 0.17, 0.7)), fov: 40 }),
+      act: (t, f) => f.cat(BED.clone().add(V(-0.1, 0, 0.7)), 0, { squash: 0.42, lids: 0.35, pupil: 2.2, look: [0, 0] }),
+    },
+    {
+      id: 'the message on the fridge',
+      a: W.leave, b: W.pon, look: KITCHEN_DAY, hand: 0.6,
+      cam: (t) => ({ pos: move(t, W.leave, W.pon, FRIDGE.clone().add(V(1.3, 1.1, 2.6)), FRIDGE.clone().add(V(1.0, 1.05, 2.1))), tgt: FRIDGE.clone().add(V(0, 0.95, 0.3)), fov: 46 }),
+      act: (t, f) => {
+        f.cat(FRIDGE.clone().add(V(0.05, 0, 0.75)), Math.PI, { pawR: 1, pawL: 0.7, lean: -0.25, squash: 1.15 });
+        f.message(['N', 'O'], 1);
+      },
+    },
+    {
+      id: 'push in to the door',
+      a: W.pon, b: W.N, look: KITCHEN_DAY, aperture: 2,
+      cam: (t) => ({ pos: move(t, W.pon, W.N, MAGNETS.clone().add(V(0.35, 0.05, 1.2)), MAGNETS.clone().add(V(0.25, 0.03, 0.85))), tgt: MAGNETS.clone(), fov: 42 }),
+      act: (t, f) => f.message(['N', 'O'], 1),
+    },
+    {
+      id: 'N. O.',
+      a: W.N, b: W.look, look: KITCHEN_DAY, hand: 0.4,
+      cam: (t) => ({ pos: move(t, W.N, W.look, MAGNETS.clone().add(V(0.0, 0.02, 1.05)), MAGNETS.clone().add(V(0.0, 0.02, 0.9))), tgt: MAGNETS.clone(), fov: 36 }),
+      act: (t, f) => f.message(['N', 'O'], 1, [W.N, W.O], t),
+    },
+    {
+      id: 'Mommy looks at it a long time',
+      a: W.look, b: W.long, look: KITCHEN_DAY, aperture: 3,
+      cam: (t) => ({ pos: move(t, W.look, W.long, FRIDGE.clone().add(V(0.3, 1.45, 0.05)), FRIDGE.clone().add(V(0.25, 1.45, 0.2))), tgt: FRIDGE.clone().add(V(0.15, 1.55, 1.6)), fov: 44 }),
+      act: (t, f) => f.mom(FRIDGE.clone().add(V(0.15, 0, 1.6)), Math.PI, { squint: 0.8, look: [0, -0.3], head: [0.1, 0, 0.08] }),
+    },
+    {
+      id: 'closer: the squint',
+      a: W.long, b: W.den, look: KITCHEN_DAY, aperture: 4, shutterMax: 0.25,
+      cam: (t) => ({ pos: move(t, W.long, W.den, FRIDGE.clone().add(V(0.18, 1.62, 0.35)), FRIDGE.clone().add(V(0.18, 1.62, 0.48))), tgt: FRIDGE.clone().add(V(0.15, 1.66, 1.6)), fov: 36 }),
+      act: (t, f) => f.mom(FRIDGE.clone().add(V(0.15, 0, 1.6)), Math.PI, { squint: 1, look: [0, -0.3], head: [0.1, 0, -0.12] }),
+    },
+    {
+      id: 'den she write back',
+      a: W.den, b: W.T2, look: KITCHEN_DAY, aperture: 2,
+      cam: (t) => ({ pos: move(t, W.den, W.T2, FRIDGE.clone().add(V(0.9, 1.75, 2.6)), FRIDGE.clone().add(V(0.7, 1.65, 2.2))), tgt: MAGNETS.clone(), fov: 40 }),
+      act: (t, f) => {
+        f.mom(FRIDGE.clone().add(V(0.15, 0, 0.85)), Math.PI, { reach: smoothstep(W.den, W.den + 0.4, t) * 0.9, smile: 0.6 });
+        f.message(['N', 'O'], 1);
+      },
+    },
+    {
+      id: 'T. R. E. A. T.',
+      a: W.T2, b: W.run, look: KITCHEN_DAY, hand: 0.4,
+      cam: (t) => ({ pos: move(t, W.T2, W.run, MAGNETS.clone().add(V(0.0, 0.02, 1.35)), MAGNETS.clone().add(V(0.0, 0.02, 1.15))), tgt: MAGNETS.clone(), fov: 38 }),
+      act: (t, f) => f.message(LETTERS.map((x) => x[0]), 0.62, [W.T2, W.R, W.E2, W.A2, W.T3], t),
+    },
+    {
+      id: 'mi run come: out from under the bed',
+      a: W.run, b: W.straight, look: BED_DAY, hand: 1.5,
+      cam: (t) => shake({ pos: BED.clone().add(V(-0.4, 0.3, 2.9)), tgt: BED.clone().add(V(-0.2, 0.3, 1.0)), fov: 44 }, t, W.run + 0.1, 0.02, 5),
+      act: (t, f) => {
+        const k = easeInOutSine(remap(t, W.run, W.straight));
+        f.cat(BED.clone().add(V(-0.1, 0, 0.45)).lerp(BED.clone().add(V(-0.5, 0, 2.6)), k), 0, { run: 1, ears: 0.6, pupil: 2.5, lids: 0, tail: t * 9 });
+      },
+    },
+    {
+      id: 'straight out: across the kitchen to the carrier',
+      a: W.straight, b: W.have, look: KITCHEN_DAY, hand: 1.4,
+      cam: (t) => ({ pos: move(t, W.straight, W.have, CARRIER.clone().add(V(0.4, 0.45, 2.8)), CARRIER.clone().add(V(0.2, 0.45, 2.4))), tgt: CARRIER.clone().add(V(0, 0.25, 0)), fov: 46 }),
+      act: (t, f) => {
+        const k = easeInOutSine(remap(t, W.straight, W.have - 0.1));
+        f.cat(CARRIER.clone().add(V(2.2, 0, 1.4)).lerp(CARRIER.clone().add(V(0, 0, 0.1)), k), -2.2, { run: 1, ears: 0.5, pupil: 2.5, tail: t * 9 });
+        f.carrierAt(CARRIER, -1.6);
+      },
+    },
+    {
+      id: 'Mommy have di carrier: the door slams',
+      a: W.have, b: W.read, look: KITCHEN_DAY, aperture: 2.5,
+      cam: (t) => shake({ pos: CARRIER.clone().add(V(0.5, 0.8, 2.9)), tgt: CARRIER.clone().add(V(-0.2, 0.75, -0.3)), fov: 46 }, t, W.carrierEnd - 0.1, 0.03, 6),
+      act: (t, f) => {
+        f.carrierAt(CARRIER, -1.6 * (1 - smoothstep(W.carrier, W.carrierEnd - 0.1, t)));
+        f.cat(CARRIER.clone().add(V(0, 0.02, -0.4)), 0, { squash: 0.9, pupil: 2.2, lids: 0, ears: 0.4 }, 0.6);
+        f.mom(CARRIER.clone().add(V(-0.5, 0, -0.5)), 0.3, { smile: 1, reach: 0.4, look: [0.2, -1] });
+      },
+    },
+    {
+      id: 'mi read too good: behind the bars',
+      a: W.read, b: W.lawd, look: KITCHEN_DAY, aperture: 4, shutterMax: 0.25,
+      cam: (t) => ({ pos: move(t, W.read, W.lawd, CARRIER.clone().add(V(0.05, 0.34, 1.5)), CARRIER.clone().add(V(0.03, 0.33, 1.25))), tgt: CARRIER.clone().add(V(0, 0.3, -0.4)), fov: 34 }),
+      act: (t, f) => {
+        f.carrierAt(CARRIER, 0);
+        f.cat(CARRIER.clone().add(V(0, 0.02, -0.4)), 0, { squash: 0.9, lids: 0.6, look: [0, 0], mouth: 0.4 * mouth(t) }, 0.6);
+      },
+    },
+    {
+      id: 'LAAAWD!',
+      a: W.lawd, b: W.end, look: KITCHEN_DAY, aperture: 6, shutterMax: 0.4,
+      cam: (t) => shake({ pos: CARRIER.clone().add(V(0, 0.33, lerp(1.3, 1.0, easeOutCubic(remap(t, W.lawd, W.lawd + 0.25))))), tgt: CARRIER.clone().add(V(0, 0.3, -0.4)), fov: lerp(34, 26, easeOutCubic(remap(t, W.lawd, W.lawd + 0.2))) }, t, W.lawd, 0.035, 4),
+      act: (t, f) => {
+        f.carrierAt(CARRIER, 0);
+        f.cat(CARRIER.clone().add(V(0, 0.02, -0.4)), 0, { squash: 0.9, lids: 0, pupil: 2.5, ears: 1, mouth: t < W.end - 0.35 ? 1 : 0.5, head: [-0.2, 0, 0] }, 0.6);
+      },
     },
   ];
-  // the wide flies into the close-up instead of cutting: one camera move of 0.9 s centred on "Replace"
-  joinAt(S, 'wide', W.replace);
   return S;
+}
+
+/** A top-down shot of the book open at a letter, the cat's paw coming in on the third. */
+function page(id: string, p: Page, a: number, b: number, i: number): Shot {
+  const off = [V(0.05, 1.15, 0.45), V(-0.08, 1.1, 0.4), V(0.02, 1.2, 0.5)][i];
+  return {
+    id, a, b, look: LIVING_NIGHT, hand: 0.5,
+    cam: (t) => ({ pos: move(t, a, b, BOOK.clone().add(off), BOOK.clone().add(off.clone().multiplyScalar(0.82))), tgt: BOOK.clone().add(V(0, 0, 0.0)), fov: 44 }),
+    act: (t, f) => {
+      f.page(p);
+      if (i === 2) f.cat(BOOK.clone().add(V(0.15, 0, -0.75)), 0, { glasses: true, pawR: smoothstep(a + 0.3, a + 0.5, t) * (1 - smoothstep(a + 0.7, a + 0.85, t)), lean: 0.3, lids: 0.6, look: [0, -1] });
+    },
+  };
 }
 
 /** Blend two looks (or grades) k of the way from a to b: numbers, number arrays, '#rrggbb' colours and Vector3s blend,
@@ -229,75 +429,101 @@ function blendObj(a: object, b: object, k: number): object {
 }
 
 // ---------------------------------------------------------------- the film
-type Who = 'host'; // YOURS: one name per character
-
 export class Film {
   core: Core;
   scene = new THREE.Scene();
   world: World;
   sky = new Sky();
-  cast: Record<Who, Actor>;
+  catM: Cat;
+  momM: Person;
   hemi = new THREE.HemisphereLight();
   key = new THREE.DirectionalLight('#ffffff', 1);
   fog = new THREE.FogExp2('#000000', 0.01);
   env: Record<EnvKind, THREE.Texture>;
   readonly shots: Shot[];
-  private trim: Partial<Grade>;
-  private placed = new Set<Who>();
-  private redraw = true;
+  private trim: Partial<Grade> = TRIM;
+  private placed = new Set<string>();
   private curT = 0;
   private probeCams = [new THREE.PerspectiveCamera(), new THREE.PerspectiveCamera()];
 
-  static create(canvas: HTMLCanvasElement, o: { width: number; height: number; scale: number }, mode: Mode) {
-    return new Film(canvas, o, mode);
+  static create(canvas: HTMLCanvasElement, o: { width: number; height: number; scale: number }) {
+    return new Film(canvas, o);
   }
 
-  private constructor(canvas: HTMLCanvasElement, o: { width: number; height: number; scale: number }, mode: Mode) {
+  private constructor(canvas: HTMLCanvasElement, o: { width: number; height: number; scale: number }) {
     this.core = new Core(canvas, o);
-    this.shots = shots(LOOKS[mode]);
-    this.trim = TRIM[mode];
+    this.shots = shots();
     this.env = skyLight(this.core.renderer);
     const s = this.scene;
     s.fog = this.fog;
     s.add(this.hemi, this.key, this.key.target, this.sky.mesh);
+    this.sky.mesh.visible = false; // indoors: the walls are the background
     this.key.castShadow = true;
-    this.key.shadow.mapSize.set(4096, 4096);
+    this.key.shadow.mapSize.set(2048, 2048);
     this.key.shadow.bias = -0.0003;
-    this.key.shadow.normalBias = 0.025;
+    this.key.shadow.normalBias = 0.02;
     this.key.shadow.camera.near = 1;
     this.key.shadow.camera.far = 140;
     this.sky.mat.uniforms.uMoonDir.value.copy(MOON_SKY);
     this.world = buildWorld(s);
-    // YOURS: the cast. Design your own (engine.md, "The cast"): colours, hat, hair, height, extras and a seed
-    this.cast = {
-      host: new Actor({ body: '#3f8a6a', shirt: '#f3efe6', hat: 'flatcap', hatColor: '#6a3e5e', hair: '#c9844a', scarf: '#f2b33c', scarfDots: '#fff4d8', blush: true, height: 1.5, seed: 31 }),
-    };
-    for (const a of Object.values(this.cast)) {
-      s.add(a.mesh, a.blob);
-      a.hide();
-    }
+    // Sir Biscuit (PILES.md, concept 1): tuxedo, mint eyes, a coral bow tie, our tam. Mommy: our own design, not theirs.
+    this.catM = new Cat({ fur: '#24242e', bib: '#f4f1ea', eye: '#8be0a4', bow: '#ff6f61', tam: true });
+    this.momM = new Person({ skin: '#8d5a3b', hair: '#2a1a14', top: '#c79bff', trousers: '#3a4a7a', glasses: '#2a2030' });
+    s.add(this.catM.root, this.momM.root);
     this.core.collect(s); // last: every mesh built so far gets its normal material for the ink pass
   }
 
-  /** Place a character with its feet at p, facing the camera, in a Pose (engine/cast.ts: face, arms, turn, walk, talk). */
-  put(who: Who, p: THREE.Vector3, pose: Pose, flip = false) {
-    const a = this.cast[who];
-    a.place(p.x, p.y, p.z, this.core.camera, flip);
-    if (this.redraw) a.draw(this.alive(who, pose)); // drawn once a frame, not per motion-blur subframe
-    this.placed.add(who);
+  /** Place Sir Biscuit with his feet at p, turned ry radians (0 faces +z, towards most cameras). */
+  cat(p: THREE.Vector3, ry: number, pose: CatPose, scale = 1) {
+    this.catM.root.position.copy(p);
+    this.catM.root.scale.setScalar(scale);
+    this.catM.root.rotation.y = ry;
+    this.catM.pose(this.alive(pose, 0), this.curT);
+    this.catM.root.visible = true;
+    this.placed.add('cat');
+  }
+  mom(p: THREE.Vector3, ry: number, pose: PersonPose) {
+    this.momM.root.position.copy(p);
+    this.momM.root.rotation.y = ry;
+    this.momM.pose(pose.lie ? pose : { ...pose, lids: Math.max(pose.lids ?? 0, this.blink(1)) }, this.curT);
+    this.momM.root.visible = true;
+    this.placed.add('mom');
+  }
+  page(p: Page) {
+    this.world.page(p);
+  }
+  carrierAt(p: THREE.Vector3, door: number) {
+    this.world.carrier.position.copy(p);
+    this.world.carrierDoor.rotation.y = door;
+  }
+  /** Show these magnets on the fridge, in a row centred on MAGNETS; each pops on at its time (if given). */
+  message(keys: string[], spacing: number, times?: number[], t = 0) {
+    for (const m of Object.values(this.world.magnets)) m.visible = false;
+    const n = keys.length;
+    keys.forEach((k, i) => {
+      const m = this.world.magnets[k];
+      const t0 = times ? times[i] - 0.04 : -1;
+      if (times && t < t0) return;
+      const pop = times ? easeOutCubic(remap(t, t0, t0 + 0.12)) : 1;
+      m.visible = true;
+      m.position.copy(MAGNETS).add(V((i - (n - 1) / 2) * 0.15 * spacing * 1.6, 0, 0));
+      m.scale.setScalar(0.6 + 0.4 * pop + 0.12 * Math.sin(Math.PI * pop));
+      m.rotation.z = 0.08 * Math.sin(i * 2.3);
+    });
   }
 
-  /** Nobody is ever still: a slow sway, breathing and a blink every 3.2 s, each actor on his own phase. */
-  private alive(who: Who, pose: Pose): Pose {
+  private blink(ph: number) {
+    return (this.curT + ph * 0.61) % 3.2 < 0.09 ? 1 : 0;
+  }
+  /** Nobody is ever still: breathing, a little sway and a blink every 3.2 s. */
+  private alive(p: CatPose, ph: number): CatPose {
     const T = this.curT;
-    const ph = 1.7 * (Object.keys(this.cast).indexOf(who) + 1);
-    const closed = pose.face === 'laugh' || pose.face === 'sleepy' || pose.face === 'blow';
+    const [hp, hy, hr] = p.head ?? [0, 0, 0];
     return {
-      ...pose,
-      tilt: (pose.tilt ?? 0) + 0.05 * Math.sin(T * 1.6 + ph) + 0.02 * Math.sin(T * 3.3 + 2 * ph),
-      lean: (pose.lean ?? 0) + 0.02 * Math.sin(T * 1.05 + 3 * ph),
-      bob: (pose.bob ?? 0) + 2.5 * Math.sin(T * 2.3 + ph),
-      blink: pose.blink || (!closed && (T + ph * 0.61) % 3.2 < 0.09),
+      ...p,
+      head: [hp + 0.03 * Math.sin(T * 1.7 + ph), hy + 0.04 * Math.sin(T * 0.9 + ph), hr + 0.025 * Math.sin(T * 1.3 + 2 * ph)],
+      squash: (p.squash ?? 1) * (1 + 0.012 * Math.sin(T * 3.1 + ph)),
+      lids: Math.max(p.lids ?? 0, this.blink(ph)),
     };
   }
 
@@ -339,24 +565,19 @@ export class Film {
     }
     this.fog.color.set(look.fog);
     this.fog.density = look.fogDensity;
-    const u = this.sky.mat.uniforms;
-    const k = look.sky;
-    u.uTop.value.set(k.top);
-    u.uHorizon.value.set(k.horizon);
-    u.uBottom.value.set(k.bottom);
-    u.uCloudCol.value.set(k.cloudCol);
-    [u.uClouds.value, u.uStars.value, u.uMoon.value, u.uBands.value, u.uRanges.value] = [k.clouds, k.stars, k.moon, k.bands, 0];
-    this.sky.mesh.position.copy(cam.pos); // the dome follows the camera: it's at infinity
-    // the set's practicals (YOURS: whatever your set lights up)
+    this.sky.mesh.position.copy(cam.pos);
+    // the practicals: the floor lamp at night, the window by day, the bedroom's night light
     const w = this.world;
-    w.lampLight.intensity = 10 * look.lamp; // decay 2 (world.ts): it pools on the wall and the cobbles, the rest stays blue
-    w.lampGlass.emissiveIntensity = 3.2 * look.lamp;
-    w.windowGlass.emissiveIntensity = 1.3 * look.lamp;
-    w.windowGlass.color.set(look.lamp > 0 ? '#2a2420' : '#6a7480'); // at night the room glows; by day it's dim glass
-    for (const a of Object.values(this.cast)) {
-      (a.colorMat.uniforms.uTint.value as THREE.Color).setRGB(...look.tint);
-      (a.colorMat.uniforms.uRim.value as THREE.Color).setRGB(0, 0, 0); // a warm rim from a fire (mill's blast): off
-    }
+    const day = look.envKind === 'day';
+    w.lampLight.intensity = 7 * look.lamp;
+    w.lampShade.emissiveIntensity = 0.3 + 1.2 * look.lamp;
+    w.sunWindow.color.set(day ? '#bfe6ff' : '#1c2a55');
+    w.sunWindow.emissive.set(day ? '#bfe6ff' : '#2a3a70');
+    w.nightLight.intensity = day ? 0 : 1.6;
+    this.renderer.shadowMap.needsUpdate = true;
+  }
+  private get renderer() {
+    return this.core.renderer;
   }
 
   /** Point a camera along a Cam (the film's camera, or a probe for the shutter). */
@@ -392,18 +613,15 @@ export class Film {
   }
 
   private renderShot(shot: Shot, t: number, weight: number) {
-    // a thumbnail can set its own fixed camera (Film.tsx's `thumbCam` prop); unset for the film
-    const tc = (globalThis as { __thumbCam?: { pos: number[]; tgt: number[]; fov: number } | null }).__thumbCam;
-    // a joined shot: the part on screen for the action, lens and handheld; inside the move, the two looks blended
     const bl = this.blendAt(shot, t);
     const p: Shot = { ...(shot.part ? shot.part(t) : shot), look: bl.look, aperture: bl.aperture };
-    const cam = tc ? { pos: V(tc.pos[0], tc.pos[1], tc.pos[2]), tgt: V(tc.tgt[0], tc.tgt[1], tc.tgt[2]), fov: tc.fov } : handheld(shot.cam(t), t, p.hand ?? 1);
-    this.aim(this.core.camera, cam); // before act: put() turns the cast to face this camera
+    const cam = handheld(shot.cam(t), t, p.hand ?? 1);
+    this.aim(this.core.camera, cam);
     this.placed.clear();
     this.curT = t;
     p.act?.(t, this);
-    for (const k of Object.keys(this.cast) as Who[]) if (!this.placed.has(k)) this.cast[k].hide();
-    this.sky.mat.uniforms.uTime.value = t; // the clouds drift
+    if (!this.placed.has('cat')) this.catM.root.visible = false;
+    if (!this.placed.has('mom')) this.momM.root.visible = false;
     this.setLook(p.look, cam);
     this.scene.updateMatrixWorld();
     this.core.view(this.scene, weight, {
@@ -445,7 +663,7 @@ export class Film {
       const shutter = Math.min(shot.shutterMax ?? 1, shot.shutter ?? lerp(0.15, 0.3, fast)) / fps;
       if (n > 1) n = Math.max(n, Math.min(24, Math.ceil(this.shutterPx(shot, t - shutter / 2, t + shutter / 2) / 5)));
       for (let s = 0; s < n; s++) {
-        this.redraw = s === 0;
+
         this.renderShot(shot, n > 1 ? t + ((s + 0.5) / n - 0.5) * shutter : t, (two ? 1 : w) / n);
       }
     });
