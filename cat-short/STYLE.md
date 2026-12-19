@@ -40,3 +40,17 @@ so treat it as per-video, not style. Tags: (measured) measures.json / compare.md
 ## World
 - Small domestic world: cage/bed, wheel, bedroom, door, phone (seen).
 - Characters: the pet (round, big cheeks, collar with bell) and the owner (blocky head, simple face) (seen).
+
+## Genre targets across 4 reels (2 hamster + 2 pigeon; teardown/compare4.md)
+The pigeon reels (Dg8PAE3IZtv 40 s, DhA7gO0h_8f 50 s) run the same format, faster and more polished:
+- Cuts 59–66/min, mean shot 0.9–1.0 s, first cut 0.3–1.4 s, 57–80% of cuts on a word start (measured). Hamster: 31–37/min.
+- 205–217 wpm while talking, talking 82–96% of the time (measured). Hamster: 131–187.
+- Captions 3 words, y 72%, 4.6% of the frame height, synced to the voice (lead ~0 s), ~22% all caps for emphasis words (measured).
+- Brightness 0.53 in all four (STEADY); pigeon saturation lower, 0.31–0.34 (measured).
+- Camera mostly handheld push/pull, low and wide-angle, shallow depth of field, detailed low-poly city sets with background people (seen).
+- Sound: male voice (heard), -14.2 LUFS (STEADY); one reel has no music plus whoosh transitions on cuts, the other a phonk/chillhop bed at -17.5 dB under the voice (heard).
+- Ending: one shouted Patois word, big caps (seen, all four).
+
+**Targets for our film (genre median):** ~30–35 s, **~48 cuts/min (mean shot ~1.25 s)**, first cut by ~1.5 s, ~195 wpm while
+talking, ~88% talking, 3-word captions at y ~70% with emphasis words in caps, -14 LUFS, whooshes on about half the cuts,
+an optional low beat bed around -20 dB, depth-of-field blur, and a low handheld camera.

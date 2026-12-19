@@ -9,8 +9,8 @@ Update: a second account (@pigeonbadman, a pigeon) runs the same format, so a **
 |---|---|
 | Length | ~30 s |
 | Story shape | premise in the first line → refusal → secret act → evidence → plays innocent → shouted last word |
-| Narrator | first-person pet, deadpan, ~4-word sentences, ~160 wpm while talking, no questions |
-| Pacing | ~34 cuts/min, mean shot 1.7 s, first cut ~2 s, ~12% punch-ins |
+| Narrator | first-person pet, deadpan, ~4–6-word sentences, ~195 wpm while talking, ~88% talking |
+| Pacing | ~48 cuts/min (genre median of 4 reels), mean shot ~1.25 s, first cut by ~1.5 s |
 | Camera | push-in about half the time; close-ups; animation on twos |
 | Captions | 2–3 words, y 67%, 5% frame height, outlined; punchline caps + accent colour |
 | Mix | -14 LUFS, voice up front, little or no music, ~20–30 cartoon effects/min |
