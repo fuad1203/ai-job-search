@@ -69,3 +69,21 @@ held down by the twist (TREAT), which didn't read.
   (Monday, "time fi di", the V-E-T shot). In the V-E-T shot it's turned side-on, bars to the lens, and the camera is
   a three-quarter view from behind, high enough to see her head.
 - **Checked**: `out/stills/f0480.png`, `out/vet/r2_back.jpg`.
+
+## Round 3: "when Mommy sleep" read as a dark lump
+
+- **Gap**: the sleeping shot showed the back of a head and a purple box on a blue bed, at a shallow angle. Nothing
+  said "asleep".
+- **Fix** (`film.ts`, `world.ts`, `engine/lowpoly.ts`): the camera looks steeply down from the foot of the bed. Her
+  head is tilted on the pillow so her face is upright to the lens. Three cartoon Zs (flat, unlit, Fredoka with an
+  ink stroke) rise and fade from her head. The eye highlights now hide when the lids are shut; before, they read
+  as open eyes.
+- **Checked**: `out/stills/f0140.png`.
+
+## Round 4: the picture is a little cool (measured)
+
+- **Gap**: v1 warmth -0.005 against their median 0.075 (range 0.00 to 0.20).
+- **Fix** (`film.ts`, `gradeOf`): a global warm offset of +0.05 on every look (the shader adds warm to R and takes
+  0.6x from B).
+- **Checked** on 8 stills against the same v1 frames: warmth rose about +0.075 a frame, brightness about +0.013
+  (0.517 toward their 0.531). Full measure on the next render.

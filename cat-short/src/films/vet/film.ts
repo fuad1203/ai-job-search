@@ -178,6 +178,8 @@ const CAT_HEAD = (p: THREE.Vector3) => p.clone().add(V(0, 0.66, 0.05)); // his e
 const MOM_K = V(-0.45, 0, 0.55); // Mommy in the kitchen
 const MOM_HEAD = (p: THREE.Vector3) => p.clone().add(V(0, 1.72, 0));
 const CAT_L = V(-6.75, 0, 0.15); // the cat reading, behind the book
+// v1 measured warmth -0.005 against their median 0.075 (R-B rises about 1.6x warm): a global warm offset
+const WARM_ADD = 0.05;
 const MSG_X = -0.06; // the message sits a little left of the fridge door's centre, clear of the handle
 const LETTERS: [string, number][] = [['T1', 0], ['R', 1], ['E', 2], ['A', 3], ['T2', 4]];
 
@@ -218,8 +220,12 @@ function shots(): Shot[] {
     {
       id: 'Mommy asleep',
       a: W.when, b: W.study, look: BED_NIGHT, aperture: 2,
-      cam: (t) => ({ pos: move(t, W.when, W.study, BED.clone().add(V(1.6, 1.5, 1.6)), BED.clone().add(V(1.2, 1.3, 1.1))), tgt: BED.clone().add(V(0, 0.75, -0.6)), fov: 40 }),
-      act: (t, f) => f.mom(BED.clone().add(V(0, 0.62, 0.95)), 0, { lie: true, lids: 1, mouth: 0.15 + 0.1 * Math.sin(t * 2.2) }),
+      // steeply down from the foot of the bed, so her face is upright: eyes shut, head on the pillow
+      cam: (t) => ({ pos: move(t, W.when, W.study, BED.clone().add(V(0.3, 2.25, 0.45)), BED.clone().add(V(0.22, 2.0, 0.2))), tgt: BED.clone().add(V(0, 0.82, -0.62)), fov: 44 }),
+      act: (t, f) => {
+        f.mom(BED.clone().add(V(0, 0.56, 0.95)), 0, { lie: true, lids: 1, head: [0.75, 0, 0], mouth: 0.15 + 0.1 * Math.sin(t * 2.2) });
+        f.zzz(BED.clone().add(V(0, 0.95, -0.75)), t);
+      },
     },
     {
       id: 'mi study: glasses on, under the lamp',
@@ -503,6 +509,18 @@ export class Film {
   page(p: Page) {
     this.world.page(p);
   }
+  /** Three Zs rising from a sleeper's head, one after another, each fading as it climbs; they face the lens. */
+  zzz(head: THREE.Vector3, t: number) {
+    this.placed.add('zzz');
+    this.world.zzz.forEach((z, i) => {
+      const k = (t * 0.7 + i / 3) % 1;
+      z.visible = true;
+      z.position.copy(head).add(V(0.12 + 0.18 * k + 0.04 * Math.sin(k * 7 + i), 0.12 + 0.55 * k, 0.05 * k));
+      z.scale.setScalar(0.08 + 0.1 * k);
+      (z.material as THREE.MeshBasicMaterial).opacity = Math.min(1, k * 6) * (1 - k * k);
+      z.quaternion.copy(this.core.camera.quaternion);
+    });
+  }
   carrierAt(p: THREE.Vector3, door: number, ry = 0) {
     this.world.carrier.position.copy(p);
     this.world.carrier.rotation.y = ry;
@@ -634,6 +652,7 @@ export class Film {
     p.act?.(t, this);
     if (!this.placed.has('cat')) this.catM.root.visible = false;
     if (!this.placed.has('mom')) this.momM.root.visible = false;
+    if (!this.placed.has('zzz')) this.world.zzz.forEach((z) => (z.visible = false));
     this.setLook(p.look, cam);
     this.scene.updateMatrixWorld();
     this.core.view(this.scene, weight, {
@@ -686,6 +705,7 @@ export class Film {
       const s = s0.part ? s0.part(t) : s0;
       const g: Grade = { ...DEFAULT_GRADE, ...s.look.grade, ...(s.grade ? s.grade(t) : {}) };
       for (const k of ['exposure', 'gamma', 'lift', 'contrast', 'sat'] as const) g[k] = (g[k] ?? 1) * (this.trim[k] ?? 1);
+      g.warm = (g.warm ?? 0) + WARM_ADD;
       return g;
     };
     if (two) {

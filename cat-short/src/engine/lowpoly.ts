@@ -166,6 +166,7 @@ export class Person {
   private arms: THREE.Group[] = [];
   private eyes: THREE.Mesh[] = [];
   private lids: THREE.Mesh[] = [];
+  private glints: THREE.Mesh[] = [];
   private brows: THREE.Mesh[] = [];
   private mouthM: THREE.Mesh;
   private phoneM: THREE.Mesh;
@@ -198,7 +199,7 @@ export class Person {
     part(H, ico(0.21, 1), skin, V(0, -0.03, 0.05), V(0.95, 1.02, 0.95)); // the face pokes out of the hair
     for (const side of [-1, 1]) {
       const eye = part(H, new THREE.BoxGeometry(0.05, 0.06, 0.02), dark, V(0.075 * side, 0.02, 0.2));
-      part(H, new THREE.BoxGeometry(0.02, 0.02, 0.02), flat('#ffffff'), V(0.075 * side + 0.012, 0.035, 0.21));
+      this.glints.push(part(H, new THREE.BoxGeometry(0.02, 0.02, 0.02), flat('#ffffff'), V(0.075 * side + 0.012, 0.035, 0.21)));
       this.eyes.push(eye);
       this.lids.push(part(H, new THREE.BoxGeometry(0.07, 0.035, 0.02), skin, V(0.075 * side, 0.06, 0.205)));
       this.brows.push(part(H, new THREE.BoxGeometry(0.07, 0.016, 0.02), flat(o.hair), V(0.075 * side, 0.09, 0.2)));
@@ -210,6 +211,7 @@ export class Person {
 
   pose(p: PersonPose, t: number) {
     const lid = p.lids ?? 0;
+    this.glints.forEach((g) => (g.visible = lid < 0.5)); // shut eyes have no highlight
     this.lids.forEach((l, i) => {
       l.position.y = 0.06 - 0.04 * lid;
       l.scale.y = 1 + 1.6 * lid;

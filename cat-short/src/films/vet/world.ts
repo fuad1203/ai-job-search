@@ -30,6 +30,7 @@ export interface World {
   lampLight: THREE.PointLight;
   lampShade: THREE.MeshStandardMaterial;
   nightLight: THREE.PointLight; // a dim blue in the bedroom
+  zzz: THREE.Mesh[]; // three cartoon Zs over a sleeper, hidden unless a shot shows them
   /** the fridge's letters, each a magnet you can place and show */
   magnets: Record<string, THREE.Mesh>;
   page: (p: Page) => void; // which spread the alphabet book is open at
@@ -207,8 +208,21 @@ export function buildWorld(scene: THREE.Scene): World {
   part(W, new THREE.CylinderGeometry(0.5, 0.55, 0.14, 9), flat('#c79bff'), V(CUSHION.x, 0.07, CUSHION.z));
   part(W, new THREE.TorusGeometry(0.46, 0.1, 4, 9), flat('#a87ee8'), V(CUSHION.x, 0.15, CUSHION.z), V(1, 1, 1), V(Math.PI / 2, 0, 0));
 
+  // the sleeper's Zs: flat, unlit, always readable
+  const zTex = textTexture(128, 128, (c) => {
+    c.font = '700 110px Fredoka, Inter'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.lineWidth = 14; c.strokeStyle = '#141420'; c.strokeText('Z', 64, 70);
+    c.fillStyle = '#ffffff'; c.fillText('Z', 64, 70);
+  });
+  const zzz = [0, 1, 2].map(() => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: zTex, transparent: true, depthWrite: false, toneMapped: false }));
+    m.visible = false;
+    W.add(m);
+    return m;
+  });
+
   return {
-    sunWindow, lampLight, lampShade, nightLight, magnets, carrierDoor, carrier,
+    zzz, sunWindow, lampLight, lampShade, nightLight, magnets, carrierDoor, carrier,
     page: (p) => { pageMat.map = pageTexs[p]; },
     calendar: (n) => { calMat.map = calTex[Math.max(0, Math.min(7, Math.round(n)))]; },
   };
