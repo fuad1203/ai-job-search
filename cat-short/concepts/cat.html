@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: Cap; src: url(/font.ttf); }
+  html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#000; }
+  canvas { display:block; }
+  #cap { position:absolute; left:0; right:0; top:62%; text-align:center; font: 76px Cap, sans-serif; color:#fff;
+         -webkit-text-stroke: 10px #1b1b25; paint-order: stroke fill; letter-spacing:1px; }
+  #cap.punch { font-size:118px; }
+  #tag { position:absolute; left:28px; top:24px; font: 34px Cap, sans-serif; color:#fff; opacity:.85;
+         -webkit-text-stroke: 6px #0006; paint-order: stroke fill; }
+</style>
+<script type="importmap">{ "imports": { "three": "/three.js" } }</script>
+</head><body><div id="cap"></div><div id="tag"></div>
+<script type="module">
+import * as THREE from 'three';
+const P = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const W = 1080, H = 1920;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+r.outputColorSpace = THREE.SRGBColorSpace; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(P.bg);
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: 0.85, ...o });
+const add = (g, m, p = [0,0,0], s = [1,1,1], rot = [0,0,0], parent = scene) => {
+  const x = new THREE.Mesh(g, m); x.position.set(...p); x.scale.set(...s); x.rotation.set(...rot);
+  x.castShadow = x.receiveShadow = true; parent.add(x); return x; };
+const ico = (rad, d = 1) => new THREE.IcosahedronGeometry(rad, d);
+
+// --- set: back wall, window, countertop
+add(new THREE.BoxGeometry(14, 10, 0.3), M(P.wall), [0, 4, -3.2]);
+add(new THREE.BoxGeometry(3.2, 2.6, 0.2), M(P.window, { emissive: P.window, emissiveIntensity: 0.35 }), [-2.6, 4.6, -3.0]);
+add(new THREE.BoxGeometry(3.5, 0.18, 0.3), M(P.trim), [-2.6, 3.25, -2.9]);
+add(new THREE.BoxGeometry(14, 0.5, 5), M(P.counter), [0, -0.25, -0.6]);
+add(new THREE.BoxGeometry(14, 6, 0.2), M(P.cabinet), [0, -3.5, 1.9]);
+for (const x of [-3, 0, 3]) add(new THREE.BoxGeometry(0.5, 0.12, 0.12), M(P.trim), [x, -1.2, 2.05]);
+if (P.prop === 'glass') {
+  const g = add(new THREE.CylinderGeometry(0.32, 0.26, 0.85, 7), M('#bfe6ff', { transparent: true, opacity: 0.55, roughness: 0.2 }), [1.35, 0.43, 1.75]);
+  add(new THREE.CylinderGeometry(0.28, 0.24, 0.45, 7), M('#e9f7ff', { transparent: true, opacity: 0.7 }), [1.35, 0.25, 1.75]);
+} else if (P.prop === 'boxes') {
+  [[2.0,0.55,-0.8,1.1],[2.6,0.4,0.6,0.8],[-2.4,0.5,0.2,1.0],[2.2,1.55,-0.8,0.9]].forEach(([x,y,z,s]) => {
+    add(new THREE.BoxGeometry(s, s, s), M('#c99a62'), [x, y, z], [1,1,1], [0, 0.3*x, 0]);
+    add(new THREE.BoxGeometry(s*1.01, 0.08, s*0.25), M('#e7d3a8'), [x, y + s/2, z], [1,1,1], [0, 0.3*x, 0]); });
+} else if (P.prop === 'book') {
+  add(new THREE.BoxGeometry(1.3, 0.12, 0.95), M('#f2c14e'), [1.6, 0.06, 1.2], [1,1,1], [0, -0.4, 0]);
+  add(new THREE.BoxGeometry(1.2, 0.05, 0.85), M('#fffaf0'), [1.6, 0.14, 1.2], [1,1,1], [0, -0.4, 0]);
+}
+
+// --- the cat
+const cat = new THREE.Group(); scene.add(cat); cat.position.set(0.45, 0, 0.4); cat.rotation.y = P.turn ?? 0.35;
+const fur = M(P.fur), fur2 = M(P.fur2), pink = M('#f3a0ac'), dark = M('#15151c');
+add(ico(1, 1), fur, [0, 0.95, 0], [1.0, 0.9, 0.95], [0,0,0], cat);                     // body
+if (P.bib) add(ico(0.62, 1), fur2, [0, 1.05, 0.55], [0.8, 0.95, 0.5], [0,0,0], cat);     // chest
+add(ico(0.78, 1), fur, [0, 2.15, 0.15], [1.18, 0.95, 1.0], [0,0,0], cat);                // head
+add(ico(0.34, 1), fur2, [0, 1.95, 0.82], [1.25, 0.8, 0.75], [0,0,0], cat);               // muzzle
+add(new THREE.TetrahedronGeometry(0.09), pink, [0, 2.08, 1.08], [1.4, 1, 1], [0.6, 0.8, 0], cat); // nose
+for (const s of [-1, 1]) {
+  add(new THREE.ConeGeometry(0.3, 0.55, 4), fur, [0.5*s, 2.85, 0.05], [1,1,0.7], [0, Math.PI/4, -0.3*s], cat);
+  add(new THREE.ConeGeometry(0.17, 0.35, 4), pink, [0.5*s, 2.8, 0.16], [1,1,0.5], [0, Math.PI/4, -0.3*s], cat);
+  // eyes: low-poly discs with a vertical slit pupil (lids drop for 'sleepy')
+  const e = new THREE.Group(); e.position.set(0.33*s, 2.25, 0.86); e.rotation.y = 0.32*s; cat.add(e);
+  add(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 8), M(P.eye, { emissive: P.eye, emissiveIntensity: 0.15 }), [0,0,0], [1,1,1], [Math.PI/2, 0, 0], e);
+  add(new THREE.BoxGeometry(0.06, 0.28, 0.04), dark, [0, 0, 0.03], [1,1,1], [0,0,0], e);
+  add(new THREE.BoxGeometry(0.06, 0.06, 0.04), M('#ffffff'), [0.07, 0.08, 0.05], [1,1,1], [0,0,0], e);
+  if (P.lids) add(new THREE.BoxGeometry(0.46, P.lids, 0.06), fur, [0, 0.2 - P.lids/2, 0.05], [1,1,1], [0,0,-0.12*s], e);
+  // whiskers
+  for (let i = 0; i < 3; i++) {
+    const wm = (P.oneWhisker && s === 1 && i === 1) ? M('#ffffff') : M(P.whisker);
+    add(new THREE.BoxGeometry(0.62, 0.018, 0.018), wm, [0.55*s, 1.96 - i*0.07, 0.85], [1,1,1], [0, 0, (i-1)*0.18*s], cat); }
+  add(ico(0.24, 0), fur2, [0.42*s, 0.12, 0.72], [1.1, 0.7, 1.3], [0,0,0], cat);        // front paws
+}
+// tail: a chain of low-poly beads curling up behind
+for (let i = 0; i < 7; i++) { const t = i / 6; add(ico(0.17 - t*0.04, 0), P.tailTip && i > 4 ? fur2 : fur,
+  [-0.9 - Math.sin(t*1.6)*0.6, 0.3 + t*1.4, -0.6 + Math.cos(t*2.2)*0.3], [1,1,1], [0,0,0], cat); }
+if (P.bow) { // bow tie
+  for (const s of [-1, 1]) add(new THREE.ConeGeometry(0.14, 0.3, 4), M(P.bow), [0.16*s, 1.58, 0.9], [1,1,0.6], [0, 0, s*Math.PI/2], cat);
+  add(new THREE.BoxGeometry(0.1, 0.12, 0.1), M(P.bow), [0, 1.58, 0.93], [1,1,1], [0,0,0], cat); }
+if (P.collar) { add(new THREE.TorusGeometry(0.64, 0.07, 4, 10), M(P.collar), [0, 1.6, 0.15], [1,1,1], [Math.PI/2 - 0.15, 0, 0], cat);
+  add(new THREE.OctahedronGeometry(0.11), M('#ffe08a', { metalness: 0.4 }), [0, 1.48, 0.83], [1,1,1], [0,0,0], cat); }
+
+
+if (P.tam) { // slouchy knit tam: black band, then green / gold / red rings, puffed and slouched back
+  const tam = new THREE.Group(); tam.position.set(0, 2.5, -0.12); tam.rotation.set(-0.42, 0, 0.12); tam.scale.setScalar(0.82); cat.add(tam);
+  const rings = [['#15151c', 0.70, 0.72, 0.16], ['#2e9e5b', 0.80, 0.70, 0.15], ['#f4c430', 0.88, 0.80, 0.15], ['#d93a3a', 0.86, 0.88, 0.15], ['#2e9e5b', 0.70, 0.86, 0.13], ['#f4c430', 0.48, 0.70, 0.12]];
+  let y = 0; for (const [c, rt, rb, h] of rings) { add(new THREE.CylinderGeometry(rt, rb, h, 11), M(c), [0, y + h/2, -0.18 * (y / 0.8)], [1, 1, 1], [0,0,0], tam); y += h; }
+  add(ico(0.5, 1), M('#d93a3a'), [0, y, -0.2], [1, 0.35, 1], [0,0,0], tam);
+}
+
+// --- light and camera
+scene.add(new THREE.HemisphereLight(P.sky, P.ground, 1.5));
+const sun = new THREE.DirectionalLight(P.key, 2.4); sun.position.set(3, 7, 6); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -6; sun.shadow.camera.right = 6; sun.shadow.camera.top = 6; sun.shadow.camera.bottom = -6;
+scene.add(sun);
+const cam = new THREE.PerspectiveCamera(P.fov ?? 34, W / H, 0.1, 100);
+cam.position.set(...(P.cam ?? [0.9, 2.5, 8.6])); cam.lookAt(...(P.look ?? [0.45, 1.6, 0]));
+r.render(scene, cam);
+document.getElementById('cap').textContent = P.caption || '';
+if (P.punch) { const c = document.getElementById('cap'); c.classList.add('punch'); c.style.color = P.punch; }
+document.getElementById('tag').textContent = P.tag || '';
+document.fonts.ready.then(() => { window.DONE = true; });
+</script></body></html>
