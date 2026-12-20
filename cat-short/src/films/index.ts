@@ -11,5 +11,7 @@ import { call } from './call';
 import { jar } from './jar';
 import { bath } from './bath';
 import { tree } from './tree';
+import { laser } from './laser';
+import { resolution } from './resolution';
 
-export const FILMS: FilmDef[] = [tree, bath, jar, call, vacuum, speaker, diet, vet, mill, starterDay, starterNight];
+export const FILMS: FilmDef[] = [resolution, laser, tree, bath, jar, call, vacuum, speaker, diet, vet, mill, starterDay, starterNight];

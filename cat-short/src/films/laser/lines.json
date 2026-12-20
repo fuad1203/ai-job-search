@@ -1,0 +1,41 @@
+{
+ "_about": "Di Laser (episode 9): n = the narrator (Sir Biscuit, Denzel), m = Mommy in the room. scripts/voice_multi.py records and joins them.",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "m": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  }
+ },
+ "lines": [
+  [
+   "n",
+   "Every night, Mommy play wid mi. Di red dot. Mi chase it. Pon di wall. Pon di floor. Pon di ceiling. Mi never catch it. Not once. Tree years. Mi start fi tink... di dot nuh real. But tonight, mi train. Mi stretch. Mi focus. Di dot appear. Mi stalk it. Slow. Slow. It stop. It shaking. It fraid a mi. Mi pounce... an mi land... inna di carrier. Click."
+  ],
+  [
+   "m",
+   "Vet time, Biscuit."
+  ],
+  [
+   "n",
+   "Di dot was a trap. Tree years... she was training mi. LAAAWD!"
+  ]
+ ]
+}

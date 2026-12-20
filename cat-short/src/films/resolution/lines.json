@@ -1,0 +1,45 @@
+{
+ "_about": "Di Resolution (episode 10): n = the narrator (Sir Biscuit, Denzel), m = Mommy in the room. scripts/voice_multi.py records and joins them.",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "m": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  }
+ },
+ "lines": [
+  [
+   "m",
+   "New year, new me!"
+  ],
+  [
+   "n",
+   "Mommy mek a resolution. Gym. Salad. Nuh more cake. So mi mek one too. Nuh more tiefing food. Mi sign it. Wid mi paw. Official. Day one. Mi strong. Mommy eat salad. Mi eat mi kibble. Day two. Mi strong. Mommy cry inna di salad. Mi eye a jump. Day three... di salmon deh pon di counter. Jus sitting deh. Lonely. Nobody a watch it. Mi a help it. Fi it own good. Den di light turn on."
+  ],
+  [
+   "m",
+   "Happy New Year, Biscuit."
+  ],
+  [
+   "n",
+   "Mommy was holding cake. LAAAWD!"
+  ]
+ ]
+}
