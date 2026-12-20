@@ -206,7 +206,7 @@ gone.", "Under di bed.") break groups early. That's the script's rhythm, so it s
 
 | | v1 | v5 | What holds it back |
 |---|---|---|---|
-| Look | 6 | 7 | Flat low-poly against their soft, rounded 3D characters (the concept you chose); no ink or texture |
+| Look | 6 | 7 | The hamster reels are faceted low-poly like ours; the pigeon reels are smoother, more detailed 3D with a busier set |
 | Motion | 6 | 7 | The cat's run pose is a stretched blob; Mommy's arms are stiff boxes |
 | Edit pace | 8 | 8.5 | On their pace; the TREAT pan and magnet pops act as punch cuts |
 | Captions | 8 | 8.5 | Their size, place and timing; letters build up as they're spelled |
@@ -215,8 +215,9 @@ gone.", "Under di bed.") break groups early. That's the script's rhythm, so it s
 
 ## Open gaps, and why the loop stopped here
 
-1. **Look**: their characters are soft, rounded, detailed 3D. Ours are faceted low-poly by design (the concept you
-   picked). Closing that means a new cast (sculpted models in Blender, or a GPU render path), not a code tweak.
+1. **Look**: the hamster reels are faceted low-poly, flat-shaded, close to ours. The pigeon reels are smoother and
+   more detailed (glossy eyes, a gold chain, a dressed street set with shop fronts and flowers). Matching the
+   pigeon's level means smoother models and richer sets, which is slow to build in code here.
 2. **Music**: your call (the yours pile). Options: none (now); a low reggae/one-drop riddim I can synthesise for free
    (will sound basic); or ElevenLabs music, about 1,000 credits a minute (about 520 for this film).
 3. **Render speed**: about 25 minutes a render on this CPU-only container (no GPU; WebGL runs on SwiftShader).
