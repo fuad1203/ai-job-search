@@ -1,0 +1,25 @@
+{
+ "_about": "The mix for scripts/mix.py, as in the series: our synthesised effects (scripts/sfx_synth.py, the robot whirr from Di Vacuum as the camera's motor) and beat (scripts/beat_synth.py, 95 BPM), cut on the record scratch just before BISCUIT! so the freeze plays in silence. Whooshes on the changes of place, a zip as the photo prints, a coin on Peaceful, a clack as it's stuck up, a boing on Now mi free, pops as the guests arrive and on the button, the motor on turn, the hit on LAAAWD.",
+ "end": "last+0.45",
+ "bed_under": 16,
+ "voice_eq": "bass=g=1.5:f=150:w=0.7,highshelf=g=1.5:f=6000:w=0.7",
+ "events": [
+  ["whoosh_a.wav", "She", 0.22, -17, null, 0.1],
+  ["whoosh_b.wav", "Every", 0.193, -17, null, 0.1],
+  ["whoosh_a.wav", "So", 0.22, -17, null, 0.1],
+  ["zip.wav", "Mi+0.35", 0.239, -13, null, 0.1],
+  ["coin.wav", "Peaceful+0.05", 0.07, -11, null, 0.15],
+  ["clack.wav", "Mi#2+0.75", 0.003, -10, null, 0.02],
+  ["boing.wav", "Now", 0.009, -13, null, 0.2],
+  ["whoosh_b.wav", "Mi#3", 0.193, -15, null, 0.1],
+  ["zip.wav", "Mi#4+0.1", 0.239, -13, null, 0.1],
+  ["pop_1.wav", "Mi#5+0.15", 0.004, -11, null, 0.05],
+  ["pop_2.wav", "Mi#5+0.45", 0.004, -11, null, 0.05],
+  ["pop_3.wav", "Mi#5+0.75", 0.004, -11, null, 0.05],
+  ["whoosh_a.wav", "Den", 0.22, -17, null, 0.1],
+  ["pop_2.wav", "button+0.05", 0.004, -10, null, 0.05],
+  ["whirr.wav", "turn+0.05", 0.0, -12, [0, 0.7], 0.2],
+  ["scratch.wav", "BISCUIT-0.1", 0.05, -10, null, 0.1],
+  ["hit.wav", "LAAAWD", 0.011, -6, null, 0.5]
+ ]
+}

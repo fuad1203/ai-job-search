@@ -1,0 +1,42 @@
+{
+ "_about": "Di Video Call (episode 5): n = the narrator (Sir Biscuit, Denzel), m = Mommy through the pet camera's little speaker. scripts/voice_multi.py records and joins them.",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "m": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.35,
+    "similarity_boost": 0.8,
+    "style": 0.6,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   },
+   "filter": "highpass=f=300,lowpass=f=5000,equalizer=f=1800:t=q:w=1:g=4,acrusher=bits=12:mix=0.15"
+  }
+ },
+ "lines": [
+  [
+   "n",
+   "Mommy go work. She leave di pet camera pon. Every day, she check pon mi. So mi make a plan. Mi print one picture. Mi, sleeping. Peaceful. Mi stick it in front a di camera. Now mi free. Mi party. Mi climb di curtain. Mi invite di neighbour cat dem. Den Mommy press one button pon her phone. An di camera... turn."
+  ],
+  [
+   "m",
+   "BISCUIT!"
+  ],
+  [
+   "n",
+   "Di whole party freeze. LAAAWD!"
+  ]
+ ]
+}

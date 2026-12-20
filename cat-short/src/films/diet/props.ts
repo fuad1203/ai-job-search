@@ -10,7 +10,7 @@ export const DOOR = V(2.95, 0, -2.44); // the front door's foot, centre, against
 export const BOX_AT = V(2.85, 0, -1.55); // the delivery box, just inside the door
 export const TABLE_TOP = V(5.88, 0.555, -1.55); // the bedside table's top, where Mommy's phone charges
 
-export type Screen = 'lock' | 'apps' | 'salmon' | 'press' | 'placed' | 'history' | 'count' | 'express' | 'map' | 'mapnew';
+export type Screen = 'lock' | 'apps' | 'salmon' | 'press' | 'placed' | 'history' | 'count' | 'express' | 'map' | 'mapnew' | 'feed' | 'feedpress';
 
 const ORANGE = '#ff7a1a';
 const INK = '#1f2a44';
@@ -43,6 +43,23 @@ function header(c: CanvasRenderingContext2D, title: string) {
   c.fillStyle = ORANGE; c.fillRect(0, 0, 540, 170);
   fish(c, 80, 108, 90, '#ffffff');
   text(c, title, 300, 108, 58, '#ffffff');
+}
+
+/** Di Video Call's photo: Sir Biscuit asleep, in flat shapes (a black blob, tam stripes, shut eyes, Zs), on a cream
+ *  card; w wide, centred at (x, y). Shared by the photo prop and the phone's live view. */
+export function sleepyCat(c: CanvasRenderingContext2D, x: number, y: number, w: number) {
+  const h = w * 0.75;
+  c.fillStyle = '#fff6e6'; c.fillRect(x - w / 2, y - h / 2, w, h);
+  c.fillStyle = '#c79bff'; c.beginPath(); c.ellipse(x, y + h * 0.28, w * 0.42, h * 0.16, 0, 0, Math.PI * 2); c.fill(); // his cushion
+  c.fillStyle = '#24242e'; c.beginPath(); c.ellipse(x + w * 0.05, y + h * 0.12, w * 0.3, h * 0.2, 0, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.arc(x - w * 0.18, y - h * 0.02, w * 0.15, 0, Math.PI * 2); c.fill(); // head
+  for (const sx of [-1, 1]) { c.beginPath(); c.moveTo(x - w * 0.18 + sx * w * 0.06, y - h * 0.15); c.lineTo(x - w * 0.18 + sx * w * 0.13, y - h * 0.3); c.lineTo(x - w * 0.18 + sx * w * 0.14, y - h * 0.1); c.fill(); }
+  ['#d93a3a', '#f4c430', '#2e9e5b'].forEach((col, i) => { c.fillStyle = col; c.fillRect(x - w * 0.3, y - h * 0.32 + i * h * 0.05, w * 0.24, h * 0.05); });
+  c.strokeStyle = '#8be0a4'; c.lineWidth = w * 0.015; c.lineCap = 'round';
+  for (const sx of [-1, 1]) { c.beginPath(); c.arc(x - w * 0.18 + sx * w * 0.06, y - h * 0.02, w * 0.03, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke(); }
+  c.fillStyle = '#f4f1ea'; c.beginPath(); c.ellipse(x - w * 0.18, y + h * 0.06, w * 0.05, h * 0.04, 0, 0, Math.PI * 2); c.fill();
+  text(c, 'z', x + w * 0.1, y - h * 0.18, w * 0.09, '#4f7cff');
+  text(c, 'Z', x + w * 0.22, y - h * 0.3, w * 0.13, '#4f7cff');
 }
 
 /** Di Vacuum's app: the robot's floor plan, its path dotted through the rooms, and n hiding spots pinned on it;
@@ -154,6 +171,19 @@ function drawScreen(c: CanvasRenderingContext2D, s: Screen, n: number) {
       text(c, `${n}`, 270, 935, 170, '#ffffff');
       text(c, 'TINS', 270, 1045, 46, '#ffffff');
     }
+    return;
+  }
+  if (s === 'feed' || s === 'feedpress') {
+    // Di Video Call: the pet camera's live view (his photo), and a big rotate button
+    c.fillStyle = '#14161d'; c.fillRect(0, 0, 540, 1140);
+    text(c, 'PetCam', 270, 90, 50, '#ffffff');
+    c.fillStyle = '#2a2e3a'; c.fillRect(20, 170, 500, 640);
+    sleepyCat(c, 270, 490, 420);
+    round(c, 40, 190, 120, 50, 12); c.fillStyle = '#e8453c'; c.fill();
+    text(c, '● LIVE', 100, 216, 28, '#ffffff', 600);
+    const pr = s === 'feedpress';
+    round(c, 120 + (pr ? 8 : 0), 880 + (pr ? 6 : 0), 300 - (pr ? 16 : 0), 140 - (pr ? 12 : 0), 70); c.fillStyle = pr ? '#3558d6' : '#4f7cff'; c.fill();
+    text(c, '↻  ROTATE', 270, 950, 54, '#ffffff');
     return;
   }
   if (s === 'map' || s === 'mapnew') {

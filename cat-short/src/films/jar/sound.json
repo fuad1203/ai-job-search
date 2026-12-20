@@ -1,0 +1,22 @@
+{
+ "_about": "The mix for scripts/mix.py, as in the series: our synthesised effects (scripts/sfx_synth.py) and beat (scripts/beat_synth.py, 95 BPM), cut as the light clicks on before Mommy's line. A whoosh on the fridge top and into the night, boings on the training hops, a thud as he slides down the fridge, a coin on 'reach', a pop on the push, a zip as it drops, a thud and pops as it breaks, a scratch on 'nuh treats', a clack for the light switch, the hit on LAAAWD.",
+ "end": "last+0.45",
+ "bed_under": 16,
+ "voice_eq": "bass=g=1.5:f=150:w=0.7,highshelf=g=1.5:f=6000:w=0.7",
+ "events": [
+  ["whoosh_a.wav", "Top", 0.22, -17, null, 0.1],
+  ["whoosh_b.wav", "Every", 0.193, -17, null, 0.1],
+  ["boing.wav", "Counter", 0.009, -14, null, 0.2],
+  ["boing.wav", "Microwave", 0.009, -14, null, 0.2],
+  ["thud.wav", "Tonight-0.08", 0.0, -10, null, 0.2],
+  ["coin.wav", "reach#1+0.05", 0.07, -11, null, 0.15],
+  ["pop_1.wav", "push+0.2", 0.004, -11, null, 0.05],
+  ["zip.wav", "drop", 0.239, -13, null, 0.1],
+  ["thud.wav", "buss-0.05", 0.0, -8, null, 0.2],
+  ["pop_2.wav", "buss+0.05", 0.004, -12, null, 0.05],
+  ["pop_3.wav", "buss+0.15", 0.004, -12, null, 0.05],
+  ["scratch.wav", "nuh", 0.05, -11, null, 0.1],
+  ["clack.wav", "Nice-0.08", 0.003, -8, null, 0.02],
+  ["hit.wav", "LAAAWD", 0.011, -6, null, 0.5]
+ ]
+}
