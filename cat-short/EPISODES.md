@@ -14,7 +14,7 @@
 | 10 | Di Resolution | done | Mommy and he both swear off treats for New Year; day three, he helps a lonely salmon. The light comes on: she's holding cake. |
 | 11 | Di Box | done | Cold open: him in a box, on a truck, in the dark. He chose the $200 bed's box over the bed; Mommy shipped the bed back in it. |
 | 12 | Di Other Cat | done | "Mommy a cheat pon mi." Orange hair, forty photos, his salmon on his plate; he packs his bag. "Meet your new brother, Mango!" |
-| 13 | Di Birthday | rendering | Nobody remembers his birthday, so he takes revenge: plant, toilet paper, laptop, the fish cake. Lights on: "Surprise!" |
+| 13 | Di Birthday | done | Nobody remembers his birthday, so he takes revenge: plant, toilet paper, laptop, the fish cake. Lights on: "Surprise!" |
 
 The user approved episodes 9 and 10, then 11 to 13 (with ElevenLabs credits); the series stops at 13 until they ask
 for more. Episodes 11 to 13 each open on a hook line that poses a question the ending answers. From
