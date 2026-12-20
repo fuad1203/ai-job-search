@@ -1,0 +1,41 @@
+{
+ "_about": "Di Other Cat (episode 12): n = the narrator (Sir Biscuit, Denzel), m = Mommy in the room. scripts/voice_multi.py records and joins them.",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "m": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  }
+ },
+ "lines": [
+  [
+   "n",
+   "Mommy a cheat pon mi. Three week now. She come home late. She smell like a next cat. Orange hair pon har sweater. Orange. Mi check har phone. Forty photo. Of a ginger cat. Ginger! Him nuh even have a hat. So mi follow har. Down di hallway. Tru di crack inna di door... she a feed him. Mi salmon. Pon mi plate. Mi done. Mi pack mi bag. Mi leave a note. Gone. Nuh look fi mi."
+  ],
+  [
+   "m",
+   "Biscuit! Come meet your new brother! His name is Mango!"
+  ],
+  [
+   "n",
+   "Mango? Him come wid him own tam? LAAAWD!"
+  ]
+ ]
+}

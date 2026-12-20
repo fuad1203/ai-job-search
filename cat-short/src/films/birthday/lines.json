@@ -1,0 +1,41 @@
+{
+ "_about": "Di Birthday (episode 13): n = the narrator (Sir Biscuit, Denzel), m = Mommy in the room. scripts/voice_multi.py records and joins them.",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "m": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  }
+ },
+ "lines": [
+  [
+   "n",
+   "Today a mi birthday. An nobody remember. Mommy wake up. Nutten. Not even a likkle song. Not even a candle. Not even a tin a tuna. She leave. Fi di whole day. So mi tek revenge. Mi knock over di plant. Mi tear up di toilet paper. All a it. Mi sit pon har laptop. Den mi find a cake inna di fridge. Fish cake. Big one. Mi eat it. All of it. Revenge taste sweet. Den di light come on."
+  ],
+  [
+   "m",
+   "Surprise! Happy birthday, Biscuit! Wait till you see your cake!"
+  ],
+  [
+   "n",
+   "Mommy open di fridge... fi get mi birthday cake. LAAAWD!"
+  ]
+ ]
+}

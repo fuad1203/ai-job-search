@@ -1,0 +1,22 @@
+{
+ "_about": "The mix for scripts/mix.py, as in the series: our synthesised effects (scripts/sfx_synth.py) and beat (scripts/beat_synth.py, 95 BPM) under the whole story, cut just before LAAAWD. Thuds as the truck bumps, a rewind whoosh into the flashback, a coin on the price, a boing on memory foam, a slide-up as it heats, whooshes as he walks past the bed, a pop as he sits in the box, a zip for the tape, a thud as the flaps shut, a scratch on Mommy's 'Wait', the hit on LAAAWD.",
+ "music": "music.wav",
+ "end": "last+0.45",
+ "bed_under": 16,
+ "voice_eq": "bass=g=1.5:f=150:w=0.7,highshelf=g=1.5:f=6000:w=0.7",
+ "events": [
+  ["thud.wav", "Pon", 0.007, -10, null, 0.2],
+  ["thud.wav", "dark+0.35", 0.007, -12, null, 0.2],
+  ["whoosh_a.wav", "Mek", 0.22, -14, null, 0.1],
+  ["coin.wav", "dollars", 0.07, -11, null, 0.15],
+  ["boing.wav", "foam", 0.009, -14, null, 0.2],
+  ["slide_up.wav", "Heated", 0.033, -13, null, 0.2],
+  ["whoosh_b.wav", "walk", 0.193, -17, null, 0.1],
+  ["pop_1.wav", "sit", 0.004, -12, null, 0.05],
+  ["pop_2.wav", "mine", 0.004, -13, null, 0.05],
+  ["zip.wav", "tape", 0.239, -11, null, 0.1],
+  ["thud.wav", "inside", 0.007, -9, null, 0.2],
+  ["scratch.wav", "Wait", 0.05, -10, null, 0.1],
+  ["hit.wav", "LAAAWD", 0.011, -6, null, 0.5]
+ ]
+}

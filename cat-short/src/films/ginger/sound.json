@@ -1,0 +1,26 @@
+{
+ "_about": "The mix for scripts/mix.py: our synthesised effects and beat under the whole story, cut just before LAAAWD. A slide-up into the hook, page flicks on the calendar, the door, a boing on each 'Orange', a pop as the phone wakes, a coin on 'Forty', a scratch on 'Ginger!', whooshes down the hall, a thud for 'Mi done', a zip as he packs, the door clack on 'Gone', a scratch as the light snaps on, a boing for Mango, the hit on LAAAWD.",
+ "music": "music.wav",
+ "end": "last+1.6",
+ "bed_under": 16,
+ "voice_eq": "bass=g=1.5:f=150:w=0.7,highshelf=g=1.5:f=6000:w=0.7",
+ "events": [
+  ["slide_up.wav", "Mommy", 0.033, -14, null, 0.2],
+  ["pop_1.wav", "Three", 0.004, -14, null, 0.05],
+  ["pop_2.wav", "Three+0.25", 0.004, -15, null, 0.05],
+  ["clack.wav", "She", 0.003, -12, null, 0.1],
+  ["boing.wav", "Orange", 0.009, -15, null, 0.2],
+  ["hit.wav", "Orange#1", 0.011, -12, null, 0.3],
+  ["pop_1.wav", "Mi", 0.004, -13, null, 0.05],
+  ["coin.wav", "Forty", 0.07, -12, null, 0.15],
+  ["scratch.wav", "Ginger", 0.05, -10, null, 0.1],
+  ["whoosh_a.wav", "So", 0.22, -15, null, 0.1],
+  ["whoosh_b.wav", "Tru", 0.193, -16, null, 0.1],
+  ["thud.wav", "Mi#2", 0.007, -10, null, 0.2],
+  ["zip.wav", "Mi#3", 0.239, -12, null, 0.1],
+  ["clack.wav", "Gone", 0.003, -10, null, 0.1],
+  ["scratch.wav", "Biscuit", 0.05, -10, null, 0.1],
+  ["boing.wav", "His", 0.009, -13, null, 0.2],
+  ["hit.wav", "LAAAWD", 0.011, -6, null, 0.5]
+ ]
+}

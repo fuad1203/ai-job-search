@@ -1,0 +1,26 @@
+{
+ "_about": "The mix for scripts/mix.py: our synthesised effects and beat under the whole story, cut just before LAAAWD. A slide-up into the hook, the door clack as she leaves, a whoosh into 'revenge', a thud as the plant goes over, a zip for the toilet paper, a pop on the laptop, a slide-up as the fridge opens, a coin on the cake, boings as he eats, a clack as the light snaps on, pops for the party, a scratch on 'fridge', the hit on LAAAWD.",
+ "music": "music.wav",
+ "end": "last+1.6",
+ "bed_under": 16,
+ "voice_eq": "bass=g=1.5:f=150:w=0.7,highshelf=g=1.5:f=6000:w=0.7",
+ "events": [
+  ["slide_up.wav", "Today", 0.033, -14, null, 0.2],
+  ["whoosh_b.wav", "Nutten", 0.193, -16, null, 0.1],
+  ["clack.wav", "She+0.6", 0.003, -11, null, 0.1],
+  ["whoosh_a.wav", "So", 0.22, -14, null, 0.1],
+  ["thud.wav", "plant", 0.007, -9, null, 0.2],
+  ["zip.wav", "tear", 0.239, -12, null, 0.1],
+  ["pop_1.wav", "sit", 0.004, -12, null, 0.05],
+  ["slide_up.wav", "Den", 0.033, -13, null, 0.2],
+  ["coin.wav", "Fish", 0.07, -11, null, 0.15],
+  ["boing.wav", "eat", 0.009, -15, null, 0.2],
+  ["boing.wav", "All#1", 0.009, -14, null, 0.2],
+  ["clack.wav", "light", 0.003, -9, null, 0.1],
+  ["pop_1.wav", "Surprise", 0.004, -10, null, 0.05],
+  ["pop_2.wav", "Surprise+0.15", 0.004, -11, null, 0.05],
+  ["pop_1.wav", "Surprise+0.3", 0.004, -12, null, 0.05],
+  ["scratch.wav", "fridge#1", 0.05, -10, null, 0.1],
+  ["hit.wav", "LAAAWD", 0.011, -6, null, 0.5]
+ ]
+}

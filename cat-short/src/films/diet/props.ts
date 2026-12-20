@@ -10,7 +10,7 @@ export const DOOR = V(2.95, 0, -2.44); // the front door's foot, centre, against
 export const BOX_AT = V(2.85, 0, -1.55); // the delivery box, just inside the door
 export const TABLE_TOP = V(5.88, 0.555, -1.55); // the bedside table's top, where Mommy's phone charges
 
-export type Screen = 'lock' | 'apps' | 'salmon' | 'press' | 'placed' | 'history' | 'count' | 'express' | 'map' | 'mapnew' | 'feed' | 'feedpress';
+export type Screen = 'lock' | 'apps' | 'salmon' | 'press' | 'placed' | 'history' | 'count' | 'express' | 'map' | 'mapnew' | 'feed' | 'feedpress' | 'gallery' | 'ginger';
 
 const ORANGE = '#ff7a1a';
 const INK = '#1f2a44';
@@ -102,8 +102,44 @@ function drawMap(c: CanvasRenderingContext2D, n: number, banner: boolean) {
   }
 }
 
+/** Di Other Cat: a ginger cat, sitting, no hat, centred at x, y, w wide. */
+function gingerCat(c: CanvasRenderingContext2D, x: number, y: number, w: number, pose = 0) {
+  const h = w;
+  c.fillStyle = '#f0943a';
+  c.beginPath(); c.ellipse(x, y + h * 0.18, w * 0.3, h * 0.26, 0, 0, Math.PI * 2); c.fill(); // body
+  c.beginPath(); c.arc(x, y - h * 0.16, w * 0.22, 0, Math.PI * 2); c.fill(); // head
+  for (const s of [-1, 1]) { c.beginPath(); c.moveTo(x + s * w * 0.2, y - h * 0.24); c.lineTo(x + s * w * 0.14, y - h * 0.44); c.lineTo(x + s * w * 0.04, y - h * 0.34); c.fill(); } // ears
+  c.fillStyle = '#fff3e0'; c.beginPath(); c.ellipse(x, y - h * 0.08, w * 0.12, h * 0.08, 0, 0, Math.PI * 2); c.fill(); // muzzle
+  c.fillStyle = '#d9772a'; for (const k of [0, 1, 2]) c.fillRect(x - w * 0.08 + k * w * 0.06, y - h * 0.36, w * 0.025, h * 0.08); // stripes
+  c.fillStyle = '#7fd0ff'; for (const s of [-1, 1]) { c.beginPath(); c.arc(x + s * w * 0.08, y - h * 0.18, w * (pose % 2 ? 0.035 : 0.045), 0, Math.PI * 2); c.fill(); }
+  c.fillStyle = '#14141a'; for (const s of [-1, 1]) c.fillRect(x + s * w * 0.08 - w * 0.008, y - h * 0.21, w * 0.016, h * 0.06);
+  c.fillStyle = '#f3a0ac'; c.beginPath(); c.arc(x, y - h * 0.11, w * 0.02, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = '#d9772a'; c.lineWidth = w * 0.05; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x + w * 0.25, y + h * 0.35); c.quadraticCurveTo(x + w * 0.45, y + h * 0.3, x + w * 0.4, y + h * 0.05 + (pose % 3) * h * 0.04); c.stroke(); // tail
+}
+
 /** Draw one screen of the phone (540 x 1140, a 19:40 phone), n is the order count on 'count'. */
 function drawScreen(c: CanvasRenderingContext2D, s: Screen, n: number) {
+  if (s === 'gallery') {
+    c.fillStyle = '#ffffff'; c.fillRect(0, 0, 540, 1140);
+    text(c, 'Photos', 120, 90, 46, '#111111', 700);
+    text(c, '40 photos', 440, 92, 28, '#6b7280', 500);
+    const bgs = ['#ffe7c2', '#d7ecff', '#e6f7d9', '#ffd9e1', '#efe3ff', '#fff4bf'];
+    for (let i = 0; i < 24; i++) {
+      const x = 8 + (i % 3) * 176, y = 140 + Math.floor(i / 3) * 176;
+      c.fillStyle = bgs[(i * 5) % 6]; c.fillRect(x, y, 170, 170);
+      gingerCat(c, x + 85, y + 90, 120, i);
+    }
+    return;
+  }
+  if (s === 'ginger') {
+    c.fillStyle = '#111111'; c.fillRect(0, 0, 540, 1140);
+    c.fillStyle = '#ffe7c2'; c.fillRect(0, 260, 540, 620);
+    gingerCat(c, 270, 600, 440, 1);
+    c.fillStyle = '#e8453c'; c.font = '700 60px Fredoka, Inter'; c.textAlign = 'center'; c.fillText('\u2665', 270, 1000);
+    text(c, '38 of 40', 270, 200, 30, '#bbbbbb', 500);
+    return;
+  }
   if (s === 'lock') {
     const g = c.createLinearGradient(0, 0, 0, 1140); g.addColorStop(0, '#3b4fa8'); g.addColorStop(1, '#c77bd6');
     c.fillStyle = g; c.fillRect(0, 0, 540, 1140);

@@ -13,5 +13,8 @@ import { bath } from './bath';
 import { tree } from './tree';
 import { laser } from './laser';
 import { resolution } from './resolution';
+import { box } from './box';
+import { ginger } from './ginger';
+import { birthday } from './birthday';
 
-export const FILMS: FilmDef[] = [resolution, laser, tree, bath, jar, call, vacuum, speaker, diet, vet, mill, starterDay, starterNight];
+export const FILMS: FilmDef[] = [birthday, ginger, box, resolution, laser, tree, bath, jar, call, vacuum, speaker, diet, vet, mill, starterDay, starterNight];
