@@ -1,0 +1,42 @@
+{
+ "_about": "Di Vacuum (episode 4): n = the narrator (Sir Biscuit, Denzel), s = the robot vacuum's app (the speaker's voice from episode 3). scripts/voice_multi.py records and joins them.",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "s": {
+   "voice_id": "21m00Tcm4TlvDq8ikWAM",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.9,
+    "similarity_boost": 0.8,
+    "style": 0.0,
+    "use_speaker_boost": false,
+    "speed": 1.05
+   },
+   "filter": "highpass=f=220,lowpass=f=7000,equalizer=f=2500:t=q:w=1:g=3,aecho=0.8:0.6:18:0.12"
+  }
+ },
+ "lines": [
+  [
+   "n",
+   "Mommy buy one robot vacuum. Every morning, it chase mi tail. Every. Morning. So mi make a plan. If yuh cyaan beat dem, ride dem. Mi climb pon top. Mi train it. Left. Right. Faster! Every night, we patrol di house together. Mi an mi bredda. Den Mommy open di app."
+  ],
+  [
+   "s",
+   "Map updated."
+  ],
+  [
+   "n",
+   "It draw a map. Of every hiding spot mi have. Every snack. Every sock. Every likkle ting mi tief. LAAAWD!"
+  ]
+ ]
+}

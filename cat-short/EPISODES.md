@@ -5,6 +5,7 @@
 | 1 | Mi learn fi spell (Vet) | posted | He learns to spell so Mommy can't spell V-E-T past him; reading is what catches him. |
 | 2 | Di Diet | done | Half a scoop, so he borrows her phone at night: 47 tins of salmon, express. |
 | 3 | Di Speaker | done | He practises "order salmon" on the smart speaker; his accent is too strong, until it orders one goldfish. |
+| 4 | Di Vacuum | in progress | He rides the robot vacuum and patrols the house with it; its map pins every hiding spot he has. |
 
 ## Next up (the user liked both)
 

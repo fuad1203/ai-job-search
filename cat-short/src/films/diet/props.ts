@@ -10,7 +10,7 @@ export const DOOR = V(2.95, 0, -2.44); // the front door's foot, centre, against
 export const BOX_AT = V(2.85, 0, -1.55); // the delivery box, just inside the door
 export const TABLE_TOP = V(5.88, 0.555, -1.55); // the bedside table's top, where Mommy's phone charges
 
-export type Screen = 'lock' | 'apps' | 'salmon' | 'press' | 'placed' | 'history' | 'count' | 'express';
+export type Screen = 'lock' | 'apps' | 'salmon' | 'press' | 'placed' | 'history' | 'count' | 'express' | 'map' | 'mapnew';
 
 const ORANGE = '#ff7a1a';
 const INK = '#1f2a44';
@@ -43,6 +43,46 @@ function header(c: CanvasRenderingContext2D, title: string) {
   c.fillStyle = ORANGE; c.fillRect(0, 0, 540, 170);
   fish(c, 80, 108, 90, '#ffffff');
   text(c, title, 300, 108, 58, '#ffffff');
+}
+
+/** Di Vacuum's app: the robot's floor plan, its path dotted through the rooms, and n hiding spots pinned on it;
+ *  banner: the "Map updated" notification across the top. */
+const PINS: [number, number, string][] = [[150, 560, 'snacks'], [395, 840, 'socks'], [120, 880, 'remote'], [430, 540, 'snacks'], [270, 700, 'earring'], [200, 420, 'hair tie'], [440, 980, 'socks']];
+function drawMap(c: CanvasRenderingContext2D, n: number, banner: boolean) {
+  c.fillStyle = '#eef3fb'; c.fillRect(0, 0, 540, 1140);
+  c.fillStyle = '#4f7cff'; c.fillRect(0, 0, 540, 150);
+  text(c, 'RoboClean', 270, 95, 52, '#ffffff');
+  // the rooms: walls in navy, floors in pale tones, names
+  const rooms: [number, number, number, number, string, string][] = [[40, 340, 240, 320, '#fff2d9', 'Living'], [280, 340, 220, 320, '#e3f6ee', 'Kitchen'], [40, 660, 460, 380, '#ece6ff', 'Bedroom']];
+  for (const [x, y, w, h, col, name] of rooms) {
+    c.fillStyle = col; c.fillRect(x, y, w, h);
+    c.lineWidth = 8; c.strokeStyle = '#1f2a44'; c.strokeRect(x, y, w, h);
+    text(c, name, x + w / 2, y + 30, 26, '#6b7280', 600);
+  }
+  text(c, 'Cleaning map', 270, 250, 40);
+  // the robot's path
+  c.setLineDash([10, 12]); c.lineWidth = 5; c.strokeStyle = '#4f7cff';
+  c.beginPath(); c.moveTo(90, 400);
+  for (const [px, py] of [[240, 400], [240, 620], [90, 620], [90, 720], [460, 720], [460, 1000], [90, 1000], [330, 380], [460, 380], [460, 620]]) c.lineTo(px, py);
+  c.stroke(); c.setLineDash([]);
+  // the pins: a red drop and a label each
+  for (let i = 0; i < Math.min(n, PINS.length); i++) {
+    const [x, y, label] = PINS[i];
+    c.fillStyle = '#e8453c';
+    c.beginPath(); c.arc(x, y - 50, 36, Math.PI, 0); c.lineTo(x, y); c.closePath(); c.fill();
+    c.fillStyle = '#ffffff'; c.beginPath(); c.arc(x, y - 52, 13, 0, Math.PI * 2); c.fill();
+    round(c, x - 85, y + 6, 170, 52, 16); c.fillStyle = '#1f2a44'; c.fill();
+    text(c, label, x, y + 33, 34, '#ffffff', 600);
+  }
+  if (banner) {
+    c.save(); c.shadowColor = 'rgba(0,0,0,0.3)'; c.shadowBlur = 20; c.shadowOffsetY = 8;
+    round(c, 30, 170, 480, 130, 30); c.fillStyle = '#ffffff'; c.fill(); c.restore();
+    c.fillStyle = '#4f7cff'; round(c, 55, 195, 80, 80, 20); c.fill();
+    c.fillStyle = '#ffffff'; c.beginPath(); c.arc(95, 235, 26, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#4f7cff'; c.beginPath(); c.arc(95, 235, 9, 0, Math.PI * 2); c.fill();
+    c.textAlign = 'left'; c.fillStyle = '#1f2a44'; c.font = '700 36px Fredoka, Inter'; c.fillText('Map updated', 160, 228);
+    c.fillStyle = '#6b7280'; c.font = '500 26px Fredoka, Inter'; c.fillText('7 new spots found', 160, 268);
+  }
 }
 
 /** Draw one screen of the phone (540 x 1140, a 19:40 phone), n is the order count on 'count'. */
@@ -114,6 +154,10 @@ function drawScreen(c: CanvasRenderingContext2D, s: Screen, n: number) {
       text(c, `${n}`, 270, 935, 170, '#ffffff');
       text(c, 'TINS', 270, 1045, 46, '#ffffff');
     }
+    return;
+  }
+  if (s === 'map' || s === 'mapnew') {
+    drawMap(c, n, s === 'mapnew');
     return;
   }
   // express: the stamp over the count
