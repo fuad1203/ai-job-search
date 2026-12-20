@@ -15,8 +15,11 @@
 | 11 | Di Box | done | Cold open: him in a box, on a truck, in the dark. He chose the $200 bed's box over the bed; Mommy shipped the bed back in it. |
 | 12 | Di Other Cat | done | "Mommy a cheat pon mi." Orange hair, forty photos, his salmon on his plate; he packs his bag. "Meet your new brother, Mango!" |
 | 13 | Di Birthday | done | Nobody remembers his birthday, so he takes revenge: plant, toilet paper, laptop, the fish cake. Lights on: "Surprise!" |
+| 14 | Di Ghost | done | "Somebody a live inna dis house." Food vanishes nightly; flour trap; tiny footprints lead to his bed. Night camera: he sleepwalks. |
+| 15 | Di Bird | done | A bird laughs at him every morning; he trains, stalks and pounces into the TV (a cat video). The real bird laughs at the window. |
+| 16 | Di Date | done | Mommy's date takes his spot, plate and calls him "buddy"; he drives him off. Next morning at the vet: "Well, hello again, buddy." |
 
-The user approved episodes 9 and 10, then 11 to 13 (with ElevenLabs credits); the series stops at 13 until they ask
-for more. Episodes 11 to 13 each open on a hook line that poses a question the ending answers. From
+The user approved episodes 9 and 10, then 11 to 13, then 14 to 16 (with ElevenLabs credits); the series stops at 16 until they ask
+for more. Episodes 11 to 16 each open on a hook line that poses a question the ending answers. From
 episode 9 on, episodes run about 30 s (the references run 21 to 50 s; episodes 5 to 8 came out at about 18 s), and every
 sound.json names its music bed ("music": "music.wav"): episodes 5 and 6 were mixed without one.
