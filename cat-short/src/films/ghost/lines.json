@@ -1,0 +1,41 @@
+{
+ "_about": "Di Ghost (episode 14): n = Sir Biscuit (Denzel), m = Mommy. scripts/voice_multi.py records and joins them.",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "m": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  }
+ },
+ "lines": [
+  [
+   "n",
+   "Somebody a live inna dis house. An a nuh Mommy. Every night, mi food disappear. Mi bowl full when mi go a bed. Morning? Empty. Mi toy mouse? Pon top a di fridge. Mommy say a me. Mi say: a ghost. So tonight, mi set a trap. Flour. All over di floor. Mi watch. Mi wait. Mi... sleep. Morning. Di bowl empty again. But inna di flour... footprint. Small one. Dem lead... straight back to mi bed."
+  ],
+  [
+   "m",
+   "Biscuit! Come look at the camera! You sleepwalk!"
+  ],
+  [
+   "n",
+   "Mi a di ghost? LAAAWD!"
+  ]
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "_about": "Di Bird (episode 15): n = Sir Biscuit (Denzel), m = Mommy. scripts/voice_multi.py records and joins them.",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "m": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  }
+ },
+ "lines": [
+  [
+   "n",
+   "Every morning, one bird come a mi window an laugh after mi. Every. Single. Morning. Him tap pon di glass. Him point at mi tam. Him laugh. Today, it end. Mi stretch. Mi study him. Mi practise mi pounce pon di sofa. Mi a di greatest hunter inna dis house. Mi creep. Mi crouch. Mi wiggle mi backside. An... JUMP!"
+  ],
+  [
+   "m",
+   "Biscuit! That's the TV! It's a cat video!"
+  ],
+  [
+   "n",
+   "Di bird... a nuh real? Den a who dat a laugh? LAAAWD!"
+  ]
+ ]
+}

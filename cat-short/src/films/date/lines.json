@@ -1,0 +1,52 @@
+{
+ "_about": "Di Date (episode 16): n = Sir Biscuit (Denzel), m = Mommy, d = the date (Brian), who turns out to be the new vet.",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "m": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  },
+  "d": {
+   "voice_id": "nPczCjzI2devNBz1zQrb",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.4,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  }
+ },
+ "lines": [
+  [
+   "n",
+   "Mommy bring home a man. Him bring she flowers. Mi get nutten. Him sit inna MI spot. Him eat off MI plate. Him call mi... buddy. So mi go to work. Hair pon him black pants. Mi knock over him drink. Mi sit pon him head. Him leave. Fast. Mommy vex wid mi whole night. Mi sleep good. Next morning? Vet. Mi inna di carrier, calm. Mi win. An di new vet walk in..."
+  ],
+  [
+   "d",
+   "Well, hello again... buddy."
+  ],
+  [
+   "n",
+   "LAAAWD!"
+  ]
+ ]
+}
