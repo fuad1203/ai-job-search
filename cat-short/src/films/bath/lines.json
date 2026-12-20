@@ -1,0 +1,37 @@
+{
+ "_about": "Di Bath (episode 7): n = the narrator (Sir Biscuit, Denzel), m = Mommy in the room. scripts/voice_multi.py records and joins them.",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "m": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  }
+ },
+ "lines": [
+  [
+   "m",
+   "Biscuit! Bath time!"
+  ],
+  [
+   "n",
+   "Mi hear di water. Mi gone. Under di bed? She find mi. Inna di closet? She find mi. So mi hide in di one place she never look. Di laundry basket. Quiet. Safe. Den she pick up di basket... an walk to di washing machine. LAAAWD!"
+  ]
+ ]
+}

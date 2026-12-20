@@ -1,0 +1,21 @@
+{
+ "_about": "The mix for scripts/mix.py, as in the series: our synthesised effects (scripts/sfx_synth.py, plus a filtered-noise tap for 'hear di water') and beat (scripts/beat_synth.py, 95 BPM, cut just before LAAAWD). A boing as his eyes snap open, the water under 'hear di water', a zip as he bolts, pops on each 'she find mi', a coin on the laundry basket, a slide whistle as he sinks out of sight, a whoosh as she lifts it, a clack as the washer door swings, the hit on LAAAWD.",
+ "end": "last+0.45",
+ "bed_under": 16,
+ "voice_eq": "bass=g=1.5:f=150:w=0.7,highshelf=g=1.5:f=6000:w=0.7",
+ "events": [
+  ["boing.wav", "Bath+0.12", 0.009, -13, null, 0.2],
+  ["water.wav", "water-0.25", 0.7, -18, null, 0.4],
+  ["zip.wav", "gone", 0.239, -12, null, 0.1],
+  ["whoosh_a.wav", "Under", 0.22, -17, null, 0.1],
+  ["pop_1.wav", "find", 0.004, -11, null, 0.05],
+  ["whoosh_b.wav", "Inna", 0.193, -17, null, 0.1],
+  ["clack.wav", "find#1", 0.003, -10, null, 0.02],
+  ["whoosh_a.wav", "So", 0.22, -17, null, 0.1],
+  ["coin.wav", "laundry", 0.07, -11, null, 0.15],
+  ["slide_up.wav", "Safe+0.15", 0.033, -15, null, 0.15],
+  ["whoosh_b.wav", "pick", 0.193, -15, null, 0.1],
+  ["clack.wav", "machine", 0.003, -10, null, 0.02],
+  ["hit.wav", "LAAAWD", 0.011, -6, null, 0.5]
+ ]
+}

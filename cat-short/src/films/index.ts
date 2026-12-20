@@ -9,5 +9,7 @@ import { speaker } from './speaker';
 import { vacuum } from './vacuum';
 import { call } from './call';
 import { jar } from './jar';
+import { bath } from './bath';
+import { tree } from './tree';
 
-export const FILMS: FilmDef[] = [jar, call, vacuum, speaker, diet, vet, mill, starterDay, starterNight];
+export const FILMS: FilmDef[] = [tree, bath, jar, call, vacuum, speaker, diet, vet, mill, starterDay, starterNight];

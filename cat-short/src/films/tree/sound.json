@@ -1,0 +1,21 @@
+{
+ "_about": "The mix for scripts/mix.py, as in the series: our synthesised effects (scripts/sfx_synth.py, plus a sleigh-bell jingle and a wood crack made the same way) and beat (scripts/beat_synth.py, 95 BPM), cut as the tree hits the floor. A jingle on the lights, pops on each tap, a crack on 'crack', a slide whistle as it leans, a thud and the hit as it lands, a coin on 'Merry Christmas', the hit on LAAAWD.",
+ "end": "last+0.45",
+ "bed_under": 16,
+ "voice_eq": "bass=g=1.5:f=150:w=0.7,highshelf=g=1.5:f=6000:w=0.7",
+ "events": [
+  ["jingle.wav", "Shiny", 0.0, -16, null, 0.3],
+  ["jingle.wav", "Likkle", 0.0, -16, null, 0.3],
+  ["whoosh_a.wav", "Mi", 0.22, -17, null, 0.1],
+  ["pop_1.wav", "Tap+0.05", 0.004, -10, null, 0.05],
+  ["pop_2.wav", "Tap#1+0.05", 0.004, -10, null, 0.05],
+  ["pop_3.wav", "tap+0.05", 0.004, -10, null, 0.05],
+  ["crack.wav", "crack", 0.0, -9, null, 0.1],
+  ["slide_up.wav", "Di+0.2", 0.033, -15, null, 0.15],
+  ["thud.wav", "a#2+0.4", 0.007, -7, null, 0.2],
+  ["hit.wav", "a#2+0.4", 0.011, -9, null, 0.4],
+  ["jingle.wav", "a#2+0.45", 0.0, -14, null, 0.3],
+  ["coin.wav", "Merry", 0.07, -11, null, 0.15],
+  ["hit.wav", "LAAAWD", 0.011, -6, null, 0.5]
+ ]
+}
