@@ -1,0 +1,18 @@
+{
+ "_about": "Di Speaker (story C, episode 3): who says what. n = the narrator (Sir Biscuit, Denzel), s = the smart speaker. scripts/voice_multi.py records each line with its neighbours as context and joins them, with every word's time.",
+ "voices": {
+  "n": {"voice_id": "dhwafD61uVd8h85wAZSE", "model": "eleven_multilingual_v2", "settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": true, "speed": 1.2}},
+  "s": {"voice_id": "21m00Tcm4TlvDq8ikWAM", "model": "eleven_multilingual_v2", "settings": {"stability": 0.9, "similarity_boost": 0.8, "style": 0.0, "use_speaker_boost": false, "speed": 1.05}, "filter": "highpass=f=220,lowpass=f=7000,equalizer=f=2500:t=q:w=1:g=3,aecho=0.8:0.6:18:0.12"}
+ },
+ "lines": [
+  ["n", "Mommy get one smart speaker. Every morning she seh, play music, and it play music. Mi watch. Mi study. So one night, when Mommy sleep, mi creep up and mi seh: Order salmon."],
+  ["s", "Sorry, I didn't understand."],
+  ["n", "Order. Sal. Mon."],
+  ["s", "Sorry, I didn't understand."],
+  ["n", "ORDA SAMMON!"],
+  ["s", "Now playing: relaxing bird sounds."],
+  ["n", "Seven nights. Mi accent too strong fi di likkle box. Den last night, mi whisper it one more time, and it understand."],
+  ["s", "Okay. Ordering one goldfish."],
+  ["n", "Next morning, one fishbowl pon di doorstep. Mi look pon di goldfish. Di goldfish look pon mi. Mommy look pon both a we. LAAAWD!"]
+ ]
+}
