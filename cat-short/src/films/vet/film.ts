@@ -180,6 +180,8 @@ const MOM_HEAD = (p: THREE.Vector3) => p.clone().add(V(0, 1.72, 0));
 const CAT_L = V(-6.75, 0, 0.15); // the cat reading, behind the book
 // v1 measured warmth -0.005 against their median 0.075 (R-B rises about 1.6x warm): a global warm offset
 const WARM_ADD = 0.05;
+// depth of field at half strength: the near side of the blur was softening the characters' faces (the HD pass)
+const APERTURE_K = 0.5;
 const RUN_FROM = BED.clone().add(V(-0.1, 0, 0.45)); // under the bed
 const RUN_TO = BED.clone().add(V(0.8, 0, 1.7)); // across the floor, still in frame
 const MSG_X = -0.06; // the message sits a little left of the fridge door's centre, clear of the handle
@@ -669,7 +671,7 @@ export class Film {
       bloom: p.look.bloom,
       bloomThreshold: p.look.bloomThreshold,
       focus: p.focus ? p.focus(t) : cam.pos.distanceTo(cam.tgt),
-      aperture: p.aperture ?? 0,
+      aperture: (p.aperture ?? 0) * APERTURE_K,
     });
   }
 
