@@ -233,3 +233,13 @@ gone.", "Under di bed.") break groups early. That's the script's rhythm, so it s
 - **The synthesised effects** (round 9): replace any that sound thin with ElevenLabs effects (about 15 to 20
   credits each), only if you say so.
 - **Music**: see open gap 2.
+
+## Round 11: music (your choice: a free beat in the spirit of the pigeon reel)
+
+- **Fix** (`scripts/beat_synth.py`, `sound.json`): our own synthesised beat, no samples or credits. It's 95 BPM in
+  A minor: boom-bap kick and snare, swung hats, an 808 bass, a cowbell riff, soft electric-piano chords and light
+  vinyl crackle. It cuts out just before "LAAAWD!" so the shout lands in silence, the same drop the reference uses.
+- **Measured** (on the v5 picture, remixed): tempo 94.9 BPM (theirs 95), heard as chillhop (theirs phonk/chillhop),
+  bed -17.6 dB under the voice at `bed_under` 16 (theirs -17.5; 20 gave -24.1, 14 gave -14.3), -14.2 LUFS.
+- **Final film**: `deliver/sir_biscuit_final.mp4` (v5 picture with this mix).
+- **Also made**: the profile picture `deliver/sirbiscuit_profile.png`, a caption-free close-up from the film.

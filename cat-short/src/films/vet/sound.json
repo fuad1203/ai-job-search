@@ -1,7 +1,7 @@
 {
- "_about": "The mix for scripts/mix.py. Effects are synthesised by scripts/sfx_synth.py (ours, free): whooshes on about a third of the cuts, pops on the magnet letters, and cartoon gags on story beats (scratch, coin, slide whistle, boing, thud, clack, low hit). No music yet.",
+ "_about": "The mix for scripts/mix.py. Effects are synthesised by scripts/sfx_synth.py (ours, free): whooshes on about a third of the cuts, pops on the magnet letters, and cartoon gags on story beats (scratch, coin, slide whistle, boing, thud, clack, low hit). Music: our own beat from scripts/beat_synth.py (95 BPM, A minor), cut just before LAAAWD.",
  "end": "last+0.45",
- "bed_under": 20,
+ "bed_under": 16,
  "voice_eq": "bass=g=1.5:f=150:w=0.7,highshelf=g=1.5:f=6000:w=0.7",
  "events": [
   [
@@ -204,5 +204,6 @@
    null,
    0.2
   ]
- ]
+ ],
+ "music": "music.wav"
 }
