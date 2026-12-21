@@ -22,5 +22,6 @@ import { ghost } from './ghost';
 import { scale } from './scale';
 import { powers } from './powers';
 import { ring } from './ring';
+import { shuffle } from './shuffle';
 
-export const FILMS: FilmDef[] = [ring, powers, scale, date, bird, ghost, birthday, ginger, box, resolution, laser, tree, bath, jar, call, vacuum, speaker, diet, vet, mill, starterDay, starterNight];
+export const FILMS: FilmDef[] = [shuffle, ring, powers, scale, date, bird, ghost, birthday, ginger, box, resolution, laser, tree, bath, jar, call, vacuum, speaker, diet, vet, mill, starterDay, starterNight];

@@ -23,6 +23,9 @@ export function loadFonts() {
       new FontFace('Inter', `url(${staticFile('fonts/Inter-Black.ttf')}) format('truetype')`, { weight: '900' }),
       new FontFace('CapSans', `url(${staticFile('fonts/ArchivoBlack-Regular.ttf')}) format('truetype')`, { weight: '900' }),
       new FontFace('Fredoka', `url(${staticFile('fonts/Fredoka-Bold.ttf')}) format('truetype')`, { weight: '700' }),
+      new FontFace('ISerif', `url(${staticFile('fonts/InstrumentSerif-Regular.ttf')}) format('truetype')`, { weight: '400', style: 'normal' }),
+      new FontFace('ISerif', `url(${staticFile('fonts/InstrumentSerif-Italic.ttf')}) format('truetype')`, { weight: '400', style: 'italic' }),
+      new FontFace('Nunito', `url(${staticFile('fonts/Nunito-Var.ttf')}) format('truetype')`, { weight: '200 1000' }),
     ];
     fontsReady = Promise.all(faces.map((f) => f.load())).then((fs) => {
       for (const f of fs) (document.fonts as unknown as { add: (f: FontFace) => void }).add(f);
@@ -74,6 +77,7 @@ export const FilmPlayer: React.FC<FilmProps> = ({ film: id, quality, scale, capt
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <canvas ref={canvas} width={width} height={height} style={{ width, height }} />
       <SpeedLines bursts={film.bursts ?? []} />
+      {film.overlay ? <film.overlay t={frame / fps} /> : null}
       {captions ? <Captions words={film.words} style={film.captions} /> : null}
       {audio && film.voice ? <Audio src={staticFile(film.voice)} /> : null}
     </AbsoluteFill>

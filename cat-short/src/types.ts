@@ -1,3 +1,4 @@
+import type React from 'react';
 // What a film gives the player: its length, its words (for the captions), and an engine that draws any time.
 export interface Word {
   w: string; // the word
@@ -46,5 +47,7 @@ export interface FilmDef {
   captions?: Partial<CaptionStyle>;
   /** the narration under public/, e.g. 'mill/voice.wav' (played when the audio prop is on) */
   voice?: string;
+  /** titles drawn over the picture at t seconds (the game reels' text) */
+  overlay?: React.FC<{ t: number }>;
   create(canvas: HTMLCanvasElement, o: { width: number; height: number; scale: number }): FilmEngine | Promise<FilmEngine>;
 }
