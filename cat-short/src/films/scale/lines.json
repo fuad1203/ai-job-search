@@ -1,0 +1,49 @@
+{
+ "_about": "Di Scale (episode 17): n = Sir Biscuit, m = Mommy. She was weighing him all along.",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "m": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  }
+ },
+ "lines": [
+  [
+   "n",
+   "Mommy a get fat. An a me fi save har. Every morning, she step pon di scale... an she scream."
+  ],
+  [
+   "m",
+   "Oh no!"
+  ],
+  [
+   "n",
+   "So mi help. Mi hide har chips. Mi hide har donut. Mi hide har ice cream... inna mi belly. Fi har own good. One whole week. Mi sacrifice. Today, she step pon di scale... an she smile. Den she pick mi up... an step on again."
+  ],
+  [
+   "m",
+   "Biscuit! Two more pounds?! That's it. Diet."
+  ],
+  [
+   "n",
+   "Every morning... she did a weigh ME. LAAAWD!"
+  ]
+ ]
+}

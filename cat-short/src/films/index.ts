@@ -19,5 +19,8 @@ import { birthday } from './birthday';
 import { date } from './date';
 import { bird } from './bird';
 import { ghost } from './ghost';
+import { scale } from './scale';
+import { powers } from './powers';
+import { ring } from './ring';
 
-export const FILMS: FilmDef[] = [date, bird, ghost, birthday, ginger, box, resolution, laser, tree, bath, jar, call, vacuum, speaker, diet, vet, mill, starterDay, starterNight];
+export const FILMS: FilmDef[] = [ring, powers, scale, date, bird, ghost, birthday, ginger, box, resolution, laser, tree, bath, jar, call, vacuum, speaker, diet, vet, mill, starterDay, starterNight];

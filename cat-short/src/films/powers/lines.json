@@ -1,0 +1,41 @@
+{
+ "_about": "Di Powers (episode 18): n = Sir Biscuit, m = Mommy. His powers were her smart-home app.",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "m": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  }
+ },
+ "lines": [
+  [
+   "n",
+   "Mi have powers. Real one. Mi blink... di light go off. Mi stare at di TV... it turn on. Mi tell di music fi stop... it stop. Mi a di most powerful cat inna Jamaica. Tonight, mi go fi di big one. Di fridge. Mi stare. Mi focus. Mi... It open! IT OPEN!"
+  ],
+  [
+   "m",
+   "Hee hee. Smart home app. Best twenty dollars I ever spent."
+  ],
+  [
+   "n",
+   "Mi nuh have powers. Mommy have Wi-Fi. LAAAWD!"
+  ]
+ ]
+}

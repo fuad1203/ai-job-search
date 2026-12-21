@@ -1,0 +1,60 @@
+{
+ "_about": "Di Ring (episode 19): n = Sir Biscuit, m = Mommy, d = Dr. Dan (the date and vet from episode 16).",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "m": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  },
+  "d": {
+   "voice_id": "nPczCjzI2devNBz1zQrb",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.4,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  }
+ },
+ "lines": [
+  [
+   "n",
+   "Mi swallow a diamond ring. Last night, one likkle box drop out a di man pocket. Shiny. Mi did hungry. Now everybody a look fi it. Mommy look under di sofa. Him look inna di plant. Dem nuh know... it inside a me. Den di man get down pon one knee."
+  ],
+  [
+   "m",
+   "Oh my god!"
+  ],
+  [
+   "n",
+   "Him open di box... empty. Everybody turn... an look at mi."
+  ],
+  [
+   "d",
+   "Well... looks like you're coming to the clinic. Son."
+  ],
+  [
+   "n",
+   "Son?! LAAAWD!"
+  ]
+ ]
+}
