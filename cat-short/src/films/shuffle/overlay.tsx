@@ -33,7 +33,7 @@ export const Overlay: React.FC<{ t: number }> = ({ t }) => {
   return (
     <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
       {titleO > 0 ? (
-        <div style={{ position: 'absolute', left: 0, right: 0, top: '11.5%', transform: 'translateY(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: titleO }}>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: '9%', transform: 'translateY(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: titleO }}>
           <div style={{ ...serif, fontSize: 112 }}>
             <span style={gold}>{G.title}</span> level.
           </div>

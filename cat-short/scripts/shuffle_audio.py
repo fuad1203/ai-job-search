@@ -1,4 +1,4 @@
-"""The card game's sound, all synthesised (ours, free, no samples): a hard 132 BPM phonk-leaning bed under the shuffle,
+"""The card game's sound, all synthesised (ours, free, no samples): (optional, --music) a hard 132 BPM phonk-leaning bed under the shuffle,
 a card flick on every swap and a tap where it lands, flips, a ticking clock under the question, a chime on the reveal.
 Every time comes from src/films/<film>/game.json, the same file the picture reads.
 
@@ -23,6 +23,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--film', default='shuffle')
 ap.add_argument('picture')
 ap.add_argument('out')
+ap.add_argument('--music', action='store_true', help='add the beat under the shuffle (off by default: the owner found it distracting)')
+ap.add_argument('--chime', action='store_true', help='a ding on the reveal (off by default)')
 a = ap.parse_args()
 G = json.loads((Path('src/films') / a.film / 'game.json').read_text())
 beat = 60 / G['bpm']
@@ -204,12 +206,13 @@ while tk < G['reveal'] - 0.1:
     place(fx, tick(k % 2 == 0), tk, 0.9)
     tk += beat
     k += 1
-place(fx, chime(), G['reveal'], 0.9)
+if a.chime:
+    place(fx, chime(), G['reveal'], 0.9)
 for d in (0.0, 0.45, 0.75):
     place(fx, flip(), G['reveal'] + d - 0.1, 0.8)
 place(fx, whoosh(0.6), G['reset'][0] - 0.05, 0.9)
 
-mix = 0.55 * music + fx
+mix = (0.55 * music if a.music else 0) + fx
 mix /= max(1e-6, np.abs(mix).max()) / 0.8
 out_dir = Path('out') / a.film
 out_dir.mkdir(parents=True, exist_ok=True)

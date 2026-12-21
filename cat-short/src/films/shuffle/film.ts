@@ -14,10 +14,10 @@ export const DURATION = G.end;
 
 // ---------------------------------------------------------------- the layout (metres)
 const TABLE_Y = 0.9;
-const SLOT_X = [-0.37, 0, 0.37];
-const CARD_Z = 0.2;
-const CARD_W = 0.25;
-const CARD_D = 0.35;
+const SLOT_X = [-0.38, 0, 0.38];
+const CARD_Z = 0.12;
+const CARD_W = 0.27;
+const CARD_D = 0.38;
 const DEALER_Z = -0.5;
 const SHOULDER_Y = 1.38;
 const UPPER = 0.44;
@@ -124,13 +124,13 @@ function backTex() {
     c.fillStyle = '#fbf8f1';
     rrect(c, 0, 0, 400, 560, 34);
     c.fill();
-    c.fillStyle = '#7a1424';
-    rrect(c, 22, 22, 356, 516, 22);
+    c.fillStyle = '#1e2a5e';
+    rrect(c, 30, 30, 340, 500, 18);
     c.fill();
     c.save();
-    rrect(c, 22, 22, 356, 516, 22);
+    rrect(c, 30, 30, 340, 500, 18);
     c.clip();
-    c.strokeStyle = 'rgba(232,190,104,0.55)';
+    c.strokeStyle = 'rgba(150,170,230,0.28)';
     c.lineWidth = 3;
     for (let k = -600; k < 700; k += 34) {
       c.beginPath();
@@ -143,7 +143,7 @@ function backTex() {
       c.stroke();
     }
     c.restore();
-    c.fillStyle = '#7a1424';
+    c.fillStyle = '#141c44';
     c.beginPath();
     c.ellipse(200, 280, 74, 96, 0, 0, Math.PI * 2);
     c.fill();
@@ -180,7 +180,7 @@ class Dealer {
     const beardM = mat('#cfcbc4');
     const gold = mat('#d8a945', { metalness: 0.6, roughness: 0.35 });
     const dark = mat('#20161a');
-    this.root.position.set(0, -0.14, DEALER_Z);
+    this.root.position.set(0, -0.24, DEALER_Z);
     this.root.add(this.torso);
     const T = this.torso;
     // shirt body, the waistcoat over it (open at the collar), buttons, a bow tie
@@ -502,15 +502,15 @@ export class Film {
         c.stroke();
       }
     });
-    const top = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.06, 1.0), [mat('#7a4a26'), mat('#7a4a26'), new THREE.MeshStandardMaterial({ map: woodTop, roughness: 0.45 }), mat('#3a2414'), mat('#8a5530', { flatShading: false }), mat('#3a2414')]);
-    top.position.set(0, TABLE_Y - 0.03, 0.22);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.06, 0.86), [mat('#7a4a26'), mat('#7a4a26'), new THREE.MeshStandardMaterial({ map: woodTop, roughness: 0.45 }), mat('#3a2414'), mat('#8a5530', { flatShading: false }), mat('#3a2414')]);
+    top.position.set(0, TABLE_Y - 0.03, 0.13);
     top.receiveShadow = true;
     top.castShadow = true;
     S.add(top);
-    const lip = add(S, new THREE.CylinderGeometry(0.035, 0.035, 2.6, 16), mat('#a06838', { flatShading: false, roughness: 0.4 }), V(0, TABLE_Y - 0.035, 0.72), V(1, 1, 1), V(0, 0, Math.PI / 2));
+    const lip = add(S, new THREE.CylinderGeometry(0.035, 0.035, 2.6, 16), mat('#a06838', { flatShading: false, roughness: 0.4 }), V(0, TABLE_Y - 0.035, 0.56), V(1, 1, 1), V(0, 0, Math.PI / 2));
     lip.castShadow = false;
     // the front of the table: dark wood panels down out of frame (the text sits on these)
-    add(S, new THREE.BoxGeometry(2.6, 1.2, 0.05), mat('#3d2717', { flatShading: false, roughness: 0.7 }), V(0, TABLE_Y - 0.66, 0.7));
+    add(S, new THREE.BoxGeometry(2.6, 1.2, 0.05), mat('#3d2717', { flatShading: false, roughness: 0.7 }), V(0, TABLE_Y - 0.66, 0.54));
 
     // the chair back behind the dealer
     add(S, new THREE.BoxGeometry(0.62, 0.9, 0.06), mat('#4a2c1c'), V(0, 1.2, DEALER_Z - 0.3));
@@ -539,7 +539,7 @@ export class Film {
       });
       const m = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.14), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
       m.rotation.x = -0.32;
-      m.position.set(SLOT_X[s], TABLE_Y + 0.035, CARD_Z + CARD_D / 2 + 0.15);
+      m.position.set(SLOT_X[s], TABLE_Y + 0.035, CARD_Z + CARD_D / 2 + 0.11);
       S.add(m);
       this.numbers.push(m);
     });
@@ -565,8 +565,8 @@ export class Film {
   frame(t: number) {
     // a slow breathing push, as if handheld on a tripod
     const push = 0.02 * Math.sin((t / G.end) * Math.PI * 2);
-    this.camera.position.set(noise1(t * 0.3, 3) * 0.01, 2.55 + noise1(t * 0.25, 4) * 0.008, 5.0 - push * 3);
-    this.camera.lookAt(0, 0.97, 0.05);
+    this.camera.position.set(noise1(t * 0.3, 3) * 0.01, 3.6 + noise1(t * 0.25, 4) * 0.008, 4.2 - push * 3);
+    this.camera.lookAt(0, 1.02, 0.1);
     this.camera.fov = 24;
     this.camera.updateProjectionMatrix();
 
