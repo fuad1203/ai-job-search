@@ -18,8 +18,11 @@
 | 14 | Di Ghost | done | "Somebody a live inna dis house." Food vanishes nightly; flour trap; tiny footprints lead to his bed. Night camera: he sleepwalks. |
 | 15 | Di Bird | done | A bird laughs at him every morning; he trains, stalks and pounces into the TV (a cat video). The real bird laughs at the window. |
 | 16 | Di Date | done | Mommy's date takes his spot, plate and calls him "buddy"; he drives him off. Next morning at the vet: "Well, hello again, buddy." |
+| 17 | Di Scale | done | "Mommy a get fat." He eats her snacks to save her; she steps on the scale holding him: she was weighing HIM. |
+| 18 | Di Powers | done | "Mi have powers." Lights, TV, music and finally the fridge obey him. Mommy's on the sofa with a smart-home app. |
+| 19 | Di Ring | done | "Mi swallow a diamond ring." The box fell from Dr. Dan's pocket; he proposes, the box is empty: "...Son." |
 
-The user approved episodes 9 and 10, then 11 to 13, then 14 to 16 (with ElevenLabs credits); the series stops at 16 until they ask
-for more. Episodes 11 to 16 each open on a hook line that poses a question the ending answers. From
+The user approved episodes 9 and 10, then 11 to 13, then 14 to 16, then 17 to 19 (with ElevenLabs credits); the series stops at 19 until they ask
+for more. Episodes 11 to 19 each open on a hook line that poses a question the ending answers. From
 episode 9 on, episodes run about 30 s (the references run 21 to 50 s; episodes 5 to 8 came out at about 18 s), and every
 sound.json names its music bed ("music": "music.wav"): episodes 5 and 6 were mixed without one.
