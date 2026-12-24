@@ -1,0 +1,68 @@
+{
+ "_about": "Di Santa (episode 20): n = Sir Biscuit, m = Mommy, d = Dr. Dan in a Santa suit.",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "m": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  },
+  "d": {
+   "voice_id": "nPczCjzI2devNBz1zQrb",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.4,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  }
+ },
+ "lines": [
+  [
+   "n",
+   "Tonight, mi a catch Santa Claus. Every year, him nyam mi cookie dem... an lef mi one sock. One SOCK! Not dis year. Bell pon di door. Cookie fi bait. An mi, inna di dark. Midnight. Di door creak. Big belly. Red suit. Mi JUMP!"
+  ],
+  [
+   "d",
+   "Ho ho ho... hello again, buddy."
+  ],
+  [
+   "n",
+   "Di VET a Santa?!"
+  ],
+  [
+   "m",
+   "Biscuit! Santa brought you a present!"
+  ],
+  [
+   "n",
+   "Mi open it... a brand new CARRIER."
+  ],
+  [
+   "d",
+   "See you on the twenty-sixth, buddy."
+  ],
+  [
+   "n",
+   "LAAAWD!"
+  ]
+ ]
+}

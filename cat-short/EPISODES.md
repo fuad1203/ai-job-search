@@ -21,8 +21,11 @@
 | 17 | Di Scale | done | "Mommy a get fat." He eats her snacks to save her; she steps on the scale holding him: she was weighing HIM. |
 | 18 | Di Powers | done | "Mi have powers." Lights, TV, music and finally the fridge obey him. Mommy's on the sofa with a smart-home app. |
 | 19 | Di Ring | done | "Mi swallow a diamond ring." The box fell from Dr. Dan's pocket; he proposes, the box is empty: "...Son." |
+| 20 | Di Santa | done | "Tonight, mi a catch Santa Claus." He pounces on Santa at midnight: it's Dr. Dan, with a new carrier for a present. |
+| 21 | Di Twin | done | "Somebody inna dis house a copy mi." The mirror cat stops copying and eats his food: his posh twin, Cookie. |
+| 22 | Di Live | done | "Somebody a watch mi." The pet cam is a live stream: 2M watching, 20K vote YES on his diet; "Unu comment NO." |
 
-The user approved episodes 9 and 10, then 11 to 13, then 14 to 16, then 17 to 19 (with ElevenLabs credits); the series stops at 19 until they ask
-for more. Episodes 11 to 19 each open on a hook line that poses a question the ending answers. From
+The user approved episodes 9 and 10, then 11 to 13, then 14 to 16, then 17 to 19, then 20 to 22 (with ElevenLabs credits); the series stops at 22 until they ask
+for more. Episodes 11 to 22 each open on a hook line that poses a question the ending answers. From
 episode 9 on, episodes run about 30 s (the references run 21 to 50 s; episodes 5 to 8 came out at about 18 s), and every
-sound.json names its music bed ("music": "music.wav"): episodes 5 and 6 were mixed without one.
+sound.json names its music bed ("music": "music.wav"): episodes 5 and 6 were mixed without one. From episode 20 on, every cut lands punched in about 14% and snaps back over 9 frames with a kick of shake (the jumpy cut).

@@ -1,0 +1,56 @@
+{
+ "_about": "Di Twin (episode 21): n = Sir Biscuit, m = Mommy, t = Cookie, his posh twin (British voice).",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "m": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  },
+  "t": {
+   "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  }
+ },
+ "lines": [
+  [
+   "n",
+   "Somebody inna dis house a copy mi. Every morning, inna di mirror. Mi lift mi paw... him lift him paw. Mi turn... him turn. Mi make ugly face... him make ugly face. Mi try fi trick him. Left! Right! Left! Still copy. So mi practice all night. Morning come. Mi walk weh... Him nuh walk weh. Him a nyam MI food!"
+  ],
+  [
+   "m",
+   "Biscuit! Meet your twin brother, Cookie!"
+  ],
+  [
+   "t",
+   "Charmed, I'm sure."
+  ],
+  [
+   "n",
+   "Him talk... POSH?! Mommy, mi want a DNA test! LAAAWD!"
+  ]
+ ]
+}

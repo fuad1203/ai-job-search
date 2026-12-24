@@ -1,0 +1,41 @@
+{
+ "_about": "Di Live (episode 22): n = Sir Biscuit, m = Mommy.",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "m": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  }
+ },
+ "lines": [
+  [
+   "n",
+   "Somebody a watch mi. Every time mi do sumting... di red light blink. Mi knock off di cup. Blink. Mi sit inna di box. Blink. Mi drink outta di tap. Blink. So mi give dem a show. Mi dance. Mi pose. Mi stretch out. Den Mommy show mi her phone. Two million people... a watch mi?!"
+  ],
+  [
+   "m",
+   "Okay chat... should Biscuit go on a diet?"
+  ],
+  [
+   "n",
+   "Dem a seh YES?! Twenty tousand YES?! Unu comment NO. Right now. LAAAWD!"
+  ]
+ ]
+}
