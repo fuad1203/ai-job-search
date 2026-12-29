@@ -114,9 +114,12 @@ def eleven(path, body=None, raw=False, timeout=600, headers=False):
     data = None if body is None else json.dumps(body).encode()
     req = urllib.request.Request('https://api.elevenlabs.io' + path, data=data,
                                  headers={'xi-api-key': eleven_key(), 'Content-Type': 'application/json'})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        b = r.read()
-        h = {k.lower(): v for k, v in r.headers.items()}
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            b = r.read()
+            h = {k.lower(): v for k, v in r.headers.items()}
+    except urllib.error.HTTPError as e:  # say why: ElevenLabs puts the reason (quota, bad voice, bad key) in the body
+        sys.exit(f'ElevenLabs {e.code} on {path}: {e.read().decode(errors="replace")[:400]}')
     out = b if raw else json.loads(b)
     return (out, h) if headers else out
 

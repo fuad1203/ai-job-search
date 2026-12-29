@@ -1,0 +1,89 @@
+{
+ "_about": "Di Chicken (episode 23): the 'imagine you...' second-person flow; he steals the chicken and has to act normal. Twist: it was his birthday chicken.",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "m": {
+   "voice_id": "EXAVITQu4vr4xnSDxMaL",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.0
+   }
+  }
+ },
+ "lines": [
+  [
+   "n",
+   "Imagine yuh tief a whole piece a fry chicken off di counter... an now yuh haffi act normal before Mommy reach home."
+  ],
+  [
+   "n",
+   "So yuh practice. 'Hi Mommy. Mi nuh see nuh chicken.' Perfect. Yuh NAIL it."
+  ],
+  [
+   "n",
+   "Door open."
+  ],
+  [
+   "m",
+   "Hi Biscuit!"
+  ],
+  [
+   "n",
+   "Yuh seh... 'Mi nuh see nuh chicken!' She nuh even ASK bout nuh chicken! Oh no. She know."
+  ],
+  [
+   "n",
+   "Yuh try walk weh, an suddenly... yuh forget how cat walk. So yuh march. Like a soldier."
+  ],
+  [
+   "n",
+   "Den yuh realise yuh breath a smell like chicken. So yuh hold it. An hold it. An HOLD it..."
+  ],
+  [
+   "n",
+   "Den yuh bawl out di loudest breath inna Jamaica."
+  ],
+  [
+   "m",
+   "Biscuit... you okay?"
+  ],
+  [
+   "n",
+   "Yuh give her two thumbs up. Yuh nuh even HAVE thumbs! An fi some reason... yuh wink."
+  ],
+  [
+   "m",
+   "Did you eat something?"
+  ],
+  [
+   "n",
+   "Yes. No. Meow."
+  ],
+  [
+   "n",
+   "Den she look pon di empty plate... an smile."
+  ],
+  [
+   "m",
+   "Aww, you found it! Happy birthday, Biscuit!"
+  ],
+  [
+   "n",
+   "Mi tief... mi OWN birthday chicken?! LAAAWD!"
+  ]
+ ]
+}
