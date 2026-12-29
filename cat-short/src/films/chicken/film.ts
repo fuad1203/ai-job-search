@@ -148,7 +148,7 @@ function at(w: string, n = 0) {
   return hit.s;
 }
 const W = {
-  open: 0, chicken: at('chicken'), an: at('an'), before: at('before'), so: at('So'), hi: at("'Hi"), perfect: at('Perfect'),
+  open: 0, tief: at('tief'), fry: at('fry'), reach: at('reach'), chicken: at('chicken'), an: at('an'), before: at('before'), so: at('So'), hi: at("'Hi"), perfect: at('Perfect'),
   bombo1: at('bomboclaat'), door: at('Door'), hiM: at('Hi'), seh: at('seh'), blurt: at("'Mi"), she: at('She'),
   raas1: at('raasclaat'), know: at('She', 1), walk: at('Yuh', 2), sudden: at('suddenly'), march: at('So', 1),
   bombo2: at('bomboclaat', 1), den: at('Den'), hold1: at('So', 2), hold2: at('An', 0), hold3: at('An', 1), bawl: at('Den', 1),
@@ -203,28 +203,52 @@ const momClose = (p: THREE.Vector3, ry: number, d: number): Cam => ({ pos: MOM_H
 function shots(): Shot[] {
   const S: Shot[] = [
     {
-      id: 'Imagine yuh tief a whole piece a fry chicken: the hook: him on the counter, a drumstick in his mouth, eyes huge',
-      a: W.open, b: W.chicken, look: DAY, aperture: 4, shutterMax: 0.25,
-      cam: (t) => closeOn(ON_COUNTER, 0, push(t, W.open, W.chicken, 1.7, 1.35), 0.1),
-      act: (t, f) => { f.cat(ON_COUNTER, 0, { lids: 0, pupil: 2.3, ears: 0.4, mouth: 0.25 }); f.drumAt(MOUTH(ON_COUNTER, 0), 0, 0.1); f.plateState(false, false, t); },
+      id: 'Imagine: the hook: macro, skimming along the drumstick in his mouth, whip-panning up onto his eyes',
+      a: W.open, b: W.tief, look: DAY, aperture: 5, shutterMax: 0.5,
+      cam: (t) => { const k = easeInOutCubic(remap(t, W.open, W.tief)); const m = MOUTH(ON_COUNTER, 0); const e = CAT_HEAD(ON_COUNTER); return { pos: m.clone().add(V(lerp(0.55, 0.15, k), lerp(-0.05, 0.12, k), lerp(0.5, 1.15, k))), tgt: m.clone().lerp(e, k), fov: lerp(26, 30, k), roll: lerp(0.35, 0, k) }; },
+      act: (t, f) => { f.cat(ON_COUNTER, 0, { lids: 0, pupil: 2.4, ears: 0.4, mouth: 0.25, look: [0.4 * Math.sin(t * 9), 0] }); f.drumAt(MOUTH(ON_COUNTER, 0), 0, 0.1); f.plateState(false, false, t); },
     },
     {
-      id: 'off di counter: wide: the counter, him frozen mid-heist, the empty plate',
-      a: W.chicken, b: W.an, look: DAY, aperture: 1.5,
-      cam: (t) => ({ pos: ON_COUNTER.clone().add(V(push(t, W.chicken, W.an, 1.1, 0.95), 0.55, push(t, W.chicken, W.an, 2.2, 1.9))), tgt: ON_COUNTER.clone().add(V(0.2, 0.4, 0)), fov: 42 }),
+      id: 'yuh tief a whole piece: a fast half orbit around him on the counter, his eyes darting',
+      a: W.tief, b: W.fry, look: DAY, aperture: 2.5, shutterMax: 0.5,
+      cam: (t) => { const k = easeInOutCubic(remap(t, W.tief, W.fry)); const ang = lerp(-1.3, 0.6, k); const c = CAT_HEAD(ON_COUNTER).add(V(0, -0.1, 0)); return { pos: c.clone().add(V(Math.sin(ang) * 1.55, 0.25 - 0.15 * k, Math.cos(ang) * 1.55)), tgt: c, fov: 38 }; },
+      act: (t, f) => { f.cat(ON_COUNTER, 0, { lids: 0, pupil: 2.2, look: [Math.sin(t * 7) > 0 ? 0.7 : -0.7, 0], ears: 0.5, mouth: 0.25, tail: t * 4 }); f.drumAt(MOUTH(ON_COUNTER, 0), 0, 0.1); f.plateState(false, false, t); },
+    },
+    {
+      id: 'a fry chicken: snap zoom onto the drumstick, crumbs, the crust',
+      a: W.fry, b: W.chicken, look: DAY, aperture: 5, shutterMax: 0.35,
+      cam: (t) => { const m = MOUTH(ON_COUNTER, 0); const d = lerp(1.0, 0.42, easeOutCubic(remap(t, W.fry, W.fry + 0.18))); return { pos: m.clone().add(V(0.25 * d, 0.06, d)), tgt: m, fov: 30, roll: -0.12 }; },
+      act: (t, f) => { f.cat(ON_COUNTER, 0, { lids: 0.2, pupil: 1.8, mouth: 0.25 }); f.drumAt(MOUTH(ON_COUNTER, 0), 0, 0.1 + 0.05 * Math.sin(t * 30)); },
+    },
+    {
+      id: 'off di counter: crane down from overhead: the counter, him, the empty plate',
+      a: W.chicken, b: W.an, look: DAY, aperture: 1.5, shutterMax: 0.35,
+      cam: (t) => { const k = easeOutCubic(remap(t, W.chicken, W.an)); return { pos: ON_COUNTER.clone().add(V(lerp(0.3, 1.0, k), lerp(2.1, 0.55, k), lerp(0.4, 1.9, k))), tgt: ON_COUNTER.clone().add(V(0.2, lerp(0.1, 0.4, k), 0)), fov: 44 }; },
       act: (t, f) => { f.cat(ON_COUNTER, 0.5, { lids: 0, pupil: 2, look: [0.6, 0], mouth: 0.25, tail: t * 2 }); f.drumAt(MOUTH(ON_COUNTER, 0.5), 0.5, 0.1); f.plateState(false, false, t); },
     },
     {
-      id: 'an now yuh haffi act normal: down to the floor; he stuffs it behind the bin... under the rug',
-      a: W.an, b: W.before, look: DAY, aperture: 2,
-      cam: (t) => ({ pos: CAT_F.clone().add(V(0.6, 0.45, push(t, W.an, W.before, 1.8, 1.5))), tgt: CAT_F.clone().add(V(0, 0.4, 0)), fov: 42 }),
-      act: (t, f) => { const k = smoothstep(W.an + 0.5, W.an + 0.9, t); f.cat(CAT_F, 0.3, { lids: 0.2, pupil: 1.8, pawR: k > 0 && k < 1 ? 0.8 : 0, lean: 0.3 * k, mouth: k < 1 ? 0.25 : 0 }); if (k < 1) f.drumAt(MOUTH(CAT_F, 0.3).add(V(0, -0.2 * k, 0.1 * k)), 0.3, 0.1); },
+      id: 'an now yuh haffi act normal: he hops down; the camera pans with him to the floor',
+      a: W.an, b: W.before, look: DAY, aperture: 2, shutterMax: 0.35,
+      cam: (t) => { const k = easeInOutCubic(remap(t, W.an, W.an + 0.6)); const p = ON_COUNTER.clone().lerp(CAT_F, k); return { pos: p.clone().add(V(0.8, 0.5 + 0.2 * (1 - k), 1.7)), tgt: p.clone().add(V(0, 0.4, 0)), fov: 42 }; },
+      act: (t, f) => {
+        const k = easeInOutSine(remap(t, W.an, W.an + 0.6));
+        const p = ON_COUNTER.clone().lerp(CAT_F, k); p.y = lerp(ON_COUNTER.y, 0, k) + 0.35 * Math.sin(Math.PI * k);
+        const h = smoothstep(W.an + 0.8, W.an + 1.1, t);
+        f.cat(p, 0.3, { squash: k > 0 && k < 1 ? 1.15 : 1, lids: 0.2, pupil: 1.8, pawR: h > 0 && h < 1 ? 0.8 : 0, lean: 0.3 * h, mouth: h < 1 ? 0.25 : 0 });
+        if (h < 1) f.drumAt(MOUTH(p, 0.3).add(V(0, -0.2 * h, 0.1 * h)), 0.3, 0.1);
+      },
     },
     {
-      id: 'before Mommy reach home.: the front door, ominous, slow push',
-      a: W.before, b: W.so, look: DAY, aperture: 2,
-      cam: (t) => ({ pos: DOOR_P.clone().add(V(-0.6, 1.05, push(t, W.before, W.so, 2.6, 2.1))), tgt: DOOR_P.clone().add(V(0.1, 1.0, 0)), fov: 42 }),
-      act: () => {},
+      id: 'before Mommy: whip pan off him to the front door',
+      a: W.before, b: W.reach, look: DAY, aperture: 2, shutterMax: 0.5,
+      cam: (t) => { const k = easeInOutCubic(remap(t, W.before, W.before + 0.35)); const from = CAT_HEAD(CAT_F), to = DOOR_P.clone().add(V(0.1, 1.0, 0)); return { pos: CAT_F.clone().add(V(0.2, 0.9, 1.6)), tgt: from.clone().lerp(to, k), fov: 44 }; },
+      act: (t, f) => f.cat(CAT_F, 0.6, { lids: 0, pupil: 2.2, look: [0.6, 0.2], ears: 0.3 }),
+    },
+    {
+      id: 'reach home.: the door knob, slam push in, it starts to turn',
+      a: W.reach, b: W.so, look: DAY, aperture: 3, shutterMax: 0.35,
+      cam: (t) => { const k = easeOutCubic(remap(t, W.reach, W.reach + 0.25)); return { pos: DOOR_P.clone().add(V(-0.1, 1.0, lerp(1.6, 0.85, k))), tgt: DOOR_P.clone().add(V(0.37, 0.97, 0.05)), fov: 34 }; },
+      act: (t, f) => f.doorAt(-0.04 * smoothstep(W.reach + 0.4, W.so, t)),
     },
     {
       id: 'So yuh practice.: low, at his bowl: he clears his throat',

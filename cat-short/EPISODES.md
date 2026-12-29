@@ -24,6 +24,7 @@
 | 20 | Di Santa | done | "Tonight, mi a catch Santa Claus." He pounces on Santa at midnight: it's Dr. Dan, with a new carrier for a present. |
 | 21 | Di Twin | done | "Somebody inna dis house a copy mi." The mirror cat stops copying and eats his food: his posh twin, Cookie. |
 | 22 | Di Live | done | "Somebody a watch mi." The pet cam is a live stream: 2M watching, 20K vote YES on his diet; "Unu comment NO." |
+| 23 | Di Chicken | done | "Imagine yuh tief a whole piece a fry chicken..." told in the second person, with Patois swearing unbleeped; opens on a 5 s hook of six camera moves and a POV sticker. It was his own birthday chicken. 54 s. |
 
 The user approved episodes 9 and 10, then 11 to 13, then 14 to 16, then 17 to 19, then 20 to 22 (with ElevenLabs credits); the series stops at 22 until they ask
 for more. Episodes 11 to 22 each open on a hook line that poses a question the ending answers. From
