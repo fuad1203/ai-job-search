@@ -34,6 +34,8 @@ export interface CatPose {
   tail?: number; // tail swish phase
   glasses?: boolean; // reading glasses
   run?: number; // 0 sitting, 1 stretched out running
+  wink?: number; // shuts one eye (the cat's left, on screen right as he faces us), 0..1, on top of lids
+  puff?: number; // cheeks puffed out (holding his breath), 0..1
 }
 
 export class Cat {
@@ -115,8 +117,9 @@ export class Cat {
     const lids = p.lids ?? 0;
     const run = p.run ?? 0;
     for (const [i, e] of this.eyes.entries()) {
-      e.lid.position.y = 0.32 - 0.32 * Math.min(1, lids);
-      e.lidLow.position.y = -0.34 + 0.12 * Math.max(0, lids - 0.6);
+      const li = i === 0 ? Math.max(lids, p.wink ?? 0) : lids;
+      e.lid.position.y = 0.32 - 0.32 * Math.min(1, li);
+      e.lidLow.position.y = -0.34 + 0.12 * Math.max(0, li - 0.6);
       const [lx, ly] = p.look ?? [0, 0];
       e.pupil.position.set(lx * 0.08, ly * 0.06, 0.03);
       e.pupil.scale.x = p.pupil ?? 1;
@@ -127,6 +130,8 @@ export class Cat {
     this.mouthM.scale.set(0.6 + 0.6 * m, 0.15 + 1.4 * m, 1);
     const [hp, hy, hr] = p.head ?? [0, 0, 0];
     this.head.rotation.set(hp, hy, hr);
+    const pf = p.puff ?? 0; // cheeks full of held breath: the head swells sideways, the mouth clamps
+    this.head.scale.set(1 + 0.22 * pf, 1 - 0.04 * pf, 1 + 0.12 * pf);
     const ears = p.ears ?? 0;
     this.ears.forEach((ear, i) => (ear.rotation.x = -0.9 * ears * (i === 0 ? 1 : 1)));
     this.paws[0].position.set(-0.42, 0.12 + 0.9 * (p.pawL ?? 0), 0.72 + 0.35 * (p.pawL ?? 0));
