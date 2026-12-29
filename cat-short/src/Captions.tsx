@@ -48,6 +48,13 @@ function groups(words: Word[], per: number, minHold: number): Group[] {
       i = j;
       continue;
     }
+    // a shouted word (all caps, 3+ letters) gets a caption of its own, so it lands in the punch colour
+    if (per > 1 && /^[A-Z]{3,}$/.test(words[i].w)) {
+      flush();
+      cur.push(words[i]);
+      flush();
+      continue;
+    }
     cur.push(words[i]);
     if (per > 1 && /[.,!?;:]/.test(words[i].p)) {
       flush();

@@ -148,7 +148,7 @@ function at(w: string, n = 0) {
   return hit.s;
 }
 const W = {
-  open: 0, tief: at('tief'), fry: at('fry'), reach: at('reach'), chicken: at('chicken'), an: at('an'), before: at('before'), so: at('So'), hi: at("'Hi"), perfect: at('Perfect'),
+  open: 0, tief: at('tief'), curse: at('BOMBOCLAAT'), reach: at('reach'), chicken: at('chicken'), an: at('an'), before: at('before'), so: at('So'), hi: at("'Hi"), perfect: at('Perfect'),
   bombo1: at('bomboclaat'), door: at('Door'), hiM: at('Hi'), seh: at('seh'), blurt: at("'Mi"), she: at('She'),
   raas1: at('raasclaat'), know: at('She', 1), walk: at('Yuh', 2), sudden: at('suddenly'), march: at('So', 1),
   bombo2: at('bomboclaat', 1), den: at('Den'), hold1: at('So', 2), hold2: at('An', 0), hold3: at('An', 1), bawl: at('Den', 1),
@@ -210,14 +210,14 @@ function shots(): Shot[] {
     },
     {
       id: 'yuh tief a whole piece: a fast half orbit around him on the counter, his eyes darting',
-      a: W.tief, b: W.fry, look: DAY, aperture: 2.5, shutterMax: 0.5,
-      cam: (t) => { const k = easeInOutCubic(remap(t, W.tief, W.fry)); const ang = lerp(-1.3, 0.6, k); const c = CAT_HEAD(ON_COUNTER).add(V(0, -0.1, 0)); return { pos: c.clone().add(V(Math.sin(ang) * 1.55, 0.25 - 0.15 * k, Math.cos(ang) * 1.55)), tgt: c, fov: 38 }; },
+      a: W.tief, b: W.curse, look: DAY, aperture: 2.5, shutterMax: 0.5,
+      cam: (t) => { const k = easeInOutCubic(remap(t, W.tief, W.curse)); const ang = lerp(-1.3, 0.6, k); const c = CAT_HEAD(ON_COUNTER).add(V(0, -0.1, 0)); return { pos: c.clone().add(V(Math.sin(ang) * 1.55, 0.25 - 0.15 * k, Math.cos(ang) * 1.55)), tgt: c, fov: 38 }; },
       act: (t, f) => { f.cat(ON_COUNTER, 0, { lids: 0, pupil: 2.2, look: [Math.sin(t * 7) > 0 ? 0.7 : -0.7, 0], ears: 0.5, mouth: 0.25, tail: t * 4 }); f.drumAt(MOUTH(ON_COUNTER, 0), 0, 0.1); f.plateState(false, false, t); },
     },
     {
-      id: 'a fry chicken: snap zoom onto the drumstick, crumbs, the crust',
-      a: W.fry, b: W.chicken, look: DAY, aperture: 5, shutterMax: 0.35,
-      cam: (t) => { const m = MOUTH(ON_COUNTER, 0); const d = lerp(1.0, 0.42, easeOutCubic(remap(t, W.fry, W.fry + 0.18))); return { pos: m.clone().add(V(0.25 * d, 0.06, d)), tgt: m, fov: 30, roll: -0.12 }; },
+      id: 'BOMBOCLAAT piece a fry chicken: snap zoom onto the drumstick on the curse, big shake',
+      a: W.curse, b: W.chicken, look: DAY, aperture: 5, shutterMax: 0.35,
+      cam: (t) => { const m = MOUTH(ON_COUNTER, 0); const d = lerp(1.0, 0.42, easeOutCubic(remap(t, W.curse, W.curse + 0.18))); return shake({ pos: m.clone().add(V(0.25 * d, 0.06, d)), tgt: m, fov: 30, roll: -0.12 }, t, W.curse, 0.045); },
       act: (t, f) => { f.cat(ON_COUNTER, 0, { lids: 0.2, pupil: 1.8, mouth: 0.25 }); f.drumAt(MOUTH(ON_COUNTER, 0), 0, 0.1 + 0.05 * Math.sin(t * 30)); },
     },
     {
