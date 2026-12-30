@@ -1,0 +1,57 @@
+{
+ "_about": "Sir Biscuit, 'Bye' (episode 24): the New Year dance, then a heartfelt message that goes wrong. n: Denzel as usual; s: Denzel slowed and flattened, for the second half.",
+ "voices": {
+  "n": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 1.2
+   }
+  },
+  "s": {
+   "voice_id": "dhwafD61uVd8h85wAZSE",
+   "model": "eleven_multilingual_v2",
+   "settings": {
+    "stability": 0.75,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true,
+    "speed": 0.85
+   }
+  }
+ },
+ "lines": [
+  [
+   "n",
+   "Bestie... before dis year done... tank yuh fi all di laugh, an all di memory inna 2026."
+  ],
+  [
+   "n",
+   "May we leave all di bad vibes behind... an welcome 2027 wid happiness an blessings."
+  ],
+  [
+   "s",
+   "Bestie."
+  ],
+  [
+   "s",
+   "Mi notice seh yuh watch mi video every night... three o'clock."
+  ],
+  [
+   "s",
+   "Mi watch yuh too."
+  ],
+  [
+   "s",
+   "Don't forget fi poop... an lock yuh door."
+  ],
+  [
+   "s",
+   "Happy New Year."
+  ]
+ ]
+}

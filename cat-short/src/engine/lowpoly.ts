@@ -36,6 +36,13 @@ export interface CatPose {
   run?: number; // 0 sitting, 1 stretched out running
   wink?: number; // shuts one eye (the cat's left, on screen right as he faces us), 0..1, on top of lids
   puff?: number; // cheeks puffed out (holding his breath), 0..1
+  lips?: number; // human lips (0 off, 1 on: full, glossy, the uncanny-filter look); mouth opens them
+  grin?: number; // the lips stretched wide, 0..1
+  party?: boolean; // a striped party hat over the tam
+  pawLx?: number; // a raised paw's sideways shift (body units; + is his left), so a paw can cross his face
+  pawRx?: number;
+  hip?: number; // the body's sway side to side, radians
+  stare?: boolean; // no blink, no breathing, no sway: dead still (the film's alive() honours it)
 }
 
 export class Cat {
@@ -48,6 +55,11 @@ export class Cat {
   private paws: THREE.Mesh[] = [];
   private tail: THREE.Mesh[] = [];
   private glassesG = new THREE.Group();
+  private lipsG = new THREE.Group();
+  private lipU!: THREE.Group;
+  private lipL!: THREE.Mesh;
+  private gap!: THREE.Mesh;
+  private partyG = new THREE.Group();
 
   constructor(o: { fur: string; bib: string; eye: string; bow: string; tam: boolean }) {
     const fur = flat(o.fur), bib = flat(o.bib), pink = flat('#f3a0ac'), dark = flat('#14141a');
@@ -111,6 +123,30 @@ export class Cat {
     part(this.glassesG, new THREE.BoxGeometry(0.22, 0.03, 0.03), rim, V(0, 0.05, 0));
     this.glassesG.position.set(0, 0.3, 0.86);
     H.add(this.glassesG);
+    // human lips: full, glossy, a dark gap between that opens with the mouth
+    const lipM = new THREE.MeshStandardMaterial({ color: '#c8566c', roughness: 0.25, metalness: 0.05, flatShading: true });
+    // the upper lip: two swells meeting at a cupid's bow (the pair moves as one), a fuller lower lip under
+    this.lipU = new THREE.Group();
+    this.lipU.position.set(0, 0.04, 0);
+    this.lipsG.add(this.lipU);
+    for (const sd of [-1, 1]) part(this.lipU, ico(0.085, 1), lipM, V(0.068 * sd, 0, 0), V(1.15, 0.5, 0.6), V(0, 0, -0.2 * sd));
+    this.lipL = part(this.lipsG, ico(0.11, 1), lipM, V(0, -0.055, -0.01), V(1.3, 0.6, 0.62));
+    this.gap = part(this.lipsG, new THREE.BoxGeometry(0.28, 0.05, 0.05), flat('#2a0b12'), V(0, -0.01, -0.02));
+    this.lipsG.position.set(0, -0.11, 0.97);
+    this.lipsG.visible = false;
+    H.add(this.lipsG);
+    // the party hat: a striped cone with a pom-pom, perched on the tam
+    const stripes = textTexture(64, 128, (c) => {
+      c.fillStyle = '#ff5fa2'; c.fillRect(0, 0, 64, 128);
+      c.fillStyle = '#ffd23f'; for (let k = -4; k < 12; k++) { c.beginPath(); c.moveTo(0, k * 16); c.lineTo(64, k * 16 - 24); c.lineTo(64, k * 16 - 16); c.lineTo(0, k * 16 + 8); c.fill(); }
+      c.fillStyle = '#4fb3ff'; for (let k = 0; k < 14; k++) { c.beginPath(); c.arc((k * 23) % 64, (k * 37) % 128, 4, 0, 7); c.fill(); }
+    });
+    part(this.partyG, new THREE.ConeGeometry(0.3, 0.8, 12), new THREE.MeshStandardMaterial({ map: stripes, roughness: 0.6 }), V(0, 0.4, 0));
+    part(this.partyG, ico(0.1, 1), flat('#a64dff'), V(0, 0.82, 0));
+    this.partyG.position.set(0.08, 1.12, -0.32);
+    this.partyG.rotation.set(-0.25, 0, -0.18);
+    this.partyG.visible = false;
+    H.add(this.partyG);
   }
 
   pose(p: CatPose, t: number) {
@@ -134,17 +170,30 @@ export class Cat {
     this.head.scale.set(1 + 0.22 * pf, 1 - 0.04 * pf, 1 + 0.12 * pf);
     const ears = p.ears ?? 0;
     this.ears.forEach((ear, i) => (ear.rotation.x = -0.9 * ears * (i === 0 ? 1 : 1)));
-    this.paws[0].position.set(-0.42, 0.12 + 0.9 * (p.pawL ?? 0), 0.72 + 0.35 * (p.pawL ?? 0));
-    this.paws[1].position.set(0.42, 0.12 + 0.9 * (p.pawR ?? 0), 0.72 + 0.35 * (p.pawR ?? 0));
+    this.paws[0].position.set(-0.42 + (p.pawLx ?? 0), 0.12 + 0.9 * (p.pawL ?? 0), 0.72 + 0.35 * Math.min(1.6, p.pawL ?? 0));
+    this.paws[1].position.set(0.42 + (p.pawRx ?? 0), 0.12 + 0.9 * (p.pawR ?? 0), 0.72 + 0.35 * Math.min(1.6, p.pawR ?? 0));
     const sq = p.squash ?? 1;
     this.body.scale.set(0.3 / Math.sqrt(sq), 0.3 * sq * (1 - 0.35 * run), 0.3 / Math.sqrt(sq) * (1 + 0.6 * run));
     this.body.rotation.x = (p.lean ?? 0) + 0.35 * run;
+    this.body.rotation.z = p.hip ?? 0;
     const ph = p.tail ?? t * 1.4;
     this.tail.forEach((b, i) => {
       const k = i / 6;
       b.position.set(-0.9 - Math.sin(k * 1.6) * 0.6 + 0.12 * Math.sin(ph + k * 2) * k, 0.3 + k * 1.4 * (1 - run * 0.7), -0.6 + Math.cos(k * 2.2) * 0.3 - run * k * 0.8);
     });
     this.glassesG.visible = !!p.glasses;
+    this.partyG.visible = !!p.party;
+    const lips = p.lips ?? 0;
+    this.lipsG.visible = lips > 0;
+    this.mouthM.visible = lips <= 0;
+    if (lips > 0) {
+      const g = p.grin ?? 0;
+      this.lipsG.scale.set(lips * (1 + 0.35 * g), lips, lips);
+      this.lipU.position.y = 0.04 + 0.03 * m;
+      this.lipL.position.y = -0.055 - 0.1 * m;
+      this.gap.scale.set(1 + 0.3 * g, 0.3 + 2.4 * m, 1);
+      this.gap.position.y = -0.01 - 0.04 * m;
+    }
   }
 }
 

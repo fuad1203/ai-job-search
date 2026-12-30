@@ -27,5 +27,6 @@ import { santa } from './santa';
 import { twin } from './twin';
 import { live } from './live';
 import { chicken } from './chicken';
+import { bye } from './bye';
 
-export const FILMS: FilmDef[] = [chicken, live, twin, santa, shuffle, ring, powers, scale, date, bird, ghost, birthday, ginger, box, resolution, laser, tree, bath, jar, call, vacuum, speaker, diet, vet, mill, starterDay, starterNight];
+export const FILMS: FilmDef[] = [bye, chicken, live, twin, santa, shuffle, ring, powers, scale, date, bird, ghost, birthday, ginger, box, resolution, laser, tree, bath, jar, call, vacuum, speaker, diet, vet, mill, starterDay, starterNight];
