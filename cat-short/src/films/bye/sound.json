@@ -1,8 +1,6 @@
 {
- "_about": "The mix for scripts/mix.py: the beat under the dance and the sweet half, cut by a record scratch at the freeze; then a low drone, bulbs popping out, a door lock. No chime.",
- "music": "music.wav",
+ "_about": "The mix for scripts/mix.py: no music in the file (add the reference's sound in the app, cut at 15.2 s where the scratch is); effects only: the fireball whoosh, the scratch at the freeze, a low drone, bulbs popping out, a door lock. No chime.",
  "end": "last+1.6",
- "bed_under": 12,
  "voice_eq": "bass=g=1.5:f=150:w=0.7,highshelf=g=1.5:f=6000:w=0.7",
  "events": [
   [
